@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 720" width="860" height="720">
+  <title>Neta Victory (hand-drawn mass celebration illustration)</title>
+  <g fill="none" stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <!-- Celebration confetti and streamers -->
+    <path d="M80 72c42-24 96-32 152-30 60 2 114 18 166 44 46 22 96 30 148 20 42-8 80-28 114-46" opacity="0.18" />
+    <path d="M130 114c36-18 76-24 114-18 52 10 100 34 148 52 44 16 90 18 126 10" opacity="0.16" />
+    <path d="M230 138c26-16 56-22 86-18" opacity="0.22" />
+
+    <!-- Candidate with victory sash -->
+    <circle cx="430" cy="236" r="44" />
+    <path d="M386 294c-24 0-48 26-48 56v32h212v-32c0-30-24-56-48-56h-116z" />
+    <path d="M398 216c-10 18-2 36 14 46" opacity="0.55" />
+    <path d="M468 222c10 18 2 36-14 46" opacity="0.55" />
+    <path d="M392 254c18 14 40 14 60 0" />
+    <path d="M372 308c18 24 50 32 86 30" opacity="0.45" />
+
+    <!-- Garland and wellbeing detail -->
+    <path d="M372 232c14 32 48 54 84 54" opacity="0.9" />
+    <path d="M364 210c12 22 40 38 74 38" opacity="0.65" />
+
+    <!-- Raised victory gesture -->
+    <path d="M442 280c18-14 40-34 70-52" />
+    <path d="M520 236c18-10 40-24 62-36" />
+    <path d="M524 196l30-14 10 20-30 14z" opacity="0.9" />
+
+    <!-- Stage outline only (transparent feel) -->
+    <path d="M318 360c52-44 158-44 244 0" opacity="0.45" />
+    <path d="M340 456c38-30 118-30 178 0" opacity="0.25" />
+    <path d="M330 372c14-10 34-18 58-18" opacity="0.35" />
+
+    <!-- Big crowd behind candidate -->
+    <circle cx="160" cy="520" r="14" opacity="0.9" />
+    <circle cx="220" cy="540" r="12" opacity="0.9" />
+    <circle cx="280" cy="500" r="14" opacity="0.9" />
+    <circle cx="350" cy="560" r="10" opacity="0.9" />
+    <circle cx="420" cy="520" r="16" opacity="0.9" />
+    <circle cx="500" cy="540" r="12" opacity="0.9" />
+    <circle cx="570" cy="500" r="14" opacity="0.9" />
+    <circle cx="640" cy="560" r="10" opacity="0.9" />
+    <circle cx="720" cy="520" r="14" opacity="0.9" />
+
+    <path d="M72 610c34-30 74-30 118 0" opacity="0.45" />
+    <path d="M178 642c28-22 62-22 96 0" opacity="0.45" />
+    <path d="M700 610c-34-30-74-30-118 0" opacity="0.45" />
+    <path d="M602 642c-28-22-62-22-96 0" opacity="0.45" />
+
+    <!-- Victory sparkles -->
+    <path d="M460 132c8 6 14 10 22 12" opacity="0.6" />
+    <path d="M310 142c-10 8-18 12-28 14" opacity="0.6" />
+    <path d="M514 110c6 8 14 12 22 14" opacity="0.5" />
+    <path d="M610 152c6 10 14 14 22 16" opacity="0.5" />
+  </g>
+</svg>

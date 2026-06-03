@@ -1,0 +1,144 @@
+# Docker Compose for Development Environment
+# ============================================
+
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: netawin-db-dev
+    environment:
+      POSTGRES_USER: ${DB_USER:-netawin_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-netawin_password_dev}
+      POSTGRES_DB: ${DB_NAME:-netawin_dev}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - netawin-dev
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-netawin_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: netawin-redis-dev
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data_dev:/data
+    networks:
+      - netawin-dev
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # Backend Service
+  backend:
+    build:
+      context: ./nw-backend
+      dockerfile: Dockerfile
+      target: runner
+    container_name: netawin-backend-dev
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DATABASE_URL: postgresql://${DB_USER:-netawin_user}:${DB_PASSWORD:-netawin_password_dev}@db:5432/${DB_NAME:-netawin_dev}
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-your-dev-access-secret-minimum-32-characters-required}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-your-dev-refresh-secret-minimum-32-characters-required}
+      API_URL: http://backend:5000
+      SMTP_HOST: ${SMTP_HOST:-localhost}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-noreply@netawin.local}
+      LOG_LEVEL: debug
+      DEBUG: 'netawin:*'
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./nw-backend/src:/app/src
+      - ./nw-backend/prisma:/app/prisma
+      - /app/node_modules
+    networks:
+      - netawin-dev
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/health', (r) => { if (r.statusCode !== 200) throw new Error(r.statusCode) })"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    command: npm run dev
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./nw-frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:5000/api/v1
+        VITE_APP_ENV: development
+    container_name: netawin-frontend-dev
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: development
+      VITE_API_BASE_URL: http://localhost:5000/api/v1
+      VITE_APP_ENV: development
+    depends_on:
+      - backend
+    volumes:
+      - ./nw-frontend/src:/app/src
+      - ./nw-frontend/index.html:/app/index.html
+      - ./nw-frontend/vite.config.ts:/app/vite.config.ts
+      - /app/node_modules
+    networks:
+      - netawin-dev
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    command: npm run dev
+
+  # MailHog - Email testing service (optional)
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: netawin-mailhog-dev
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    networks:
+      - netawin-dev
+    restart: unless-stopped
+
+volumes:
+  postgres_data_dev:
+    driver: local
+  redis_data_dev:
+    driver: local
+
+networks:
+  netawin-dev:
+    driver: bridge

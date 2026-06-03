@@ -1,0 +1,2006 @@
+NetaWin
+netawin.com
+Political Campaign Management Platform
+Final Consolidated Software Requirements Specification
+Web &amp; Mobile Platform for Parties, Candidates, Independent Contestants and Institutional Elections
+Document Version: 4.1 (Geo-Hierarchy + Opportunity Targeting)
+Date: 30 April 2026
+Prepared by: Prabhat Kumar Kashyap (Solo Founder / Developer)
+Supersedes:
+C aimpaignWin v2.0.docx (initial detailed spec, finalized tech stack)
+political_campaign_requirements.docx (lightweight intermediate outline)
+POLITI-1.docx (latest structural and governance refinements)
+Table of Contents
+TOC \h \o "1-3" Table of Contents PAGEREF _Toc228506735 \h 2
+1. Document Control PAGEREF _Toc228506736 \h 6
+1.1 Purpose PAGEREF _Toc228506737 \h 6
+1.2 Scope PAGEREF _Toc228506738 \h 6
+1.3 Source Document Reconciliation PAGEREF _Toc228506739 \h 6
+1.4 Change Log v4.1 (vs v4.0) PAGEREF _Toc228506740 \h 6
+1.5 Change Log v4.0 (vs v3.0) PAGEREF _Toc228506741 \h 7
+1.6 Change Log against POLITI-1.docx (legacy) PAGEREF _Toc228506742 \h 7
+2. Executive Summary PAGEREF _Toc228506743 \h 8
+3. Product Vision and Goals PAGEREF _Toc228506744 \h 8
+3.1 Vision PAGEREF _Toc228506745 \h 8
+3.2 Primary Goals PAGEREF _Toc228506746 \h 8
+3.3 Out of Scope (V1) PAGEREF _Toc228506747 \h 9
+4. Target Users and Election Types Supported PAGEREF _Toc228506748 \h 9
+4.1 Customer Segments PAGEREF _Toc228506749 \h 9
+5. User Roles and Personas PAGEREF _Toc228506750 \h 9
+5.1 Platform-Side Roles (Internal) PAGEREF _Toc228506751 \h 9
+5.2 Subscriber-Side Roles (Candidate Tenant) PAGEREF _Toc228506752 \h 10
+5.3 Permissions Matrix PAGEREF _Toc228506753 \h 10
+6. High-Level System Architecture PAGEREF _Toc228506754 \h 11
+6.1 Layered View PAGEREF _Toc228506755 \h 11
+6.2 Multi-Tenancy PAGEREF _Toc228506756 \h 11
+6.3 High-Level Database Outline PAGEREF _Toc228506757 \h 11
+7. Functional Requirements PAGEREF _Toc228506758 \h 13
+7.1 Authentication and User Management PAGEREF _Toc228506759 \h 13
+7.2 Candidate and Party Profile Management PAGEREF _Toc228506760 \h 14
+7.3 Constituency, Area and Booth Management PAGEREF _Toc228506761 \h 14
+7.4 Campaign Planning and Calendar PAGEREF _Toc228506762 \h 15
+7.5 Social Media Campaign Management PAGEREF _Toc228506763 \h 15
+7.6 WhatsApp Campaign Sub-Module PAGEREF _Toc228506764 \h 15
+7.7 AI Content and Speech Generation PAGEREF _Toc228506765 \h 15
+7.8 Campaign Template Library and Auto-Publish Engine PAGEREF _Toc228506766 \h 16
+7.9 Supported Broadcast Channels PAGEREF _Toc228506767 \h 17
+7.10 Voter Outreach and Communication PAGEREF _Toc228506768 \h 18
+7.11 Agent / Supporter / Volunteer Management PAGEREF _Toc228506769 \h 19
+7.12 Polling Booth and Election Day Management PAGEREF _Toc228506770 \h 19
+7.13 Analytics and Reporting PAGEREF _Toc228506771 \h 20
+7.14 Subscription and Plan Management PAGEREF _Toc228506772 \h 20
+7.15 Notifications PAGEREF _Toc228506773 \h 20
+7.16 Multi-Language Support PAGEREF _Toc228506774 \h 21
+7.17 Field Staff / Sales Agent CRM PAGEREF _Toc228506775 \h 21
+7.18 Operations and Admin Panels PAGEREF _Toc228506776 \h 22
+7.19 Super-Admin Command Center PAGEREF _Toc228506777 \h 23
+7.20 Campaign and Subscription Lifecycle PAGEREF _Toc228506778 \h 23
+7.21 Candidate Data Retention and Archival PAGEREF _Toc228506779 \h 24
+7.22 Public Mini-Site PAGEREF _Toc228506780 \h 25
+7.23 Election Expenditure Tracker PAGEREF _Toc228506781 \h 25
+7.24 Live Streaming Module PAGEREF _Toc228506782 \h 25
+7.25 Voter Survey and Mini-Poll Module PAGEREF _Toc228506783 \h 26
+7.26 Geo-Fencing of Outbound Messages PAGEREF _Toc228506784 \h 26
+7.27 DPDP Consent Manager PAGEREF _Toc228506785 \h 27
+7.28 AI Hallucination, Deepfake and Watermarking Guardrails PAGEREF _Toc228506786 \h 27
+7.29 Polling-Day Voter Slip Generation PAGEREF _Toc228506787 \h 28
+7.30 Press and Media Relations PAGEREF _Toc228506788 \h 28
+7.31 Event and Rally Logistics PAGEREF _Toc228506789 \h 29
+7.32 Booth-Level Historical Results Intelligence PAGEREF _Toc228506790 \h 29
+7.33 Crowd Estimation PAGEREF _Toc228506791 \h 29
+7.34 Product Analytics (Internal) PAGEREF _Toc228506792 \h 30
+7.35 Public Marketing Website (netawin.com) PAGEREF _Toc228506793 \h 30
+7.35.1 Landing Page Structure PAGEREF _Toc228506794 \h 30
+7.36 Service Detail Pages PAGEREF _Toc228506795 \h 31
+7.36.1 Common Layout PAGEREF _Toc228506796 \h 31
+7.36.2 Pages Required at Launch PAGEREF _Toc228506797 \h 32
+7.37 Pay-Before-Profile Registration Flow (Anti-Fake-Candidate) PAGEREF _Toc228506798 \h 32
+7.37.1 Flow PAGEREF _Toc228506799 \h 32
+7.37.2 Functional Requirements PAGEREF _Toc228506800 \h 33
+7.38 Anti-Fraud and Identity Verification PAGEREF _Toc228506801 \h 33
+7.39 Cookie Banner and Privacy Controls (Marketing Site) PAGEREF _Toc228506802 \h 34
+7.40 Business-Hygiene Checklist (Non-Software, Reference) PAGEREF _Toc228506803 \h 34
+7.41 Multi-Level Geographic and Organizational Hierarchy PAGEREF _Toc228506804 \h 35
+7.41.1 Node Types and Tree Structure PAGEREF _Toc228506805 \h 35
+7.41.2 Functional Requirements PAGEREF _Toc228506806 \h 35
+7.42 Opportunity Index and Targeting Engine PAGEREF _Toc228506807 \h 36
+7.42.1 Inputs and Weighting PAGEREF _Toc228506808 \h 36
+7.42.2 Tier Classification PAGEREF _Toc228506809 \h 36
+7.42.3 Functional Requirements PAGEREF _Toc228506810 \h 36
+7.43 Long-Term Area Watch and Pre-Election Targeting PAGEREF _Toc228506811 \h 37
+7.43.1 Concepts PAGEREF _Toc228506812 \h 37
+7.43.2 Functional Requirements PAGEREF _Toc228506813 \h 38
+7.44 Drill-Down Dashboards and Comparative Reports PAGEREF _Toc228506814 \h 39
+8. Non-Functional Requirements PAGEREF _Toc228506815 \h 39
+8.1 Performance PAGEREF _Toc228506816 \h 39
+8.2 Scalability PAGEREF _Toc228506817 \h 40
+8.3 Reliability PAGEREF _Toc228506818 \h 40
+8.4 Security PAGEREF _Toc228506819 \h 40
+8.5 Privacy and Legal Compliance PAGEREF _Toc228506820 \h 40
+8.6 Usability PAGEREF _Toc228506821 \h 41
+8.7 Observability PAGEREF _Toc228506822 \h 41
+9. Subscription Plans and Monetization PAGEREF _Toc228506823 \h 41
+9.1 Plan Tiers PAGEREF _Toc228506824 \h 41
+9.2 Add-On Packages PAGEREF _Toc228506825 \h 42
+9.3 Conservative Revenue Projection PAGEREF _Toc228506826 \h 42
+10. Technology Stack (Finalized from CaimpaignWin v2.0) PAGEREF _Toc228506827 \h 42
+10.1 Core Stack PAGEREF _Toc228506828 \h 42
+10.2 Why This Stack for a Solo Developer PAGEREF _Toc228506829 \h 44
+10.3 Optional Self-Hosted / Alternative Stack (For Future Sovereignty) PAGEREF _Toc228506830 \h 44
+10.4 Indicative Monthly Run Cost PAGEREF _Toc228506831 \h 44
+10.5 Third-Party Account Prerequisites PAGEREF _Toc228506832 \h 45
+11. API and Integration Strategy PAGEREF _Toc228506833 \h 46
+11.1 Internal API PAGEREF _Toc228506834 \h 46
+11.2 Webhooks PAGEREF _Toc228506835 \h 46
+11.3 Public API (V2) PAGEREF _Toc228506836 \h 46
+11.4 Vendor Failover PAGEREF _Toc228506837 \h 46
+12. Disaster Recovery and Business Continuity PAGEREF _Toc228506838 \h 46
+13. Testing and Quality Strategy PAGEREF _Toc228506839 \h 47
+14. Onboarding, Customer Success and Knowledge Base PAGEREF _Toc228506840 \h 47
+15. Reseller, Affiliate and Partner Program PAGEREF _Toc228506841 \h 47
+16. Feature Flags and Experimentation PAGEREF _Toc228506842 \h 48
+17. UX Surfaces PAGEREF _Toc228506843 \h 48
+17.1 Web Application PAGEREF _Toc228506844 \h 48
+17.2 Mobile Apps PAGEREF _Toc228506845 \h 48
+17.3 Public Mini-Sites PAGEREF _Toc228506846 \h 48
+18. Phased Delivery Roadmap PAGEREF _Toc228506847 \h 48
+Phase 0 - Foundation (Weeks 1 to 4) PAGEREF _Toc228506848 \h 48
+Phase 1 - MVP Core (Weeks 5 to 12) PAGEREF _Toc228506849 \h 48
+Phase 2 - Social Media and AI (Weeks 13 to 20) PAGEREF _Toc228506850 \h 49
+Phase 3 - Ground Campaign (Weeks 21 to 28) PAGEREF _Toc228506851 \h 49
+Phase 3.5 - Geo-Hierarchy and Opportunity Engine (Weeks 26 to 32, parallel) PAGEREF _Toc228506852 \h 49
+Phase 4 - Advanced Features (Weeks 29 to 36) PAGEREF _Toc228506853 \h 49
+Phase 5 - Scale and Polish (Weeks 37 to 48) PAGEREF _Toc228506854 \h 50
+19. Risk Register PAGEREF _Toc228506855 \h 50
+20. Compliance, Ethics and Legal Considerations PAGEREF _Toc228506856 \h 51
+21. Acceptance Criteria for V1 PAGEREF _Toc228506857 \h 51
+22. Appendix A - Suggested Tech Libraries PAGEREF _Toc228506858 \h 52
+23. Appendix B - Indian Regulatory References PAGEREF _Toc228506859 \h 53
+24. Appendix C - Template Variable Reference PAGEREF _Toc228506860 \h 53
+25. Appendix D - Admin Portal Navigation Map PAGEREF _Toc228506861 \h 54
+26. Appendix E - Glossary PAGEREF _Toc228506862 \h 55
+27. Appendix F - Open Questions for the Founder PAGEREF _Toc228506863 \h 55
+1. Document Control
+1.1 Purpose
+This document is the single source of truth for the NetaWin platform's functional and non-functional requirements. It consolidates every requirement raised across the three predecessor documents, reconciles conflicts in favour of the f inalized technology stack from CaimpaignWin v2.0, and adds previously missing items so a single founder-developer can implement and operate the product end to end.
+1.2 Scope
+NetaWin is a Software-as-a-Service platform delivered through a responsive web app lication and native Android / iOS mobile applications. It serves political parties, individual candidates and independent contestants competing in any public, governmental or institutional election in India - from gram panchayat ward seats up to Lok Sabha constituencies, including Mukhiya, Sarpanch, Pradhan, Zila Parishad, Mayor, MLA, MLC, MP and elections held inside schools, colleges, offices, residential societies, organizations and communities.
+1.3 Source Document Reconciliation
+Source
+Role in this Final Spec
+Treatment
+CaimpaignWin v2.0.docx
+Initial comprehensive spec; finalized technology stack and FR catalogue.
+Used as authoritative baseline. All FR IDs (FR-AUTH-***, FR-CAND-***, FR-AI-***, FR-TPL-***, FR-STAFF-***, FR-LIFE-***, FR-RE T-***, FR-OPS-*** etc.) are preserved. Tech stack (React + Vite + Express + Supabase + Groq + Railway + 360dialog + MSG91 + Razorpay + Drizzle + BullMQ + Cloudflare R2) is the chosen stack.
+political_campaign_requirements.docx
+Mid-phase distilled outline.
+Used to confirm scope. Net-new items (predictive election insights, voter sentiment analysis as future enhancement, RabbitMQ as a queue alternative) folded into appropriate sections.
+POLITI-1.docx
+Latest refinement focused on structure, governance, super-admin oversight and packaging.
+Used to harden non-functional requirements, multi-tenancy model, super-admin command center, glossary, open questions, indicative monthly run cost narrat ive, phased delivery roadmap, risk mitigation language and DPDP / MCC compliance discipline.
+1.4 Change Log v4.1 (vs v4.0)
+Added Section 7.41 - Multi-Level Geographic and Organizational Hierarchy with the full enumerated tree (Country / State / Division / District / Sub-Division / Tehsil / Block / City / Town / Village / Mandal / Ward / Booth / Sector / Micro-Zone, plus parall el Panchayat / Municipal / Cantonment / Industrial / Institutional branches covering Committee / Club / Society / RWA).
+Added Section 7.42 - Opportunity Index and Targeting Engine that scores every node 0 to 100, classifies it (HIGH_OPPORTUNITY, LOYAL_HOLD , SWING_FOCUS, LOW_OPPORTUNITY, DEAD_GROUND) and computes a separate Effort-Applied score so the platform surfaces high-opportunity, low-effort cells.
+Added Section 7.43 - Long-Term Area Watch and Pre-Election Targeting so a candidate, party or super-admin can adopt one or many areas years ahead of an election, ingest data continuously and execute targeted programmes well before the campaign formally begins.
+Added Section 7.44 - Area Drill-Down Dashboards and Comparative Reports with multi-level heatmaps an d a Resource Allocation Recommender.
+Extended the Data Model (Section 6.3) with GeoNode, GeoNodeDemographics, OpportunityIndex, AreaWatch and AreaPlan entities, and amended the Super-Admin Command Center (Section 7.19) with the Opportunity Heatmap and an A t-Risk Areas alert feed.
+1.5 Change Log v4.0 (vs v3.0)
+Added Sections 7.23 to 7.39 covering Election Expenditure Tracker, Live Streaming, Voter Surveys, Geo-fencing, DPDP Consent Manager, Deepfake &amp; AI Hallucination Guardrails, Voter Slip Generation, Press &amp; Media Relations, Event Logistics, Booth Historical Results, Crowd Estimation, Product Analytics, Marketing Website, Service Detail Pages, Pay-Before-Profile Registration, Anti-Fraud / Identity Verification and Cookie Banner / Privacy Controls.
+Replaced FR-PLAN-003 (7-day free trial) with a Pay-Before-Profile flow (FR-PAY-***): no candidate profile is created until a minimum subscription payment is captured, eliminating fake / spam candidate registrations.
+Added a Marketing Website specification with a mo dern landing page and dedicated service-detail pages for every service the platform offers.
+Added business-hygiene checklist: trademark filing, cyber-liability insurance, vendor SLA templates, and explicit Razorpay merchant-onboarding pages (Refund / Shipp ing / Cancellation / Privacy / Terms / Grievance).
+1.6 Change Log against POLITI-1.docx (legacy)
+Adopted product name NetaWin as agreed in v2.0; POLITI-1 had used a generic name.
+Replaced Next.js 14 / NestJS / Anthropic Claude / Neon with the v2.0-finalized React + Vite / Express / Groq Llama 3.3 70B / Supabase. Anthropic Claude / Neon remain documented as optional fallbacks.
+Added detailed FR-IDs throughout so each requirement is uniquely citable in subsequent design and test artefacts.
+Brought back the eighteen-channel broadcast catalogue (Telegram, Koo, ShareChat, LinkedIn, GMB, QR pamphlets and others) that was present in v2.0 but had been compressed in POLITI-1.
+Restored Electi on Day Mode, counting day tracker, mock-poll, exit-poll, Form 6 PDF generation and door-to-door canvassing heatmap.
+Restored detailed candidate-level role hierarchy (Subscriber Admin, Campaign Manager, Social Media Manager, Content Creator, Area Coordinato r, Booth Agent, Volunteer).
+Added five new sections that were missing from all three predecessors: API and Webhook Strategy, Disaster Recovery &amp; Business Continuity, Detailed Testing Strategy, Internal Onboarding &amp; Knowledge Base, Reseller / Affiliate Prog ram.
+Added a feature-flag and A/B testing requirement so subscription gating and content experimentation can run without code redeploys.
+Added explicit voter-data sovereignty rules, CERT-In incident reporting commitment and ECI MCC silent-period guardrails as first-class non-functional requirements.
+2. Executive Summary
+NetaWin is an end-to-end SaaS platform that lets a candidate plan a campaign, generate locally-tailored content, run multi-channel outreach across eighteen broadcast channels, coordinate a h ierarchical volunteer network down to individual polling booths and analyse the impact of every action on a single dashboard. Access is gated by a tiered subscription model that scales with constituency size, channel access, AI quota and agent count.
+The p latform is engineered to be built and operated by a single founder-developer with a pre-revenue infrastructure cost in the order of three thousand to four thousand five hundred Indian rupees per month, breaking even at roughly eight to ten paying subscribe rs. Every architectural decision in this document - JavaScript / TypeScript on every layer, Supabase for managed Postgres and auth, Groq for low-cost LLM inference, Railway plus Vercel for hosting, Cloudflare R2 for zero-egress media storage - is driven by that constraint.
+Beyond candidates and parties, the platform is designed to also serve institutional elections in schools, colleges, residential societies, cooperative offices and clubs through dedicated low-priced plans, broadening the addressable market and smoothing seasonality between general election cycles.
+3. Product Vision and Goals
+3.1 Vision
+To democratize political campaigning so that every contestant - from a sarpanch in a single panchayat to a Member of Parliament - can run a digitally profess ional, ethically compliant campaign at a price they can afford.
+3.2 Primary Goals
+Provide one platform reachable from a web browser and a mobile app (Android and iOS) that handles content, communications, ground operations and analytics.
+Cover every level of Indian election - public, governmental and institutional - through configurable plans, languages and constituency hierarchies.
+Deliver AI-generated, language-localized, candidate-personalized content with one-click multi-channel publishing.
+Coordinate a candidate's entire ground operation: chief supporters, area coordinators, booth agents, polling agents and volunteers, with a polling-day mode that becomes mission-critical between 7am and 6pm on election day.
+Monetize through transparent tiered subscript ions and a small set of usage-based add-ons; preserve cash flow during off-season through a perennial Dormant plan.
+Allow a single developer to build, ship, support and operate the V1 with a low monthly cloud bill, and grow infrastructure spend only when s ubscription revenue justifies it.
+3.3 Out of Scope (V1)
+Direct integration with the Election Commission of India systems or with national voter rolls.
+Real-time vote counting from official systems.
+Acting as a payment intermediary for political donations - any donation feature added later must use a regulated payment partner and follow Section 29B / 29C of the Representation of the People Act, 1951.
+Biometric / Aadhaar-based voter verification.
+Building a proprietary native messaging app; NetaWin integrates with established channels.
+4. Target Users and Election Types Supported
+The platform supports every level of election listed below in a single configurable election-type catalogue.
+Level
+Election Type
+Governing Body / Context
+Village / Ward
+Gram Panchayat, Ward Member
+Panchayati Raj / Urban Local Body
+Village Head
+Mukhiya, Sarpanch, Pradhan
+District Panchayat
+Block / Town
+Block Pramukh, Nagar Panchayat
+Block Development Office
+District
+Zila Parishad / Jila Panchayat Member
+District Administration
+City
+Mayor, Deputy Mayor, Municipal Councillor
+Municipal Corporation
+State Legislature
+MLA (Vidhan Sabha)
+State Election Commission
+State Upper House
+MLC (Vidhan Parishad)
+State Election Commission
+Parliament
+MP (Lok Sabha / Rajya Sabha)
+Election Commission of India
+Institutional
+School, College, Society, RWA, Union, Club
+Internal / Autonomous body
+4.1 Customer Segments
+Independent candidates contesting at any level.
+Local and regional party units running multiple candidates.
+National party state and district offices.
+Political consultants and campaign managers running portfolios of candidates.
+Student political wings and youth organizations.
+Resident Welfare Associations, cooperative societies, clubs and educational institutions running internal elections.
+5. User Roles and Personas
+5.1 Platform-Side Roles (Internal)
+SUPER_ADMIN - Founder / leadership tier with global vis ibility and the ability to unlock or restrict any record at any level.
+ADMIN - Manages master data: parties, election calendars, plans, channel pricing, language packs, slogan and template library.
+REGIONAL_SALES_MANAGER (RSM) - Manages field staff in a de fined state or region; sees all candidates in their region.
+FIELD_SALES_EXECUTIVE (FSE) / FIELD_STAFF - Onboards candidates on the ground; manages their own portfolio of candidates.
+OPS - Resolves support tickets, edits candidate data on a candidate's behalf, manages KYC and content moderation.
+5.2 Subscriber-Side Roles (Candidate Tenant)
+PARTY_ADMIN - Office bearer of a registered party that holds an enterprise subscription covering multiple candidate accounts.
+CANDIDATE / SUBSCRIBER_ADMIN - The contestant or campaign owner.
+CAMPAIGN_MANAGER - Senior team member empowered to make most decisions.
+SOCIAL_MEDIA_MANAGER - Owns publishing across social channels.
+CONTENT_CREATOR - Drafts content; cannot publish without manager approval.
+AREA_COORDINATOR / ZONAL_INCHARGE - Owns one geographic zone's volunteer network.
+AGENT_CHIEF - Chief supporter for a defined area.
+AGENT_BOOTH - Booth agent assigned to a specific polling booth.
+AGENT_POLLING - Authorized polling agent inside the booth on election day.
+VOLUNTEER - Self-registered ground worker with limited app access.
+5.3 Permissions Matrix
+Capability
+Su per Admin
+Subscriber Admin
+Campaign Mgr
+Area Coord.
+Booth Agent
+Volunteer
+Platform settings
+Yes
+No
+No
+No
+No
+No
+Manage subscriptions
+Yes
+Yes
+No
+No
+No
+No
+Create/edit candidate profile
+Yes
+Yes
+Yes
+No
+No
+No
+Manage all areas
+Yes
+Yes
+Yes
+Own
+No
+No
+AI content generation
+Yes
+Yes
+Yes
+Yes
+No
+No
+Approve / publish content
+Yes
+Yes
+Yes
+No
+No
+No
+Manage agents/volunteers
+Yes
+Yes
+Yes
+Own
+No
+No
+View analytics
+Yes
+Yes
+Yes
+Own
+No
+No
+Booth voter check-in (polling day)
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+Voter contact / canvassing
+Yes
+Yes
+Yes
+Yes
+Yes
+Yes
+6. High-Level System Architecture
+NetaWin uses a modular monolith approach in V1 with a clean service layer that can be split into independent services later. The diagram below describes the four logical layers.
+6.1 Layered View
+Client Layer: React + Vite web application, React Native (Exp o) mobile applications for Candidate, Agent and Field-Staff, plus auto-generated public mini-sites.
+API Gateway Layer: Node.js + Express (TypeScript) exposing REST and WebSocket endpoints, fronted by Cloudflare for TLS, WAF, CDN and DDoS protection.
+Servic e Layer (logical modules in V1): Auth, Tenancy, Campaign, Content, Publishing, Agent / Voter, Analytics, Notification, Billing, AI, Admin, Audit.
+Data &amp; Integration Layer: Supabase Postgres as system of record, Upstash Redis for cache and BullMQ queues, Cl oudflare R2 for media, plus external APIs for Meta, YouTube, Twitter / X, Telegram, MSG91, 360dialog, Exotel, Razorpay, Groq, OpenAI, Bhashini and Firebase FCM.
+6.2 Multi-Tenancy
+Two-tier tenancy: each candidate is a tenant; a party can own multiple candidate tenants under a Party tenant.
+Postgres Row-Level Security policies enforce candidate data isolation at the database level so a developer mistake in application code cannot leak voter data across candidates.
+Object storage prefixes are tenant-scoped; signed URLs only.
+6.3 High-Level Dat abase Outline
+The conceptual schema (full data dictionary maintained separately):
+Entity
+Key Fields
+Relations
+tenants
+id, type (party/candidate/institution), planId, status
+1:N candidates
+users
+id, role, name, mobile, email, kycStatus, mfaEnabled
+1:1 to Candidate / Agent / Staff
+candidates
+id, userId, partyId, constituencyId, planId, type (short_term/long_term)
+Many-to-1 to Party, Constituency
+parties
+id, name, symbol, logo, level, languagePack
+1:N candidates
+constituencies
+id, scope, parentId, name, geoJson
+Self-referential hierarchy
+elections
+id, scope, type, startDate, endDate, pollingDate, resultDate, constituencyId
+N:M candidates
+plans
+id, name, price, validityDays, channelMatrix, quotas
+1:N subscriptions
+subscriptions
+id, candidateId, planId, startDate, endDate, status, autoRenew
+Many-to-1 candidate, plan
+agents
+id, userId, candidateId, hierarchy, areaId, role
+Many-to-1 candidate
+voters
+id, candidateId, name, age, gender, address, voterId, phone, supportStatus
+Tenant-isolated; RLS enforced
+polling_booths
+id, candidateId, address, boothNumber, voterCount
+1:N agents
+content_templates
+id, scope (platform/candidate), type, languages, placeholders, body
+1:N content
+content
+id, candidateId, templateId, status, channels
+Many-to-1 candidate
+publish_jobs
+id, contentId, channel, scheduledAt, status, recipients
+Many-to-1 content
+events
+id, candidateId, type (rally/door-to-door), date, venue, geo
+1:N tasks
+tasks
+id, agentId, type, status, geoCheckin
+Many-to-1 agent / event
+audit_events
+id, actorId, action, target, beforeAfter, ts
+Append-only
+invoices
+id, subscriptionId, amount, gst, pdfUrl
+Many-to-1 subscription
+feature_flags
+id, key, scope, value
+Read by all services
+prospects
+id, mobile, name, electionType, constituencyId, status, attributedFieldStaffId
+Pre-payment lightweight record (Section 7.37)
+payments
+id, prospectId or candidateId, planId, amount, gst, razorpayId, status, refundedAt
+One row per Razorpay attempt
+expense_ledger
+id, candidateId, date, category, vendor, amount, eventId, billUrl, locked
+Section 7.23
+surveys
+id, candidateId, name, channel, schedule, status
+Section 7.25
+survey_responses
+id, surveyId, voterId, answers, geoTag, ts
+Section 7.25
+consents
+id, subjectId (voter or user), purpose, channel, evidenceUrl, expiresAt, withdrawnAt
+Section 7.27
+live_streams
+id, candidateId, eventId, destinations, scheduledAt, recordingUrl, peakViewers
+Section 7.24
+events_logistics
+id, candidateId, eventId, permissions, vehicles, vendors, security, roster
+Section 7.31
+press_releases
+id, candidateId, body, embargoUntil, distributionList, sentAt
+Section 7.30
+press_clippings
+id, candidateId, url, outlet, sentiment, topic, capturedAt
+Section 7.30
+booth_history
+id, constituencyId, boothId, electionYear, partyShares, turnout
+Section 7.32
+ai_guardrail_logs
+id, candidateId, prompt, model, provider, outputHash, decision, reason, ts
+Section 7.28, 12-month retention
+geo_nodes
+id, type, parentId, name, code, geoJson, level, populationEst
+Section 7.41 unified hierarchy
+geo_node_demographics
+id, geoNodeId, year, ageBands, genderRatio, literacy, occupationMix, religionMix, casteMix?
+Snapshot per year, optional sensitive fields
+geo_node_results
+id, geoNodeId, electionYear, partyShares, turnout, winner, margin
+Past results store; feeds Section 7.32 + 7.42
+opportunity_indices
+id, geoNodeId, candidateId or partyId or null, score, tier, effortApplied, computedAt
+Per-node-per-actor index, refreshed daily
+area_watches
+id, ownerType (super/party/candidate/aspirant), ownerId, geoNodeIds[ ], priority, since
+Section 7.43 long-term watch list
+area_plans
+id, areaWatchId, electionId or targetDate, milestones, kpis, budgetEstimate, status
+Section 7.43 multi-year plan
+area_intel_events
+id, geoNodeId, type (news/social/agent/survey), payload, source, ts
+Continuous data ingest feeding the index
+7. Functional Requirements
+7.1 Authentication and User Management
+FR-AUTH-001 Users register via email, mobile (OTP) or Google / Facebook OAuth.
+FR-AUTH-002 Phone OTP via SMS (MSG91) is the primary login method.
+FR-AUTH-003 JWT-based access tokens (60-minute lifetime) with rotating refresh tokens (7 days).
+FR-AUTH-004 Role-Based Acc ess Control enforced at API and database (Postgres RLS) layers.
+FR-AUTH-005 Subscriber Admins can invite team members via email or WhatsApp link with a specific role.
+FR-AUTH-006 A subscriber account may manage multiple candidates / campaigns, gated by pla n tier.
+FR-AUTH-007 Optional Two-Factor Authentication (TOTP) for any role; mandatory for SUPER_ADMIN, ADMIN, OPS.
+FR-AUTH-008 User profile fields: photo, name, designation, contact, area assignment.
+FR-AUTH-009 Per-user activity log: actions, login histor y, IP, device.
+FR-AUTH-010 Bulk import of agents / volunteers from CSV / Excel.
+FR-AUTH-011 Session management with active-device list and force-logout.
+FR-AUTH-012 KYC capture: full name, photograph, government ID (Aadhaar / Voter ID / PAN) and selfie liveness; documents stored encrypted in R2.
+7.2 Candidate and Party Profile Management
+FR-CAND-001 Rich candidate profile: name, photo, party affiliation, election type, constituency, bio, manifesto.
+FR-CAND-002 Upload campaign documents (affidavit, nomination form, asset declaration).
+FR-CAND-003 Brand kit: party symbol, candidate logo, primary / secon dary colours, fonts, official photographs.
+FR-CAND-004 Multiple candidates per account for political consultants and parties, gated by plan tier.
+FR-CAND-005 Public-facing SEO-friendly candidate microsite auto-generated from profile data; URL example.com/{ slug} or candidate.example.com.
+FR-CAND-006 Both party-affiliated and independent candidates supported.
+FR-CAND-007 Social account linking: Facebook Page, Instagram Business, YouTube Channel, Twitter / X, LinkedIn.
+FR-CAND-008 Candidates tagged short_term (associated with a specific election with hard end date) or long_term (continuous public-profile builder).
+FR-PARTY-001 Party account type that manages many candidate accounts under it.
+FR-PARTY-002 Centralized branding, messaging guidelines and content te mplates for the party.
+FR-PARTY-003 Party-level analytics aggregated from all candidate sub-accounts.
+FR-PARTY-004 Party worker / agent pool assignable across multiple constituencies.
+7.3 Constituency, Area and Booth Management
+FR-AREA-001 Configurable are a hierarchy: Country -&gt; State -&gt; District -&gt; Constituency / Ward -&gt; Sector / Booth.
+FR-AREA-002 Import area / ward / booth data via CSV or manual entry.
+FR-AREA-003 Map integration (OpenStreetMap + Leaflet) to visualize areas, booths and agent coverage.
+FR -AREA-004 Custom micro-zones (mohalla, colony, building, housing society) within wards.
+FR-AREA-005 Assign responsibility (area coordinators, agents) to each geographic zone.
+FR-AREA-006 Register all polling booths with address, booth number and estimated voter count.
+FR-AREA-007 Assign one or more polling agents per booth.
+FR-AREA-008 Booth-wise voter list upload (name, voter ID, address, contact); strictly tenant-isolated.
+FR-AREA-009 Mark voters as Confirmed Supporter, Likely Supporter, Swing, Likely Opp osition, Opposition, Unknown.
+FR-AREA-010 Booth-wise performance prediction and target setting.
+7.4 Campaign Planning and Calendar
+Each candidate gets a campaign workspace with a timeline anchored to election dates plus configurable lead and tail buffers.
+Built-in milestone templates: announcement, manifesto release, door-to-door drives, rallies, silent period, polling day, results.
+Daily task board shared with the entire volunteer hierarchy.
+Geo-tagged rally planner with route, venue, start time and crowd estimate.
+Automatic reminders, escalations and closure logs.
+7.5 Social Media Campaign Management
+FR-SMM-001 Connect Facebook Page via Meta Graph API (OAuth).
+FR-SMM-002 Connect YouTube chann el for video upload and live-stream scheduling.
+FR-SMM-003 Connect Instagram Business Account via Meta Graph API.
+FR-SMM-004 Connect Twitter / X via Twitter API v2.
+FR-SMM-005 WhatsApp Business API integration via 360dialog.
+FR-SMM-006 Telegram bot / channel integration.
+FR-SMM-007 Unified content calendar across all platforms.
+FR-SMM-008 Create and schedule posts for one or many platforms simultaneously.
+FR-SMM-009 Post types: image, video, story, carousel, text, poll.
+FR-SMM-010 Auto-r esize / optimize media per platform spec (1:1 IG feed, 9:16 reel / story, 16:9 YouTube, 4:5 Facebook).
+FR-SMM-011 In-browser graphic editor (Fabric.js / Canvas) with branded templates.
+FR-SMM-012 Bulk scheduling via CSV upload.
+FR-SMM-013 Approval workflow : creator -&gt; manager -&gt; approve / reject -&gt; publish.
+FR-SMM-014 Re-share or boost existing posts.
+FR-SMM-015 Mention tracking across Facebook and Twitter.
+FR-SMM-016 Sentiment analysis on comments and mentions.
+FR-SMM-017 Competitor public social media tra cking.
+FR-SMM-018 Alerting on viral negative content or trolling attacks.
+7.6 WhatsApp Campaign Sub-Module
+FR-WA-001 Broadcast lists segmented by area / group / role.
+FR-WA-002 Approved political template management on WhatsApp Cloud API.
+FR-WA-003 Schedul e WhatsApp blasts for events, rallies and polling-day reminders.
+FR-WA-004 WhatsApp chatbot for voter FAQ automation.
+FR-WA-005 Track delivery and read receipts where the API supports it.
+FR-WA-006 Generate shareable WhatsApp text + image cards for grassroots forwarding.
+7.7 AI Content and Speech Generation
+FR-AI-001 AI-powered content generation using Groq Llama 3.3 70B as primary; OpenAI GPT-4o-mini as fallback; Anthropic Claude Haiku as a premium- tier option.
+FR-AI-002 Content in Hindi, English, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Punjabi, Odia, Malayalam, Assamese, Urdu, Bhojpuri, Maithili and other Indian languages, with translation by Bhashini and AI4Bharat IndicTrans2 where help ful.
+FR-AI-003 Language auto-detection from candidate's constituency.
+FR-AI-004 Content types: social media post, press release, WhatsApp message, rally announcement, door-to-door script, pamphlet text, manifesto point, slogan.
+FR-AI-005 Speech drafts: ral ly, public address, indoor meeting, victory, concession, interview prep.
+FR-AI-006 Customize speech by audience type (youth, women, farmers, businessmen, seniors), area / locality, local issues, party ideology.
+FR-AI-007 Inject local context: recent events , local development projects, constituency-specific pain points.
+FR-AI-008 Speech templates per election level (panchayat, MLA, MP) with tone calibration.
+FR-AI-009 Speech-to-text and text-to-speech (TTS) for candidate self-recording and playback; TTS used to generate robocall audio.
+FR-AI-010 AI rewriter: paste content -&gt; improve tone, fix grammar, add emotional appeal.
+FR-AI-011 Candidate knowledge base: store manifesto, achievements and promises so AI references them.
+FR-AI-012 Area issue database: crowd -sourced and manually entered local issues per ward / zone.
+FR-AI-013 Event-based auto-content: Independence Day, Diwali, regional festivals, polling-day reminders.
+FR-AI-014 Opposition counter-content: input opponent's claim -&gt; AI generates rebuttal.
+FR-AI-015 Hashtag generator with area awareness and trend hints.
+FR-AI-016 AI image generation for posters via Stability AI / DALL-E.
+FR-AI-017 Pre-built customizable poster templates (campaign poster, rally announcement, achievement card, festival wishes).
+FR-AI-018 Brand-consistent visuals using candidate's colours, logo and p hoto.
+FR-AI-019 Video script generation for YouTube / Reels.
+FR-AI-020 AI quota tracked per plan; overage requires add-on credit pack.
+7.8 Campaign Template Library and Auto-Publish Engine
+FR-TPL-001 Platform admins maintain a central library of templates by election type, content type (poster, speech, SMS, WhatsApp, video script, slogan), occasion, language and party ideology.
+FR-TPL-002 Template types: image / poster, motion video, text post, SMS, WhatsApp, speech / script, slogan, robocall audio script, email newsletter.
+FR-TPL-003 Each template uses handlebars-style placeholders: {{candidate_name}}, {{candidate_photo}}, {{party_name}}, {{party_logo}}, {{candidate_logo}}, {{constituency_name}}, {{area_name}}, {{election_type}}, {{election_date}}, {{candid ate_slogan}}, {{chief_issue}}, {{party_color_primary}}, {{party_color_secondary}}, {{agent_name}}, {{booth_number}}, {{voter_name}}, {{rally_date}}, {{rally_venue}}, {{rally_time}}, plus {{custom_field_1}} to {{custom_field_5}}.
+FR-TPL-004 Image templates rendered server-side using Sharp.js / Canvas from a JSON layer config.
+FR-TPL-005 Live preview with the candidate's actual data filled in before publishing.
+FR-TPL-006 Template versioning; admins can update; existing campaigns are notified, not force-updated.
+FR-TPL-007 Candidates can create their own private templates.
+FR-TPL-008 Clone a platform template and customize it as a private template.
+FR-TPL-009 Template folde r organization by category, occasion, language.
+FR-TPL-010 Template usage analytics: most-used and best-performing templates by engagement.
+FR-TPL-011 One-click publish: select template -&gt; auto-fill placeholders -&gt; preview -&gt; publish to one or many channel s.
+FR-TPL-012 Scheduled auto-publish on a date / time.
+FR-TPL-013 Recurring auto-publish (e.g., daily 7am voter motivation in last seven days).
+FR-TPL-014 Channel selector: any combination of supported channels per publish action.
+FR-TPL-015 Channel-specif ic adaptation: image crop, text length and hashtag formatting.
+FR-TPL-016 Per-channel publish status: queued -&gt; sent -&gt; delivered / posted -&gt; failed with reason.
+FR-TPL-017 One-click retry of failed publishes.
+FR-TPL-018 Bulk personalized blast: select tem plate + segment + channel; system generates a per-recipient version (voter name, area name) and sends rate-limited.
+FR-TPL-019 Election Day Kit: ten to fifteen pre-built templates (morning motivation, mid-day push, thank-you) that fire automatically on a p reset schedule when Election Day Mode is activated.
+7.9 Supported Broadcast Channels
+Channel availability is gated by subscription plan tier.
+#
+Channel
+Type
+API / Provider
+Plan Availability
+1
+Facebook Page
+Post, Story, Reel, Event, Poll
+Meta Graph API
+All plans
+2
+Facebook Groups
+Post to managed groups
+Meta Graph API
+Plan 2+
+3
+Instagram
+Feed, Story, Reel, Carousel
+Meta Graph API
+Plan 2+
+4
+YouTube
+Video, Community, Live
+YouTube Data API v3
+Plan 2+
+5
+WhatsApp Broadcast
+Template message, media, document
+360dialog / Meta Cloud API
+All plans
+6
+WhatsApp Group
+Message via authorized agent device
+WhatsApp Cloud API (preferred)
+Plan 2+
+7
+Telegram Channel
+Text, image, video, poll, document
+Telegram Bot API
+Plan 2+
+8
+Telegram Group
+Message to managed groups
+Telegram Bot API
+Plan 3+
+9
+Twitter / X
+Tweet, thread, poll, media
+Twitter API v2
+Plan 2+
+10
+Koo
+Vernacular post (if API available)
+Koo API
+Plan 3+
+11
+ShareChat
+Hindi / regional post
+ShareChat API
+Plan 3+
+12
+LinkedIn
+Post (urban / professional)
+LinkedIn API v2
+Plan 3+
+13
+SMS
+Promotional / Transactional
+MSG91 / Fast2SMS / Exotel
+All plans (quota)
+14
+Robocall / IVR
+Pre-recorded voice + IVR survey
+Exotel / Knowlarity / Ozonetel
+Plan 3+ / Add-on
+15
+Email Newsletter
+HTML / plain email
+Resend (V1) / Amazon SES (V2 scale)
+Plan 2+
+16
+Google Business Profile
+Post to GMB
+Google My Business API
+Plan 3+
+17
+Push Notification
+App push to supporters
+Firebase FCM
+All plans
+18
+Printed QR Campaign
+QR linking to microsite / WhatsApp
+Internal QR generator
+All plans
+WhatsApp Group messaging defaults to the official Cloud API; unofficial WhatsApp Web JS is disabled to avoid Terms of Service risk.
+Koo and ShareChat APIs may have limited functionality; manual copy-paste fallback is provided when API is unavailable.
+Roboc all campaigns require pre-approval of audio scripts and TRAI DND compliance; the platform enforces this through an approval workflow before any blast.
+7.10 Voter Outreach and Communication
+FR-VTR-001 Import voter lists per booth / ward (CSV / Excel) - strictly candidate-private data.
+FR-VTR-002 Voter fields: name, age, gender, address, voter ID, phone, family head, optional caste tag, contact status.
+FR-VTR-003 Voter segmentation by demographic, area, support status.
+FR-VTR-004 Per-voter contact log: calls, visits, WhatsApp / SMS messages.
+FR-VTR-005 Mark CS / LS / SW / LO / OP statuses.
+FR-VTR-006 Family linkage to enable household-level outreach.
+FR-VTR-007 Bulk SMS to segments via MSG91 / Fast2SMS.
+FR-VTR-008 Robocall / IVR campaigns via Exotel / Knowlarity.
+FR-VTR-009 Personalized letter / pamphlet generation per voter (mail-merge).
+FR-VTR-010 Election-day mobilization: reminders to confirmed supporters with booth info.
+FR-VTR-011 Voter grievance ca pture: public form -&gt; tickets routed to candidate's team.
+FR-VTR-012 Door-to-door canvassing: agent app shows assigned houses on map; mark visit; capture feedback.
+FR-VTR-013 Per-household feedback form: issues raised, support intent, contact made.
+FR-VTR- 014 Real-time canvassing heatmap for the campaign manager.
+7.11 Agent / Supporter / Volunteer Management
+FR-AGT-001 Add / invite agents (Chief Supporter, Booth Agent, Volunteer) by phone or email.
+FR-AGT-002 Agent profile: name, photo, contact, area assign ment, role, optional voter ID.
+FR-AGT-003 Hierarchical structure: District In-charge -&gt; Area / Sector In-charge -&gt; Booth Agent -&gt; Volunteer.
+FR-AGT-004 Assign one or more agents per booth as official Polling Agents.
+FR-AGT-005 Agent capacity tracking to pr event over- or under-assignment.
+FR-AGT-006 Bulk import of agents from Excel / CSV.
+FR-AGT-007 Assign tasks (door-to-door, voter calls, pamphlet distribution, event attendance) to agents.
+FR-AGT-008 Task lifecycle: assigned -&gt; accepted -&gt; in-progress -&gt; co mpleted -&gt; verified.
+FR-AGT-009 GPS-based check-in for agents at booths, rallies and events.
+FR-AGT-010 Agent performance dashboard.
+FR-AGT-011 Agent mobile app with simple UI: my tasks, check-in, voter feedback.
+FR-AGT-012 Volunteer self-registration via public form / link.
+FR-AGT-013 Skill tagging (speaker, driver, IT, social media, cooking, logistics).
+FR-AGT-014 Volunteer scheduling for rallies, events and drives.
+FR-AGT-015 Auto-generated PDF appreciation certificates for volunteers.
+7.12 Polling Booth and Election Day Management
+FR-POLL-001 Booth-wise turnout tracking: agents report estimated turnout every two hours.
+FR-POLL-002 Slip distribution tracking per booth (slips issued vs total voters).
+FR-POLL-003 Real-time alert if turnout in a booth is low; auto-trigger mobilization of supporters.
+FR-POLL-004 Mock poll / pre-poll survey to gather voter intent before election day.
+FR-POLL-005 Exit-poll quick capture by agents.
+FR-POLL-006 Counting-day tracker: agent at counting centre reports trends round by round.
+FR-POLL-007 Auto-generated Form 6 (Polling Agent Appointment Letter) PDF.
+FR-POLL-008 Election Day Mode auto-activates on polling date and elevates booth tracking, agent check-in and emergency alert UI.
+7.13 Analytics and Reporting
+FR-ANA-001 Social media performance: reach, impressions, engagement, follower growth per platform.
+FR-ANA-002 Content performance: top posts, b est time to post, content type comparison.
+FR-ANA-003 WhatsApp campaign stats: sent, delivered, read.
+FR-ANA-004 Microsite analytics: visits, page views, form fills (GA4 embed).
+FR-ANA-005 Agent activity: tasks assigned vs completed, coverage percent, acti ve agents.
+FR-ANA-006 Voter outreach progress: total, contacted, confirmed, pending.
+FR-ANA-007 Booth-wise heatmap colour-coded for strength.
+FR-ANA-008 Voter sentiment trend (CS / LS / SW / LO / OP over time).
+FR-ANA-009 Auto-generated daily campaign repo rt (PDF).
+FR-ANA-010 Booth-wise performance report.
+FR-ANA-011 Agent performance report.
+FR-ANA-012 Social media consolidated report.
+FR-ANA-013 Export of any analytics view to Excel / CSV.
+FR-ANA-014 Predictive election insights: simple regression / class ification on existing booth-wise contact and sentiment data to flag at-risk booths (V2).
+7.14 Subscription and Plan Management
+FR-PLAN-001 Multiple subscription tiers, see Section 9 for definitions.
+FR-PLAN-002 Plan gating: features, agent count, AI credit s, social accounts, SMS quota all tied to plan.
+FR-PLAN-003 No free trial. Entry is a refundable Minimum-Paid Trial: a candidate must pay the cheapest applicable plan (Plan 5 Institutional INR 299 or Plan 1 Panchayat INR 499) before a Candidate Profile is created. A 48-hour money-back window applies if no content has been published; refunds processed via Razorpay automatically. See Section 7.37 (Pay-Before-Profile).
+FR-PLAN-004 Self-serve upgrade and downgrade with prorated billing; downgrade scheduled to e nd of cycle to avoid mid-campaign disruption.
+FR-PLAN-005 Add-on purchases: extra AI credits, extra SMS, extra social accounts, extra robocall minutes, extra image generations.
+FR-PLAN-006 Razorpay primary; Cashfree fallback. UPI, cards, net-banking, EMI, wallets.
+FR-PLAN-007 Automatic GST-compliant invoice generation per payment.
+FR-PLAN-008 Payment retry and dunning management.
+FR-PLAN-009 Promo codes and referral discounts.
+FR-PLAN-010 Election-linked plans expire on Election Result Date when chosen.
+7.15 Notifications
+FR-NOTIF-001 In-app notifications for all important events.
+FR-NOTIF-002 Mobile push via Firebase FCM.
+FR-NOTIF-003 Email notifications for billing, reports, team invitati ons (Resend in V1).
+FR-NOTIF-004 WhatsApp notifications for agents (task alerts, polling-day reminders).
+FR-NOTIF-005 Alert types: low booth turnout, viral negative post, agent missed check-in, plan expiry.
+FR-NOTIF-006 Per-user notification preferences.
+7 .16 Multi-Language Support
+FR-I18N-001 UI initially available in English, Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Gujarati, Punjabi, Odia.
+FR-I18N-002 Language selection per user (not system-wide).
+FR-I18N-003 AI-generated content in user's select ed language.
+FR-I18N-004 RTL support for Urdu.
+FR-I18N-005 All system emails / SMS / push notifications respect user's language.
+FR-I18N-006 Indic on-screen keyboards on the mobile apps.
+FR-I18N-007 Locale-aware date and currency formatting.
+7.17 Field Sta ff / Sales Agent CRM
+FR-STAFF-001 Admin creates field-staff accounts with role, region (state / district), contact, employee ID.
+FR-STAFF-002 Each FSE gets a unique referral / registration code; every candidate registered with that code is attributed to th em.
+FR-STAFF-003 Separate Staff Portal (web + mobile) distinct from candidate portal.
+FR-STAFF-004 Field-staff mobile app: lightweight, on-spot registration.
+FR-STAFF-005 Offline registration support: capture details offline, sync when connected.
+FR-STAFF- 006 Field-staff can create candidate accounts on-behalf-of.
+FR-STAFF-007 Registration flow: enter details -&gt; select plan -&gt; collect cash/UPI (logged manually) OR generate Razorpay payment link sent to candidate -&gt; account activated.
+FR-STAFF-008 Three fiel d payment modes: (a) collected (requires manager approval); (b) auto Razorpay link to candidate; (c) credit pending payment with expiry and auto-suspension.
+FR-STAFF-009 After registration the candidate receives onboarding SMS / WhatsApp with login and a g etting-started video link.
+FR-STAFF-010 Field-staff can view their entire candidate portfolio: plan, payment status, campaign activity, renewals.
+FR-STAFF-011 Hand-holding mode: field staff can assist a candidate with explicit consent; all actions logged.
+FR-STAFF-012 Sales dashboard per field staff: registrations, revenue, active subs, renewals, churn.
+FR-STAFF-013 Commission rates per plan tier (e.g., 15 perce nt of first-month revenue, 5 percent on renewals).
+FR-STAFF-014 Monthly commission payout report.
+FR-STAFF-015 Leaderboard for top performers.
+FR-STAFF-016 RSM consolidated view of all FSEs under them.
+FR-STAFF-017 Monthly registration targets per FSE with progress tracking.
+FR-STAFF-018 Internal broadcast (announcements, circulars) via in-app + WhatsApp.
+FR-STAFF-019 Training section: videos, product guides, pitch scripts.
+FR-STAFF-020 Candidate complaint escalation directly into Ops queue.
+7.18 Operations and Admin Panels
+FR-ADMIN-001 Platform-wide KPIs: candidates, active subs, MRR / ARR, churn, pending payments, active campaigns.
+FR-ADMIN-002 Revenue breakdown by plan, election type, region, field staff.
+FR-ADMIN- 003 Platform health: API quotas (Meta, YouTube, SMS), server load, error rates, queue depth.
+FR-ADMIN-004 Global search across candidates, agents, subscribers, transactions.
+FR-ADMIN-005 Candidate list with rich filters.
+FR-ADMIN-006 Full candidate detail view: subscription, payment, AI credit usage, social connections, campaign log, tickets.
+FR-ADMIN-007 Edit any candidate field with mandatory reason note and audit trail.
+FR-ADMIN-008 Impersonate candidate for troubleshooting (full audit log).
+FR-ADMIN-009 Manual upgrade / downgrade with reason and prorated billing adjustment.
+FR-ADMIN-010 Extend subscription expiry (e.g., election postponed).
+FR-ADMIN-011 Suspend account; candidate sees suspension and appeal options.
+FR-ADMIN-012 Permanently delete account (subject to retention rules).
+FR-ADMIN-013 Add free AI / SMS credits as goodwill.
+FR-ADMIN-014 Flag account for review.
+FR-ADMIN-015 All subscriptions filterable by status.
+FR-ADMIN-016 Manual payment recording for offline / cash collected by field staff.
+FR-ADMIN-017 Refund processing via Razorpay.
+FR-ADMIN-018 Coupon / discount management.
+FR-ADMIN-019 Bulk billing actions: payment reminders, expire all overdue.
+FR-ADMIN-020 Daily / monthly / quarterly revenue reports exportable as Excel.
+FR-OPS-001 Support ticket system.
+FR-OPS-002 Ticket categories: billing, social account, AI content, feature request, bug, account access.
+FR-OPS-003 Ticket SLA timer with overdue highlightin g.
+FR-OPS-004 Internal-only notes on tickets.
+FR-OPS-005 Escalation to senior ops / admin.
+FR-OPS-006 Canned responses library.
+FR-OPS-007 Ops can directly edit candidate data to resolve issues.
+FR-OPS-008 Append-only change log of every admin / ops edit.
+FR-OPS-009 Content moderation queue for AI content flagged for hate speech / MCC violation keywords.
+FR-OPS-010 Social account health monitor (expired tokens, revoked permissions, API errors).
+FR-ADMIN-021 Create / edit / publish / unpublish / delete platf orm-level templates.
+FR-ADMIN-022 Template categories and tags.
+FR-ADMIN-023 Push a new template to all active candidates of a plan tier with notification.
+FR-ADMIN-024 Review and approve / reject candidate-submitted templates for verified badge.
+FR-ADMIN- 025 Global slogan library (party, ideology, language, level).
+FR-ADMIN-026 Platform-wide announcement banner.
+7.19 Super-Admin Command Center
+Country / state / district / organization-level dashboards with election calendars.
+Probable candidate pipeline wi th conversion funnel; pre-populate probable candidates against an election before they sign up.
+Real-time KPIs: active candidates, MRR, ARR, churn, content volume, channel send volume, agent network size.
+Graphical analytics: time-series, geographic heat m aps, party-level comparison, channel ROI.
+Long-term candidate watchlist with engagement signals and next-probable-election.
+Data retention controls: configure how long to retain a short-term candidate's records once their election concludes.
+Financial cons ole: payouts to field staff, commissions, refunds, GST liability.
+Content audit: full-text search across published content for compliance review.
+Multi-Level Opportunity Heatmap (Section 7.42): drill from country down to micro-zone showing OpportunityIndex tier, EffortApplied score and the gap between them; same data filterable by party, by candidate or unfiltered for whole-market view.
+At-Risk Area s alert feed: any GeoNode whose Opportunity Index drops by more than 15 points week over week, or whose opposing-party content volume spikes, raises a Super-Admin alert.
+Long-Term Aspirant Pipeline (Section 7.43): list of profile-builder accounts with thei r adopted Area Watches, plan milestones and predicted next-election readiness.
+7.20 Campaign and Subscription Lifecycle
+FR-LIFE-001 Every subscription has explicit Start Date and End Date set at purchase.
+FR-LIFE-002 Default end-date calculation: trial = s tart + 7 days; standard = start + 30 / 60 / 90 days; election-linked = Election Result Date.
+FR-LIFE-003 Admin or field staff can override start / end dates with reason.
+FR-LIFE-004 Candidate sees subscription status, dates and days remaining on their dash board.
+FR-LIFE-005 Renewal reminders at 30, 15, 7, 3, 1 days and on expiry via SMS, WhatsApp, email, in-app.
+FR-LIFE-006 Auto-renewal where mandate exists; 7-day grace period on payment failure before suspension.
+FR-LIFE-007 A Campaign is distinct from a s ubscription; one subscription may contain multiple campaigns.
+FR-LIFE-008 Campaign fields: name, election type, constituency, campaign start date, polling date, result date, status.
+FR-LIFE-009 Campaign statuses: Draft -&gt; Active -&gt; Election Day -&gt; Post-Ele ction -&gt; Archived -&gt; Deleted.
+FR-LIFE-010 Campaign Start Date unlocks publishing, agent assignment, voter outreach.
+FR-LIFE-011 On polling date Election Day Mode is auto-activated.
+FR-LIFE-012 On Result Date + 3 days the candidate is prompted to (a) Archiv e, (b) Start a new campaign, or (c) Close account.
+FR-LIFE-013 Post-election read-only mode: view all data; no new publishing / outreach unless renewed.
+FR-LIFE-014 Self-serve upgrade is immediate with prorated credit.
+FR-LIFE-015 Upgrade applies immediate ly.
+FR-LIFE-016 Downgrade scheduled to end-of-cycle.
+FR-LIFE-017 On downgrade, if usage exceeds new plan limits, warn the candidate and enforce on the downgrade date.
+FR-LIFE-018 Plan-change history visible to admin and candidate.
+FR-LIFE-019 Admin-forced downgrade with notification.
+7.21 Candidate Data Retention and Ar chival
+Account State
+Description
+Default Retention
+Active
+Paying within subscription period
+Full access; no restrictions
+Minimum-Paid Trial
+Paid entry plan within first 48 hours (refundable)
+Treated as Active during the window; if refund granted, account soft-deleted in 24 hours
+Expired
+Payment lapsed, grace period over
+Read-only 30 days then soft-delete
+Manually Cancelled
+Candidate-requested cancellation
+Read-only + export window 30 days then soft-delete
+Archived Campaign
+Campaign ended, subscription renewed
+Compressed; readable not editable
+Permanently Deleted
+Admin- or candidate-initiated full deletion
+Hard delete after 90-day buffer
+FR-RET-001 Active data retained in full during subscription plus a 90-day post-expiry buffer.
+FR-RET-002 After buffer, account enters Soft Delete - hidden from dashboards, cold-storage for 180 days.
+FR-RET-003 After 270 days total, data is permanently purged including from backups; candidate notified before final purge.
+FR-RET-004 Voter data follows accelerat ed rule: deleted 90 days after Result Date regardless of subscription status; candidate warned and can export.
+FR-RET-005 On request, candidate can export everything as a ZIP (content, social history, voter CSV, agent list, analytics, billing).
+FR-RET-006 Right-to-erasure (DPDP Act 2023) processed within 72 hours; 30-day pre-deletion window.
+FR-RET-007 Anonymized aggregate analytics retained indefinitely for product improvement.
+FR-RET-008 Long-term candidates can be marked Perennial; auto-deletion paused; they pay a Dormant Plan rate of INR 99 per month.
+FR-RET-009 Dormant Plan: read-only access to archived campaigns, retained voter database, retained templates, basic profile - no active publishing or AI credits.
+FR-RET-010 Archive action: stop scheduled po sts, revoke agent access, compress media, generate Campaign Summary PDF, lock data read-only.
+FR-RET-011 Archived campaigns can be reactivated for by-elections or re-runs.
+7.22 Public Mini-Site
+Auto-generated mini-site per candidate with manifesto, gallery, rally calendar, contact form, donation-disclaimer page.
+Theme follows candidate's brand kit; SEO basics handled automatically (open graph, schema.org PoliticalParty / Person, sitemap.xml).
+QR code generation for printed pamphlets that link to the mini-site or a WhatsApp opt-in flow.
+Public grievance form integr ated with the candidate's ticket workflow.
+7.23 Election Expenditure Tracker
+Section 77 of the Representation of the People Act, 1951 caps a candidate's election expenditure (presently around INR 95 lakh for a Lok Sabha seat in larger states and INR 40 lak h for a Vidhan Sabha seat). Form 26A and the daily expenditure register must be filed within 30 days of results. This module is mandatory for Plan 3 and Plan 4 and a major reason candidates upgrade.
+FR-EXP-001 Configurable expenditure cap per election type and state, sourced from a central catalogue editable by Admin.
+FR-EXP-002 Expense ledger with ECI-prescribed categories: publicity, travel, public meetings, agents, office, miscellaneous.
+FR-EXP-003 Every social-media boost, robocall blast, SMS campaign, poster print order or rally event auto-creates a draft expense entry with platform-known cost; the candidate confirms and approves.
+FR-EXP-004 Manual offline expense entry (cash receipts, vendor invoices) with image upload of bills.
+FR-EXP-005 Daily expend iture register printable in the exact ECI format.
+FR-EXP-006 Real-time expenditure cap meter on the dashboard with warnings at 70 / 90 / 100 percent of the cap.
+FR-EXP-007 Form 26A draft generation as PDF, ready for the candidate's CA / advocate to finaliz e.
+FR-EXP-008 Per-event expense roll-up linked to the Event entity (Section 7.31).
+FR-EXP-009 Audit log of every expense edit; locked once the candidate marks a day Closed.
+FR-EXP-010 Export to Excel for the candidate's auditor.
+7.24 Live Streaming Module
+FR-LIVE-001 Schedule and start live streams to Facebook Live, YouTube Live and Instagram Live from a single screen.
+FR-LIVE-002 Multi-stream-out: one rally feed broadcast simultaneously to multiple destinations (RTMP fan-out via a self-hosted Owncast or a managed Mux / Cloudflare Stream service).
+FR-LIVE-003 Pre-stream lobby with title, description, thumbnail, hashtags and RSVP.
+FR-LIVE-004 On-stream overlays: candidate name lower-third, party logo bug, donate-disclaimer ticker, sign-language window positio n.
+FR-LIVE-005 Auto-record to Cloudflare R2 with chapter markers; auto-publish a YouTube video and Instagram Reel highlight from the recording.
+FR-LIVE-006 Live chat moderation: keyword filters, slow-mode and ban list synchronized across destinations where the API supports it.
+FR-LIVE-007 Geo-blackout enforcement: refuse to start a stream during a constituency's silent period (FR-GEO-006).
+FR-LIVE-008 Live event analytics: peak concurrent viewers, watch time, drop-off curve, top countries / states.
+7.25 Vot er Survey and Mini-Poll Module
+FR-SURV-001 Survey designer with question types: single choice, multi choice, 1-5 rating, free text, mobile capture, photo upload.
+FR-SURV-002 Distribution channels: WhatsApp interactive buttons, SMS short-code reply, IVR (pr ess 1 / press 2), web form linked from the public mini-site, in-person via the agent app.
+FR-SURV-003 Per-respondent identity tying back to the voter table (when known) or anonymous capture (when not).
+FR-SURV-004 Live results dashboard with cross-tabs by booth, age band, gender, support status.
+FR-SURV-005 Scheduled recurring surveys for sentiment tracking weekly through the campaign.
+FR-SURV-006 Quota controls: stop accepting responses once a target N is reached p er booth.
+FR-SURV-007 Auto-routing: a No / Negative answer can fire a follow-up task for an agent to visit the household.
+FR-SURV-008 Survey templates per election level (panchayat, MLA, MP) with localized questions.
+FR-SURV-009 DPDP-compliant consent collection at survey start; explicit purpose specified.
+FR-SURV-010 Export to Excel and a one-click campaign-narrative report (AI-generated).
+7.26 Geo-Fencing of Outbound Messages
+Every political SMS, WhatsApp and robocall must remai n within the candidate's constituency to comply with ECI rules and to avoid wasting the candidate's quota.
+FR-GEO-001 Phone-number-to-PIN-code-to-constituency lookup at send time using a maintained mapping table; lookups cached in Redis.
+FR-GEO-002 Hard gu ardrail: any recipient whose mapped constituency does not match the campaign's constituency is rejected with a logged reason.
+FR-GEO-003 Soft warning when a recipient's mapping is unknown (new prefixes, ported numbers); operator can allow with reason or sk ip.
+FR-GEO-004 Bulk-list pre-flight check: before a blast is queued, the system shows in-fence vs out-of-fence counts so the campaign can decide.
+FR-GEO-005 Geo-fence applies equally to robocall lists and email lists.
+FR-GEO-006 Silent-period blackout: 48 hours before polling close, no political content publishes to any channel for any campaign whose constituency is voting; the rule is enforced at the publishing layer, not just in the UI.
+FR-GEO-007 Per-state silent-period calendar editable by Admin (differ ent states announce different schedules for the same election).
+FR-GEO-008 All blocked / allowed events captured in the audit log for post-election regulatory inspection.
+7.27 DPDP Consent Manager
+FR-CON-001 Consent ledger entity: one row per (voter or use r, purpose, channel, timestamp, evidence URL, expiry, withdrawal timestamp).
+FR-CON-002 Granular purposes: campaign updates, rally invitations, survey participation, fundraising appeals (when launched), product updates from NetaWin, agent task assignment.
+FR-CON-003 Voter-facing self-service portal at consent.netawin.com (or hosted under the candidate's mini-site) where any individual can view, modify or withdraw consent.
+FR-CON-004 Withdrawal honored within 24 hours platform-wide; outbound jobs that would have used the withdrawn consent are aborted before send.
+FR-CON-005 Every outbound message stores the consentId that authorized it; queries can produce that proof per message.
+FR-CON-006 Consent-renewal prompts at expiry; default expiry is 24 months unless the candidate sets it shorter.
+FR-CON-007 Children-specific protection: if voter age suggests under 18, all promotional consents are blocked.
+FR-CON-008 Privacy notice templates in 13 Indian languages; reading-level checked.
+FR-CON-009 Cross-border transf er disclosure: when AI generation is used, the consent screen explicitly informs that prompts may transit a US-hosted AI provider; the candidate can opt for India-hosted models only (Sarvam.ai, AI4Bharat) at lower quality.
+FR-CON-010 Data Protection Board complaint workflow: a single screen produces the full consent + processing trail for any individual on demand.
+7.28 AI Hallucination, Deepfake and Watermarking Guardrails
+FR-GUARD-001 Fact-grounding rule for AI-generated speeches and posts: numbers, dates, monetary figures and direct quotes are only inserted if the source is in the candidate's knowledge base or area-issue database; otherwise the model returns a placeholder.
+FR-GUARD-002 Pre-publish check that scans content for unverifiable specifics (e.g., '2,000 villages benefited', 'INR 50 crore allocated') and asks the candidate to confirm or remove.
+FR-GUARD-003 Image upload is hashed and compared against a library of known opposing- candidate face hashes (perceptual hash + face embedding); a match blocks upload pending Ops review.
+FR-GUARD-004 Every AI-generated image carries a visible NetaWin watermark and an EXIF tag identifying NetaWin as origin and the generation timestamp.
+FR-GUA RD-005 Every AI-generated video file embeds a C2PA-compatible content credential.
+FR-GUARD-006 AI-generated audio (TTS for robocalls) plays a 1-second 'AI generated voice' announcement at the start unless an exempt Plan 4 white-label override is set; even with override, the EXIF-equivalent metadata flag is required.
+FR-GUARD-007 Hate-speech, communal-incitement and personal-attack classifiers run on every piece of content before publishing; flagged items go to the Ops moderation queue.
+FR-GUARD-008 An AI Au dit Log captures, per generation: prompt, model, provider, timestamp, output hash, candidate, plan; retained 12 months.
+FR-GUARD-009 Opposing-candidate name / face appearing in AI-generated content triggers a policy check; allowed only with an attached sou rce URL.
+FR-GUARD-010 Public deepfake-grievance form on the marketing site: anyone can flag a NetaWin-watermarked asset for review with 24-hour SLA.
+7.29 Polling-Day Voter Slip Generation
+FR-SLIP-001 Generate per-booth printable PDF slips with the voter's name, age, gender, voter ID number, booth number, booth address, candidate logo and a QR code.
+FR-SLIP-002 QR code scanning by booth agents looks up the voter, marks status (Arrived / Voted / Not Yet) and updates booth turnout in near-real-time.
+FR-SLIP-003 Slip layouts are printable on standard A4 (10 to 12 slips per page) and on continuous-feed thermal rolls.
+FR-SLIP-004 Bulk export per booth as a single PDF; per-zone export as a zipped folder.
+FR-SL IP-005 Distribution-tracking screen shows slips printed vs slips distributed vs voters arrived per booth.
+FR-SLIP-006 Offline PDF re-generation in the agent app for booths with no internet.
+FR-SLIP-007 MCC-compliant: slip carries party symbol or candidate name only with the prescribed legal disclaimer; layout is approved by Admin and locked.
+FR-SLIP-008 DPDP guardrail: slip PDFs are encrypted with a per-booth password, expire 7 days after polling and are auto-purged from R2 after results-day + 30.
+7.30 Pres s and Media Relations
+FR-PRESS-001 Journalist contact database: name, outlet, beat, email, mobile, language, location, last-contacted, notes.
+FR-PRESS-002 Press-release composer with tone presets (announcement, rebuttal, condolence, achievement); AI assist ant draws from candidate knowledge base.
+FR-PRESS-003 Embargoed distribution: schedule a release for time T but allow whitelisted journalists to receive it at T-2 hours under embargo.
+FR-PRESS-004 Press conference scheduling with RSVP, accreditation pass P DF generation and venue map.
+FR-PRESS-005 Media coverage clipping: manual upload (URL or PDF) plus automated daily web-scrape of the candidate / party / opponent name across local and national outlets.
+FR-PRESS-006 AI tagging of clippings: outlet, sentimen t, topic, lead-quote extraction.
+FR-PRESS-007 Coverage timeline with filters by outlet, date, sentiment, language.
+FR-PRESS-008 Share-of-voice chart: candidate vs opponent mentions per week.
+FR-PRESS-009 Auto-generated weekly press digest emailed to the campaign manager.
+FR-PRESS-010 Press kit hosted on the public mini-site: high-res photos, bio, manifesto PDF, recent press releases.
+7.31 Event and Rally Logistics
+FR-EVENT-001 Event entity with type (rally , padyatra, door-to-door drive, indoor meeting, press conference, voter contact day).
+FR-EVENT-002 Permission documents tracking: police permission, district administration NOC, traffic permission, fire / safety NOC; upload PDF and capture validity dates.
+FR-EVENT-003 Vehicle pool management: list of campaign vehicles, drivers, KYC, license expiry, daily availability roster.
+FR-EVENT-004 Sound, stage and tent vendor assignments per event with quoted price and final price reconciliation against the expense l edger.
+FR-EVENT-005 Security plan: bouncers, ambulance arrangements, emergency contact, evacuation route.
+FR-EVENT-006 Volunteer roster per event: who is doing what (registration desk, garlanding, photography, water, refreshments).
+FR-EVENT-007 Crowd capac ity declared and enforced (block over-RSVP).
+FR-EVENT-008 Geo-tagged event location with map link auto-shared in the WhatsApp invitation template.
+FR-EVENT-009 Post-event report: actual attendance (estimated), social reach, expense reconciliation, candidat e's notes.
+FR-EVENT-010 Event data flows to the Expenditure Tracker, the Live Streaming module and the Crowd Estimation module.
+7.32 Booth-Level Historical Results Intelligence
+FR-HIST-001 Bulk import of ECI-published booth-wise results from past elections (PC and AC level).
+FR-HIST-002 Per-booth view shows: own party's vote share trend, opponent's vote share trend, turnout trend, swing index.
+FR-HIST-003 Booth classification: Stronghold / Loyal / Swing / Weak / Hostile based on configurable thresholds.
+FR-HIST-004 Resource recommendation: suggest where to focus rallies, agents and budget based on the classification.
+FR-HIST-005 Side-by-side comparison with current canvassing data to highlight booths that have shifted.
+FR-HIST-006 Available from Plan 2 onwards.
+7.33 Crowd Estimation
+FR-CROWD-001 Photographs of a rally crowd uploaded by agents are processed by an on-device or cloud-based density-counting mode l.
+FR-CROWD-002 Estimated count returned with confidence band; two photos from different angles improve accuracy.
+FR-CROWD-003 Estimates roll up to event reports and to comparative analytics across rallies.
+FR-CROWD-004 Privacy: faces are blurred before an y photograph is stored beyond the count operation.
+FR-CROWD-005 Results are advisory; the candidate's official declared count remains a manual entry.
+FR-CROWD-006 Available from Plan 3 onwards.
+7.34 Product Analytics (Internal)
+FR-ANL-001 Self-hosted PostHog instance (or Firebase Analytics for the mobile app) tracks user events: signup-started, plan-selected, payment-succeeded, content-published, agent-task-completed, rally-scheduled.
+FR-ANL-002 Funnel reports for the four critical paths: signup-to-paid, content-creation-to-publish, agent-invite-to-active, voter-import-to-first-contact.
+FR-ANL-003 Cohort retention: D1, D7, D30 and election-day-cohort retention.
+FR-ANL-004 Feature-usage heatmap sho wn in the Super Admin Command Center to guide future development.
+FR-ANL-005 Marketing site analytics: privacy-respecting (Plausible self-hosted) - page views, sources, conversion to signup form.
+FR-ANL-006 Razorpay event ingestion to attribute revenue per acquisition channel.
+FR-ANL-007 All analytics anonymize PII at ingest; no voter name, phone or address ever lands in PostHog or Plausible.
+FR-ANL-008 DPDP compliance: each user can see what events are tracked about them and request erasure.
+7.35 Public Ma rketing Website (netawin.com)
+The marketing site is the customer's first impression. It must be modern, fast, multilingual and oriented entirely around converting a visitor into a paid candidate. Site is built as part of the same monorepo (Next.js for SEO and edge-cached pages) and deployed to Vercel free tier.
+7.35.1 Landing Page Structure
+FR-MKT-001 Hero section with a Hindi-and-English split headline (e.g., 'Jeetne wala campaign yahan banta hai. Run a winning campaign in 30 minutes.'), candidate-photo pl aceholder mockup, primary CTA 'Start My Campaign' and secondary CTA 'Watch 90-second demo'.
+FR-MKT-002 Sticky top navigation: Services, Pricing, Success Stories, Resources, Login, Start Now button.
+FR-MKT-003 Election countdown widget that detects the visi tor's state and shows the next major election date with a 'Be ready' CTA.
+FR-MKT-004 Trust strip: logos of Razorpay, Meta, YouTube, WhatsApp Business, Google, Cloudflare, Bhashini, plus a payment-secured-by badge.
+FR-MKT-005 Services Grid showing 12 to 16 service cards (Multi-Channel Publishing, AI Content Studio, Volunteer Network, Voter Outreach, Polling-Day Mode, Live Streaming, Press Module, Expenditure Tracker, Booth Analytics, Public Mini-Site, Multi-Language, Election Day Kit). Each card has an icon, title, one-line benefit and a 'Learn more' link to its dedicated detail page.
+FR-MKT-006 ROI calculator: candidate inputs (election type, constituency size, current spend); output shows estimated reach gain and ground-coverage gain on NetaWin.
+FR-MKT-007 Pricing teaser with the five plan cards, monthly / event toggle and a clear 'No free tier - pay-and-try with refund' note.
+FR-MKT-008 Testimonial carousel with photo, name, designation, constituency, win/loss outcome and quote (placeholder content until re al customers exist).
+FR-MKT-009 How-it-works section: three steps - Pay &amp; Register, Connect Channels, Run Campaign - with a small illustration each.
+FR-MKT-010 Lead-capture form (name, mobile, election type, constituency, target election date) gated by Clo udflare Turnstile; submissions feed the field-staff CRM with state-based round-robin assignment.
+FR-MKT- 011 Footer : services, pricing, success stories, blog, privacy, terms, refund, cancellation, shipping (Razorpay required), grievance officer, contact, careers (placeholder), partner, press kit, sitemap, status page link, app-store badges, social handles.
+FR-MKT -012 Hindi / English language toggle persisted in localStorage; Bengali, Tamil, Telugu and Marathi added by Phase 2.
+FR-MKT-013 WhatsApp chat widget anchored bottom-right routing to the support inbox.
+FR-MKT-014 Performance budget: Lighthouse Performance &gt; = 90, LCP &lt; 2.0 s on 4G, CLS &lt; 0.1; achieved through Next.js static generation + image optimization + Cloudflare CDN.
+FR-MKT-015 SEO: schema.org Organization + Product + FAQPage, sitemap.xml, robots.txt, OpenGraph + Twitter Card meta, hreflang for language variants.
+FR-MKT-016 Razorpay merchant pages live and linked from footer (Privacy, Terms, Refund, Cancellation, Shipping, Contact, About) - mandatory for merchant approval.
+FR-MKT-017 Grievance Officer page lists name, designation, email, phone and resolution SLA per IT Rules 2021.
+FR-MKT-018 Newsletter signup integrated with Resend audience.
+FR-MKT-019 Mobile app store badges (Play Store, App Store) appear once apps are live; until the n a 'Get notified at launch' tile collects emails.
+FR-MKT-020 Custom 404 and 500 pages; status page subdomain status.netawin.com powered by BetterStack.
+7.36 Service Detail Pages
+Each service tile on the landing page links to a dedicated detail page follow ing a consistent template. Pages are individually addressable URLs (netawin.com/services/whatsapp-campaign, netawin.com/services/ai-speech-writer, etc.) so they index well for organic search.
+7.36.1 Common Layout
+FR-SVC-001 Hero band with service name, one -paragraph value proposition and a primary CTA scroll-locked to a 'Start with this service' button.
+FR-SVC-002 Who-is-this-for: candidate types, election levels and pain points addressed.
+FR-SVC-003 Core capabilities list with screenshots / mockups for the desktop and the mobile experience.
+FR-SVC-004 Outcome metric callouts: e.g., 'Average rally reach +320 percent', 'Saves 8 hours per week of agent coordination'.
+FR-SVC-005 Pricing tier badge: shows the lowest plan that includes this service, with an upsel l to higher tiers when relevant.
+FR-SVC-006 Frequently asked questions specific to the service (with FAQPage schema for SEO).
+FR-SVC-007 Two related-services tiles linking to other detail pages, encouraging exploration.
+FR-SVC-008 Sticky CTA bar appearing after 50 percent scroll: 'Start now from INR 299 / month'.
+FR-SVC-009 Support for an embedded YouTube product walkthrough up to 3 minutes.
+FR-SVC-010 Each detail page is editable from the Admin Panel (Section 7.18) - text, screenshots and CTAs - without re quiring a code deploy.
+7.36.2 Pages Required at Launch
+Multi-Channel Publishing
+AI Content Studio (text, image, video script)
+AI Speech Writer
+Volunteer &amp; Agent Network Manager
+Voter Outreach (SMS, WhatsApp, Robocall, Door-to-Door)
+Polling-Day Mode &amp; Booth Tracking
+Live Streaming
+Press &amp; Media Relations
+Election Expenditure Tracker
+Booth-Level Historical Intelligence
+Auto-generated Public Mini-Site
+Multi-Language Support
+Field-Staff CRM (for parties / consultants)
+Plan 4 White-Label (for parties)
+7.37 Pay-Before-Profile Registration Flow (Anti-Fake-Candidate)
+The platform deliberately removes any free-signup path. A Candidate Profile is created only after a successful minimum subscription payment. Until then the visitor exists only as a lightweight Prospect record.
+7.37.1 Flow
+Visitor lands on the marketing sit e or is registered by a field-staff agent.
+Visitor enters mobile number; receives OTP. The mobile is verified before any other step.
+Visitor selects election type, target election date and constituency (hierarchical picker).
+System suggests the cheapest ap plicable plan (Plan 5 INR 299 for institutional, Plan 1 INR 499 for panchayat / ward, etc.) as the Minimum-Paid Trial.
+Visitor pays via Razorpay (UPI, card, net-banking). Razorpay webhook confirms payment.
+On payment success, KYC is triggered: name, photog raph, government ID upload (Aadhaar / Voter ID / PAN), selfie liveness.
+KYC must clear within 24 hours; if not, the candidate is in Limited mode (no publishing, no SMS / WhatsApp send) until clear.
+Candidate Profile is now created; campaign workspace is pr ovisioned; onboarding wizard begins.
+If the candidate publishes any content within the first 48 hours, the payment is non-refundable. If they have not published, they may request a full refund within 48 hours from the dashboard, processed automatically via Razorpay.
+7.37.2 Functional Requirements
+FR-PAY-001 Prospect entity stores intent data (mobile, name, election type, constituency, source, attributedFieldStaffId, status, createdAt). Status enum: NEW -&gt; OTP_VERIFIED -&gt; PLAN_SELECTED -&gt; PAYMENT_PENDING -&gt; PAID -&gt; KYC_PENDING -&gt; KYC_CLEARED -&gt; CANDIDATE_CREATED.
+FR-PAY-002 Mobile OTP gate: a visitor cannot reach the payment screen without verifying the mobile.
+FR-PAY-003 Velocity rule: at most 1 paid registration attempt per mobile per 24 hours.
+FR-PAY-004 A nti-duplicate rule: the same Aadhaar / PAN / Voter ID cannot back two active candidate registrations for the same election.
+FR-PAY-005 Cloudflare Turnstile (free) on the prospect form to defeat scripted abuse.
+FR-PAY-006 If a payment succeeds but KYC ultim ately fails (Section 7.38), the payment is auto-refunded within 7 days less the gateway fee, with the candidate notified.
+FR-PAY-007 Field-staff registration uses the same flow but pre-fills the prospect form; payment is collected as Razorpay link, UPI, or cash (cash requires manager approval as per FR-STAFF-008).
+FR-PAY-008 All Prospect records older than 30 days with no payment are auto-purged.
+FR-PAY-009 Refund window: 48 hours from payment, conditional on no published content and no SMS / WhatsApp / rob ocall having been sent. Eligibility evaluated automatically on the refund button click.
+FR-PAY-010 Marketing site clearly states 'Pay-and-Try with 48-hour refund' on every CTA so expectations are unambiguous.
+FR-PAY-011 Renewal of the Minimum-Paid Trial is automatic on the same plan unless the candidate upgrades or cancels.
+FR-PAY-012 Prospect attribution to a field staff persists through to renewal commission for 12 months.
+FR-PAY-013 Entry-plan price is configurable per state and election type so panchayat-only states can have a lower entry; default is the lowest applicable plan.
+FR-PAY-014 Audit log of every Prospect transition with actor (visitor / field staff / system) and timestamp.
+FR-PAY-015 Right-to-erasure on a P rospect record processed within 72 hours.
+7.38 Anti-Fraud and Identity Verification
+FR-FRAUD-001 KYC vendor: Digio or HyperVerge for Aadhaar / PAN / Voter ID OCR + name match + DOB match + photograph match.
+FR-FRAUD-002 Live-selfie liveness check (eyes bli nk / head turn) to defeat photo-replay.
+FR-FRAUD-003 Name on candidate profile must match name on government ID within fuzzy threshold; mismatch flags Ops review.
+FR-FRAUD-004 PAN check returns active / inactive status; inactive blocks paid registration.
+F R-FRAUD-005 Voter ID check confirms the candidate is registered in the constituency they claim (where API supports - else manual upload).
+FR-FRAUD-006 Risk scoring: Indian-IP + matching state + Indian phone number + matching device locale combine into a lo w / medium / high risk score; high risk routes to manual Ops review.
+FR-FRAUD-007 Anti-VPN heuristic: paid registrations from datacenter IP ranges automatically trigger manual review.
+FR-FRAUD-008 Blacklist of mobile numbers, PANs and Aadhaar UIDs flagged for past abuse.
+FR-FRAUD-009 Velocity rule: at most 3 candidate registrations per field-staff per day without manager approval.
+FR-FRAUD-010 Manual KYC review queue with SLA 24 hours; outcome enum APPROVED / REJECTED / NEEDS_INFO with reason note.
+7.39 Cookie Banner and Privacy Controls (Marketing Site)
+FR-COOK-001 DPDP-compliant cookie banner on first visit: Accept All, Reject Non-Essential, Customize.
+FR-COOK-002 Cookies categorized: Essential (al ways on), Analytics (Plausible - first-party), Marketing (Meta Pixel, Google Ads).
+FR-COOK-003 Selection persisted in a first-party cookie for 12 months; can be revisited any time from the footer Privacy Settings link.
+FR-COOK-004 Server-side enforcement: marketing scripts only load when the visitor has opted in.
+FR-COOK-005 Privacy Settings page lets visitors download a copy of any data the site has collected about them and request deletion.
+7.40 Business-Hygiene Checklist (Non-Software, Reference)
+Tradema rk filing for NetaWin in classes 9, 35, 38 and 42 with the Indian Trade Marks Registry (cost approximately INR 9,000 with attorney fees).
+Cyber-liability insurance, INR 1 to 2 crore cover, premium approximately INR 40,000 to 60,000 per year for a solo SaaS at this risk profile.
+Vendor SLA templates and DPAs signed with: Razorpay, MSG91, 360dialog, Exotel, Groq, OpenAI, Digio, Cloudflare, Supabase, Vercel, Railway.
+Razorpay merchant onboarding documents kept current: GST certificate, PAN, bank statement, add ress proof, business website with mandatory pages.
+Annual ISO 27001 readiness self-assessment and internal SOC2-readiness checklist.
+Privacy impact assessment refreshed each major release.
+7.41 Multi-Level Geographic and Organizational Hierarchy
+The platform stores a single unified hierarchy of every administrative, electoral and institutional unit relevant to Indian campaigning. Every operational entity (candidate, agent, voter, content, ex pense, event, survey response, press clipping) carries a reference to a GeoNode at the deepest known level. This single tree replaces the implicit Country to Booth chain used in earlier versions of the document.
+7.41.1 Node Types and Tree Structure
+GeoNode is one entity with a typed self-reference. Multiple parallel branches descend from State because rural, urban, electoral and institutional governance run in different trees in India and a single node may belong to several at once.
+Administrative branch: C OUNTRY -&gt; STATE -&gt; DIVISION (where applicable) -&gt; DISTRICT -&gt; SUB_DIVISION -&gt; TEHSIL / TALUK / MANDAL -&gt; BLOCK -&gt; VILLAGE / TOWN.
+Rural local-body branch: STATE -&gt; ZILA_PANCHAYAT -&gt; BLOCK_PANCHAYAT (also Panchayat Samiti) -&gt; GRAM_PANCHAYAT -&gt; WARD.
+Urban l ocal-body branch: STATE -&gt; MUNICIPAL_CORPORATION / NAGAR_PALIKA / NAGAR_PANCHAYAT -&gt; ZONE -&gt; WARD.
+Cantonment / Industrial branch: STATE -&gt; CANTONMENT_BOARD or INDUSTRIAL_TOWNSHIP -&gt; WARD.
+Electoral branch: STATE -&gt; PARLIAMENTARY_CONSTITUENCY -&gt; ASSEMBLY_C ONSTITUENCY -&gt; POLLING_BOOTH -&gt; SECTOR / SUB_SECTOR -&gt; MICRO_ZONE (mohalla, colony, society, building, lane, RWA block).
+Institutional branch: ORGANIZATION (school, college, office, university, RWA, cooperative, club, association, union, trust) -&gt; DEPARTME NT -&gt; COMMITTEE -&gt; CLUB / SOCIETY / TEAM.
+7.41.2 Functional Requirements
+FR-GEO-LVL-001 Single GeoNode entity with type enum covering every node listed in 7.41.1; type drives icon, default zoom level on the map, and which fields are mandatory.
+FR-GEO-LVL-0 02 Each node has parentId (single primary parent), plus a parallelParents array of (relation, parentId) pairs so a single ward can simultaneously be Ward-of-Municipality and Sector-of-AssemblyConstituency without data duplication.
+FR-GEO-LVL-003 Nodes carr y: name (multilingual), short code (ECI-published where available), GeoJSON polygon (where available, else point), area in sq km, population estimate, last-update source.
+FR-GEO-LVL-004 Bulk import pipelines: ECI's PC and AC shapefiles, Census of India vil lage directory, State Election Commission ward lists, RBI urban list, MoPR Panchayati Raj data. Re-imports merge on stable codes; manual overrides are preserved.
+FR-GEO-LVL-005 Demographics snapshot per node per year: age bands, gender ratio, literacy rate , urban/rural mix, dominant occupations, religion mix; caste mix is optional and admin-gated due to sensitivity.
+FR-GEO-LVL-006 GeoNode picker UI is a hierarchical search-as-you-type that tolerates Hindi / English mixed queries and ECI codes.
+FR-GEO-LVL-00 7 Every operational entity (candidate, agent, voter, content, expense, event, survey, press clipping) stores a geoNodeId at the deepest level it knows about; rollups walk the parent chain.
+FR-GEO-LVL-008 Cross-tree queries supported: 'all GeoNodes that are simultaneously inside Patna District AND inside Patna Sahib Lok Sabha PC' returns the intersection.
+FR-GEO-LVL-009 Tenant isolation: voter and contact data remains candidate-scoped via RLS; geo nodes themselves are global reference data shared across tena nts.
+FR-GEO-LVL-010 Versioning of node definitions: when a constituency is delimited or a ward is split, the new and old codes are linked so historical analytics still resolve.
+7.42 Opportunity Index and Targeting Engine
+Every GeoNode receives a continuous ly updated Opportunity Index between 0 and 100. The index is computed per (GeoNode, Actor) where Actor is a candidate, a party, or null for the platform-wide view. A separate Effort Applied score captures how much campaign work has already gone into the no de, and the gap between the two surfaces the most actionable cells - high opportunity with low effort already applied.
+7.42.1 Inputs and Weighting
+Index inputs (default weights, all configurable per Admin):
+Historical results trend - 25 percent. Last three elections at the closest matching node, vote share trend, swing index.
+Current sentiment - 20 percent. Voter survey results (Section 7.25), social listening sentiment (Section 7.5), agent-reported feedback.
+Demographic alignment - 15 percent. Match between the node's demographic snapshot and the candidate's strongest cohorts.
+Opposition strength - 15 percent. Opponent vote share, opponent agent presence, opponent content volume.
+Coverage gap - 10 percent. Vot ers contacted vs total voters, agents present vs target, content reach vs population.
+Mobilization potential - 10 percent. Past turnout volatility, share of swing voters.
+Local-issue resonance - 5 percent. Match between the node's top issues (area-issue da tabase) and the candidate's manifesto.
+7.42.2 Tier Classification
+Each (GeoNode, Actor) is labelled into one of:
+HIGH_OPPORTUNITY - score 70 to 100; winnable with effort. Top priority for additional resources.
+LOYAL_HOLD - score 55 to 69 with strong histor ical support; maintain, do not over-invest.
+SWING_FOCUS - score 45 to 69 with high volatility; persuasion target.
+LOW_OPPORTUNITY - score 20 to 44; requires structural shift, not tactical effort.
+DEAD_GROUND - score 0 to 19; minimum viable presence only.
+7 .42.3 Functional Requirements
+FR-OPP-001 Compute the Opportunity Index daily for every (GeoNode, Actor) pair, store the result in opportunity_indices, retain 365 days of history per pair so trend charts are possible.
+FR-OPP-002 Effort Applied score (0 to 1 00) computed from: agents assigned per voter, content reach per voter, expenditure per voter, events per area, all normalized against plan-tier expectations.
+FR-OPP-003 Opportunity-Effort Gap = OpportunityScore minus EffortApplied; large positive gap means under-served high opportunity.
+FR-OPP-004 Tier transitions raise events: any node moving up or down a tier within a 7-day window triggers an alert to the candidate and to the Super Admin At-Risk Areas feed.
+FR-OPP-005 Resource Allocation Recommender: a da ily ranked list of recommended next actions per actor (e.g., 'Hold a rally in Ward 14, Patna' or 'Increase agent count in Block Panchayat Phulwarisharif'), grounded in the Opportunity-Effort Gap and the candidate's available plan capacity.
+FR-OPP-006 Recom mendation explainability: each recommended action shows the top three contributing factors so the candidate trusts the suggestion.
+FR-OPP-007 Override and feedback: the candidate can mark a recommendation as Done, Snoozed or Not Applicable; the engine lear ns from the feedback to weight similar recommendations in future.
+FR-OPP-008 What-if simulator: candidate sets a hypothetical agent count, expense or content volume for a node and previews the predicted index change.
+FR-OPP-009 Scope filters: opportunity d ashboard filterable by election type, language, demographic cohort and opposition party.
+FR-OPP-010 Confidence band: every score reports a low / medium / high data confidence based on input completeness; sparsely-instrumented nodes show wider bands.
+FR-OPP -011 Opportunity Index for the platform-wide actor (null) drives the Probable Candidates pipeline so Super Admin can identify nodes where no candidate is currently subscribed but opportunity is high - a sales lead generator.
+FR-OPP-012 Per-actor index visi bility: candidates see only their own; party admins see all candidates under the party; super admin sees everything.
+FR-OPP-013 Public anonymized Opportunity Snapshot (no PII, no candidate identifying data) can be shared on request as a marketing collatera l.
+FR-OPP-014 Index recompute is on-demand from the dashboard with a 5-minute cooldown to prevent abuse.
+FR-OPP-015 Index inputs and weights are versioned; the same node-day can be recomputed under an older weighting for back-test.
+7.43 Long-Term Area Watch and Pre-Election Targeting
+This module lets a candidate, party admin, super admin, or any aspirant on the Profile Builder plan adopt one or more areas years before an election, ingest data continuously, and execute targeted progra mmes well before the formal campaign begins. Long-term area data persists independently of any single campaign; archiving a campaign does not erase area intelligence.
+7.43.1 Concepts
+AreaWatch - a saved set of GeoNodes that an owner is paying attention to. Owners: super admin, party, candidate, aspirant (Profile Builder).
+AreaPlan - a multi-year plan attached to an AreaWatch with milestones, KPIs, target election date, budget envelope.
+AreaIntelEvent - any signal worth remembering for future planning: news mention, agent observation, survey response, social spike, opponent activity. Stored on the node, not the campaign.
+7.43.2 Functional Requirements
+FR-WATCH-001 Aspirant or candidate can create an AreaWatch by selecting any number of GeoNodes at any level f rom a single picker; mixed-level watches are allowed (e.g., one whole district plus three specific wards in another district).
+FR-WATCH-002 AreaWatch supports priority labels: PRIMARY, SECONDARY, EXPLORE.
+FR-WATCH-003 Continuous data ingestion runs against every node in any active AreaWatch even when no campaign is currently active: news scraping, social listening (Section 7.5), survey responses (Section 7.25), agent reports, opposition activity.
+FR-WATCH-004 Daily Area Brief: a per-AreaWatch digest emailed and shown in-app summarizing changes in Opportunity Index, key events, opposition activity and recommended actions.
+FR-WATCH-005 AreaPlan editor: pick a target election (auto-populated from the election catalogue) or a target date, set milestones (manifesto draft, three rallies, agent network, social handle build, voter database build), assign owners, set KPIs and budget.
+FR-WATCH-006 Pre-Campaign Tasks: long-term tasks generate even without an active campaign - door-t o-door drives in pre-monsoon season, festival presence, local issue interventions, monthly rally - all roll up to the AreaPlan timeline.
+FR-WATCH-007 Aspirant Mode: someone who has not yet declared a candidacy can run an AreaWatch and AreaPlan on Profile B uilder INR 799 per month or Dormant INR 99 per month if they are between active programmes; this is the V1 retention engine for off-season.
+FR-WATCH-008 Plan-tier gating: number of nodes in a watch is capped per plan (10 for Profile Builder, 50 for Plan 1, 200 for Plan 2, 1,000 for Plan 3, unlimited for Plan 4).
+FR-WATCH-009 Area-level voter and supporter data is stored under the AreaWatch when no active campaign exists, then automatically rebound to the new campaign once the candidate registers for an elec tion covering the same nodes.
+FR-WATCH-010 Multi-year trend dashboards per node: Opportunity Index, sentiment, opposition share, candidate's earned share trend over time.
+FR-WATCH-011 Pre-election countdown: every AreaPlan shows time remaining to its targe t election or date, with auto-generated milestone reminders at T-24, T-12, T-6, T-3 months.
+FR-WATCH-012 Hand-off: when the formal campaign begins for an AreaWatch's target election, the AreaWatch and AreaPlan content (voter list, supporter map, contact lo g, content history) is auto-promoted into the active Campaign workspace.
+FR-WATCH-013 Long-term retention exemption: AreaWatch and AreaIntelEvent records are retained as long as the watch is active plus 24 months, even if individual campaigns under the wat ch hit their data-retention purge window. Voter PII still follows FR-RET-004.
+FR-WATCH-014 Multi-owner watch sharing: a party admin can share an AreaWatch with a specific candidate sub-account; a candidate can co-own a watch with their campaign manager.
+FR -WATCH-015 Public-good mode for super admin: NetaWin can run platform-wide watches on every parliamentary and assembly constituency in India to feed the Probable Candidates pipeline (Section 7.42 FR-OPP-011).
+7.44 Drill-Down Dashboards and Comparative Repo rts
+FR-DRILL-001 Multi-Level Opportunity Heatmap: open the dashboard at Country level, click a state to drill, click a district to drill further, all the way down to micro-zone; the same map renders at every level using cached aggregates.
+FR-DRILL-002 Sele ctable map layers (toggle on / off): Opportunity Tier, Effort Applied, Voter Coverage Percentage, Content Reach, Expenditure-per-Voter, Opposition Activity, Turnout History, Sentiment.
+FR-DRILL-003 Comparative views: This-Node vs Sibling-Average, This-Node vs Last-Election Same-Node, This-Candidate vs Party-Average, This-Year vs Last-Year.
+FR-DRILL-004 Side-by-side compare: pick any two GeoNodes (any level) and view a pair of identical metric cards.
+FR-DRILL-005 Time-slider: replay how the Opportunity Index evolved over the last 12, 24 or 36 months.
+FR-DRILL-006 Per-node drawer: clicking a node opens a panel with summary KPIs, top issues, top opponents, recent intel events, agent and voter counts, and 'Recommended next actions' (Section 7.42).
+FR-DRILL-007 Saved views: any drill-down + filter + layer combination c an be saved and shared inside the tenant.
+FR-DRILL-008 Scheduled reports: any view can be emailed daily, weekly or monthly as a PDF and an Excel attachment.
+FR-DRILL-009 Role-aware visibility: super admin sees all nodes; party admin sees nodes where their party fields candidates; candidate sees only nodes inside their constituency hierarchy.
+FR-DRILL-010 Aspirant view: profile-builder users see their AreaWatch nodes only; comparative cohorts (sibling-average) are computed within their plan tier to keep the comparison fair.
+FR-DRILL-011 Mobile-friendly: drill-down dashboard renders responsively on the candidate mobile app with touch-friendly map controls.
+FR-DRILL-012 Offline snapshot: a candidate can download a one-page area-summary PDF per node for use when meeting voters in low-connectivity areas.
+FR-DRILL-013 Resource Allocation Recommender (Section 7.42 FR-OPP-005) appears on every node drawer with up to five next actions; a Plan button schedules them into the campaign calendar.
+FR-DRILL-014 Performance: heatmap renders within 1.5 seconds at country level; drill-step transition under 500 ms; achieved through pre-aggregated tile caches in Redis.
+FR-DRILL-015 Print-friendly export: a four-page PDF (Overview, Map, Top 10 Hot Nodes, Recommended Actions) downlo adable from any saved view.
+8. Non-Functional Requirements
+8.1 Performance
+NFR-PERF-001 - Web app page load under 3 seconds on 4G.
+NFR-PERF-002 - Mobile app cold start under 4 seconds.
+NFR-PERF-003 - API p95 response under 500ms under normal load.
+NFR-PERF-004 - Support 1,000 concurrent users in MVP, scale to 50,000 post-growth.
+NFR-PERF-005 - CSV import of 10,000 voters completes within 60 seconds.
+NFR-PERF-006 - Bulk publish job of 100,000 SMS / WhatsApp drains within 60 minutes assuming provider headroom.
+8.2 Scalability
+NFR-SCAL-001 - Backend horizontally scalable via Docker containers on Railway.
+NFR-SCAL-002 - Database designed to handle 10M+ voter records across all subscribers.
+NFR-SCAL-003 - CDN-backed media delivery via Cloudflare R2 + Clou dflare CDN.
+NFR-SCAL-004 - Queue-based async processing for SMS, AI generation, report generation (BullMQ).
+NFR-SCAL-005 - Constituency used as a logical partition key so future sharding does not require re-architecting.
+8.3 Reliability
+NFR-REL-001 - 99.5 percent uptime SLA for V1, raised to 99.9 percent post-V2 multi-AZ.
+NFR-REL-002 - Daily encrypted database backups; 30-day point-in-time recovery.
+NFR-REL-003 - Graceful degradation: if a third-party API is down, the platform queues actions and alerts oper ations.
+NFR-REL-004 - Election Day Mode invokes prioritized capacity reservations on hosting providers.
+8.4 Security
+NFR-SEC-001 - All data encrypted at rest (AES-256) and in transit (TLS 1.2+ with HSTS).
+NFR-SEC-002 - Voter data isolated per subscriber via Postgres RLS; no cross-tenant query path.
+NFR-SEC-003 - PII never written to logs.
+NFR-SEC-004 - API rate limiting and DDoS protection via Cloudflare.
+NFR-SEC-005 - OWASP Top 10 mitigations enforced; weekly automated dependency scans.
+NFR-SEC-006 - OAuth tokens stored encrypted; never exposed to the frontend.
+NFR-SEC-007 - Penetration testing before public launch (OWAS P ZAP / external auditor).
+NFR-SEC-008 - Secrets in Doppler or 1Password; rotated quarterly.
+NFR-SEC-009 - MFA mandatory for SUPER_ADMIN, ADMIN and OPS roles.
+NFR-SEC-010 - CERT-In incident notification commitment within six hours of detection.
+8.5 Privacy and Legal Compliance
+NFR-COMP-001 - Compliance with the Digital Personal Data Protection Act, 2023 (India), including consent, purpose limitation, and the right to erasure.
+NFR-COMP-002 - DLT registration of SMS templates per TRAI.
+NFR-COMP-003 - Election Commission of India guidelines on Social Media and Digital Advertisement (2019 onwards) implemented as auto-injected disclaimers.
+NFR-COMP-004 - Model Code of Conduct alert system: warns or blocks an action that may violate MCC during the silent period.
+N FR-COMP-005 - No voter data sharing between candidates; strict tenant isolation enforced at DB level.
+NFR-COMP-006 - Content moderation: AI content scanned for hate speech, communal incitement and deepfake risk before publishing.
+NFR-COMP-007 - Terms of Se rvice explicitly prohibit voter suppression, fake news and communal content.
+NFR-COMP-008 - Data residency in India - Mumbai or Hyderabad regions.
+NFR-COMP-009 - Records of all messages sent on a candidate's behalf retained for at least one year, accessibl e to authorized regulators.
+8.6 Usability
+NFR-USE-001 - Mobile-first responsive web design.
+NFR-USE-002 - Minimum touch target 44 x 44 px on mobile.
+NFR-USE-003 - Critical functions (voter check-in, task update) reachable in 3 taps.
+NFR-USE-004 - Offline m ode for booth agents: capture voter contact data offline, sync when connected.
+NFR-USE-005 - Five-step subscriber onboarding wizard: profile -&gt; area -&gt; agents -&gt; social -&gt; campaign.
+NFR-USE-006 - Web app meets WCAG 2.1 AA where reasonable.
+8.7 Observability
+NFR-OBS-001 - Structured JSON logs with correlation IDs.
+NFR-OBS-002 - Application metrics (RED) and infrastructure metrics; alerts via email / Slack.
+NFR-OBS-003 - Error tracking via Sentry.
+NFR-OBS-004 - Uptime checks via BetterStack.
+NFR-OBS-005 - End-to-end synthetic checks for the publish-to-Facebook and bulk SMS paths.
+9. Subscription Plans and Monetization
+9.1 Plan Tiers
+Plan
+Target
+Candidates
+Agents
+AI Credits
+Voters DB
+Indicative Price (INR)
+Plan 5 - Institutional
+School, college, RWA, society
+1
+15
+20 / month
+500
+299 / month
+Plan 1 - Panchayat / Ward
+Sarpanch, Mukhiya, Ward Member
+1
+25
+50 / month
+2,000
+499 / month
+Plan 2 - Zila Parishad / Town
+Zila Parishad, Nagar Panchayat
+1
+100
+200 / month
+15,000
+1,499 / month
+Plan 3 - MLA / Mayor / MLC
+Assembly / city / upper house
+1
+500
+1,000 / month
+250,000
+4,999 / month
+Plan 4 - MP / Party HQ
+Lok Sabha / Rajya Sabha / Party
+Up to 10
+Unlimited
+5,000 / month
+2,000,000
+14,999 / month
+Profile Builder (long-term)
+Long-term aspirants, perennial
+1
+200
+100 / month
+Plan-tied
+799 / month
+Dormant
+Between elections - perennial
+1
+Read-only
+0
+Read-only
+99 / month
+9.2 Add-On Packages
+Extra AI text credits: INR 199 for 100 generations.
+Extra SMS: INR 0.20 per SMS or INR 499 for 5,000.
+Robocall campaign: INR 1.50 per call.
+Extra social account: INR 199 per account per month.
+AI image generation: INR 9 per image or INR 499 per month for unlimited within reasonable use.
+White-label mobile app for Plan 4 / Party Enterprise: INR 9,999 one-ti me setup.
+9.3 Conservative Revenue Projection
+Stage
+Subscribers
+Avg Plan
+Monthly Revenue (INR)
+Launch (Month 3)
+20
+1,500
+30,000
+Early Growth (Month 6)
+100
+2,000
+2,00,000
+Market Presence (Month 12)
+500
+2,500
+12,50,000
+Election Season Spike
++300 temp
+3,000
++9,00,000
+10. Technology Stack (Finalized from CaimpaignWin v2.0)
+This section preserves the technology choices from CaimpaignWin v2.0 because they were already evaluated for cost, solo-developer ergonomics and scaling path. Where POLITI-1 had suggested alternatives (Next.js, NestJS, Anthropic Claude, Neon), they are doc umented as optional fallbacks rather than primary choices.
+10.1 Core Stack
+Layer
+Primary Technology
+Reason / Notes
+Indicative Cost
+Frontend Web
+React.js + Vite + TailwindCSS + shadcn/ui
+Fast HMR, large ecosystem, free hosting on Vercel.
+USD 0
+Mobile App
+React Native (Expo) + NativeWind
+Single codebase Android + iOS; OTA updates skip App Store delays.
+USD 0
+Backend API
+Node.js + Express.js (TypeScript)
+Same language as frontend; vast ecosystem; minimal context switching.
+USD 0
+Database
+PostgreSQL via Supabase
+Managed Postgres + Auth + Storage + Realtime; row-level security for tenant isolation.
+USD 0 - 25
+Cache
+Upstash Redis (serverless)
+Pay-per-request; no idle cost.
+USD 0
+Auth
+Supabase Auth or JWT + bcrypt
+OAuth, OTP and email out of the box.
+USD 0
+File Storage
+Cloudflare R2
+S3-compatible; zero egress fees.
+USD 0 - 5
+Task Queue
+BullMQ on Upstash Redis
+Background jobs, retries, scheduled jobs.
+USD 0
+Hosting Backend
+Railway.app (or Render / Fly.io alternative)
+Push-to-deploy; auto-scale; Developer plan from USD 5.
+USD 5 - 20
+Hosting Frontend
+Vercel
+Free tier, CDN, instant deploy.
+USD 0
+Domain + DNS
+Cloudflare (~ USD 10 / year domain)
+Free CDN, DDoS, SSL.
+USD 1
+Email
+Resend.com
+3,000 emails / month free; deliverability-first.
+USD 0
+Push Notifications
+Firebase FCM
+Free at typical volumes.
+USD 0
+SMS / OTP
+MSG91 (India)
+Cheapest in India; DLT-template aware.
+Pay-per-use
+WhatsApp
+360dialog (Cloud API BSP)
+Cheapest WhatsApp BSP; political template approval support.
+USD ~5
+AI / LLM
+Groq API (Llama 3.3 70B)
+About 90 percent cheaper than OpenAI; very fast - good for real-time speech generation.
+Pay-per-use
+AI Backup
+OpenAI GPT-4o-mini
+Fallback when Groq quota / region issues.
+Pay-per-use
+AI Premium
+Anthropic Claude Haiku / Sonnet
+Optional premium-tier model for Plan 3+ users (POLITI-1 alignment).
+Pay-per-use
+AI Images
+Stability AI / DALL-E 3
+USD 0.04 per image baseline.
+Pay-per-use
+Voice / Robocall
+Exotel primary, Knowlarity / Ozonetel fallback
+Pre-recorded voice and IVR survey.
+Pay-per-use
+Translation
+Bhashini + AI4Bharat IndicTrans2
+Government-supported, low cost, broad Indian-language coverage.
+Free / low
+KYC
+Digio, HyperVerge, Sandbox API
+Aadhaar / PAN / Voter ID verification.
+Pay-per-use
+Maps
+OpenStreetMap + Leaflet.js (web), React Native Maps
+Free; no API key.
+USD 0
+Payments
+Razorpay primary; Cashfree fallback
+GST invoicing, UPI, cards, net-banking, EMI, wallets.
+2% fee
+Social APIs
+Meta Graph, YouTube Data v3, Twitter v2, LinkedIn
+Free at quota.
+USD 0
+Monitoring
+BetterStack (Logtail) free tier
+Logs and uptime.
+USD 0
+Error Tracking
+Sentry free tier
+5,000 errors / month free.
+USD 0
+CI / CD
+GitHub Actions
+2,000 minutes per month free.
+USD 0
+Secrets
+Doppler or 1Password CLI
+Centralized secret management with rotation.
+USD 0 - 5
+10.2 Why This Stack for a Solo Developer
+Unified TypeScript across web, backend and mobile dramatically reduces context switching.
+Supabase replaces several services - Postgres, auth, realtime, storage - and has excellent docs.
+Expo's OTA updates let bug fixes ship without App Store review.
+Groq is the key cost lever: Llama 3.3 70B at roughly one-tenth of OpenAI cost with very low latency.
+Cloudflare R2 eliminates egress bandwidth costs that make AWS S3 expensive at media scale.
+Railway gives push-to-deploy auto-scaling without VPS / EC2 babysitti ng.
+10.3 Optional Self-Hosted / Alternative Stack (For Future Sovereignty)
+Postgres self-hosted on Hetzner or DigitalOcean if Supabase pricing becomes prohibitive.
+Keycloak or Auth.js (NextAuth) for self-hosted identity if required by an enterprise custome r.
+RabbitMQ as an alternative job queue if BullMQ / Redis ever proves insufficient.
+MeiliSearch self-hosted for advanced search.
+Self-hosted Stable Diffusion on a single GPU node when image volume justifies it.
+10.4 Indicative Monthly Run Cost
+Stage
+Item
+Cost (INR / Month)
+Pre-Launch / Dev
+Railway backend
+420 (~ USD 5)
+Pre-Launch / Dev
+Supabase Pro DB + Auth
+2,100 (~ USD 25)
+Pre-Launch / Dev
+Cloudflare R2 storage
+0 - 420
+Pre-Launch / Dev
+Domain (amortized)
+70
+Pre-Launch / Dev
+Resend, Firebase, Upstash
+0
+Pre-Launch / Dev
+Groq API (dev testing)
+800
+Pre-Launch / Dev
+MSG91 SMS (testing)
+500
+Pre-Launch / Dev
+Pre-Launch Total
+Approx 4,300 / month
+Post-Launch (50 subs)
+Railway scaled
+2,500
+Post-Launch (50 subs)
+Supabase Pro
+2,100
+Post-Launch (50 subs)
+Cloudflare R2
+1,000
+Post-Launch (50 subs)
+Groq API production
+5,000
+Post-Launch (50 subs)
+MSG91 SMS
+3,000
+Post-Launch (50 subs)
+360dialog WhatsApp
+420
+Post-Launch (50 subs)
+Sentry paid
+1,700
+Post-Launch (50 subs)
+Apple Dev (amortized)
+700
+Post-Launch (50 subs)
+Google Play (amortized)
+175
+Post-Launch (50 subs)
+Total at 50 subs
+Approx 16,595 / month
+Post-Launch (50 subs)
+Revenue at 50 subs (avg INR 2,000)
+1,00,000 / month
+Post-Launch (50 subs)
+Net profit at 50 subs
+Approx 83,000 / month
+Break-even point: approximately eight to ten paying subscribers.
+10.5 Third-Party Account Prerequisites
+Service
+Account Type
+Notes
+Meta for Developers
+Business Verified
+Required for Facebook / Instagram API access.
+Google Cloud Console
+Standard
+YouTube Data API v3, Maps API.
+WhatsApp Business
+via 360dialog
+Needs Facebook Business Manager verified.
+Razorpay
+Business KYC
+Requires GST number and bank account.
+MSG91
+Business
+Aadhaar / PAN-based KYC.
+Apple Developer
+USD 99 / year
+Required for iOS App Store.
+Google Play
+USD 25 one-time
+Required for Android Play Store.
+DLT registration
+Each operator
+Templates registered on Jio, Airtel, Vi DLT portals.
+CERT-In incident link
+Govt of India
+Establish notification channel and security contact.
+11. API and Integration Strategy
+This section was missing from all three predecessor documents; it is added because every paid SaaS at this scope eventually needs partner integrations.
+11.1 Internal API
+REST API documented through OpenAPI 3.1; spec checked into the repository and rendered as Swagger UI at /docs (gated behind admin auth in production).
+API versioning via URL prefix (/v1/, /v2/); breaking changes never on /v1/.
+Rate limiting per plan tier and per IP; upgrade-path messaging when a candidate hits a limit.
+11.2 Webhooks
+Outboun d webhooks for subscription, payment, candidate-suspended, content-published events; HMAC-signed.
+Webhook delivery has at-least-once semantics with exponential backoff retries up to 24 hours; failures land in a DLQ for ops review.
+11.3 Public API (V2)
+Plan 4 (MP / Party HQ) exposes a scoped public API with token-based auth so political consultants can integrate with their own CRMs.
+Read-only at first; write actions added once abuse-protection is mature.
+11.4 Vendor Failover
+SMS: MSG91 primary, Fast2SMS / Kaleyra fallback - publishing layer routes around outages.
+WhatsApp: 360dialog primary, Gupshup fallback BSP.
+Voice: Exotel primary, Knowlarity / Ozonetel fallback.
+LLM: Groq primary, OpenAI secondary, Claude tertiary - feature flag selects active provider per plan.
+All vendor adapters live behind a single Publishing Service interface so the rest of the codebase is provider-agnostic.
+12. Disaster Recovery and Business Continuity
+Recovery Point Objective (RPO): 24 hours in V1 (daily backup); 1 hour in V2 (point-in-time recovery).
+Recovery Time Objective (RTO): 4 hours in V1; 1 hour in V2.
+Backups: daily encrypted Postgres snapshots stored in Cloudflare R2 with 30-day re tention; weekly snapshots retained 90 days.
+Backup restore procedure documented in the runbook and rehearsed at least once per quarter.
+Object storage replication on Cloudflare R2 across regions (when promoted to Plan).
+Election Day Continuity Plan: 7-day no-deploy freeze around any tracked polling date in production; on-call rotation pre-arranged with a contractor.
+Communication plan: status.campaignwin.in status page (UptimeRobot / BetterStack), email + WhatsApp alerts to active candidates within 30 minut es of a confirmed P1 incident.
+Post-incident review template enforced for every P1 / P2 within 7 days.
+13. Testing and Quality Strategy
+Unit tests: Vitest for both web and backend; minimum 60 percent line coverage in V1.
+Integration tests: a test database container; tests cover the publishing pipeline, plan gating, RBAC and tenant isolation.
+End-to-end tests: Playwright for critical web flows (signup, plan purchase, content publish); Detox for mobile (Android first).
+Load tests: k6 against staging quarterly and one week before any election where the platform is in active use.
+Security tests: OWASP ZAP automated scan in CI; manual penetration test before V1 GA.
+Chaos game-day: simulate Meta API outage, Razorpay outage, Postgres failover, Redis stall - run twi ce a year.
+Test data: synthetic candidates and voters generated by Faker; never real PII in non-production.
+Release flow: feature branch -&gt; PR with required checks -&gt; staging deploy on merge -&gt; manual promote to production.
+14. Onboarding, Customer Success and Knowledge Base
+Five-step subscriber onboarding wizard (profile -&gt; area -&gt; agents -&gt; social -&gt; campaign) with per-step skip and resume.
+In-app guided tours (Shepherd.js) for the candidate dashboard, content studio and analytics.
+Video tutorials hosted on YouTube and embedded inside the help drawer.
+Knowledge base / Help Center with searchable articles; built on a static-site generator (Astro / Docusaurus) and free to host.
+In-app chat support widget; routed to ops queue with SLA timers.
+WhatsApp business support number with chatbot triage.
+Health-check: every Sunday the platform sends an automated weekly digest to each subscriber summarizing reach, engagement, agent activity and credits used.
+15. Reseller, Affiliate and Partner Program
+Political consultants can apply to become Resellers; approved resellers get a discount tier and white-label option (Plan 4).
+Affiliate links generate a 10 percent revenue share for 12 months on every signup attributed to the link.
+Field-staff commission program is described in Section 7.17 (FR-STAFF-013); the affiliate program is for external partners and runs on a separate ledger.
+All payouts are processed monthly via Razorpay X / NEFT after TD S deduction where applicable.
+Anti-fraud: minimum 30-day active subscription before commission is locked in; refunds reclaim commissions.
+16. Feature Flags and Experimentation
+All plan-gated features live behind feature flags resolved at runtime; no redepl oy required to toggle.
+Self-hosted GrowthBook on the same Railway project for low-cost experimentation.
+Content A/B testing: a candidate (Plan 3+) can run an A/B test on two versions of a social post; the engine tracks engagement and selects the winner for the wider audience.
+Kill-switches for each external provider (e.g., disable WhatsApp publishing platform-wide if 360dialog has an outage) accessible from the Admin Panel.
+17. UX Surfaces
+17.1 Web Application
+Candidate dashboard, content studio, agent mana ger, voter manager, analytics, settings, billing.
+Admin / Ops / Super Admin consoles share the shell with role-aware navigation.
+Public marketing site with pricing, blog and login.
+17.2 Mobile Apps
+Candidate app: dashboard summary, approve content, view an alytics, record short videos, take selfies for posters.
+Agent app: tasks, attendance, reporting, polling-day mode, offline cache.
+Field-staff app: lead capture, registration wizard, GPS check-in, offline registrations.
+17.3 Public Mini-Sites
+Auto-generated , SEO-friendly, themed, with manifesto, gallery, calendar, contact and grievance form.
+18. Phased Delivery Roadmap
+Phase 0 - Foundation (Weeks 1 to 4)
+Monorepo (Turborepo) with web, mobile and API.
+DB schema + Drizzle ORM migrations.
+Auth: OTP login, JWT, RBAC, multi-tenancy.
+CI / CD via GitHub Actions to Railway and Vercel.
+Admin dashboard skeleton; election catalogue seed for two to three target states.
+Phase 1 - MVP Core (Weeks 5 to 12)
+Marketing website (netawin.com) with landing page, services grid, pricing, lead form, Razorpay merchant pages, cookie banner.
+Pay-Before-Profile registration flow with Razorpay, KYC integration (Digio / HyperVerge) and refund-on-no-publish logic.
+Candidate profile, area / constituency / booth setup.
+Agent management (add, assign, task).
+Voter import and tagging.
+WhatsApp + SMS publishing (360dialog, MSG91).
+AI content generation (social posts, basic speech) via Groq.
+Subscriptions and Razorpay integration.
+Closed bet a with 10 to 20 candidates.
+Phase 2 - Social Media and AI (Weeks 13 to 20)
+Facebook + Instagram + YouTube publishing and scheduling.
+AI speech generation across 5 languages.
+Canvassing mobile app (Android first).
+Social analytics dashboard.
+Push notificati ons (Firebase FCM).
+Phase 3 - Ground Campaign (Weeks 21 to 28)
+Full voter database (250K+) per candidate.
+Door-to-door GPS canvassing.
+Booth-wise election day module.
+Offline-capable mobile app.
+Bulk SMS at scale (MSG91).
+Agent performance reports.
+Phase 3 .5 - Geo-Hierarchy and Opportunity Engine (Weeks 26 to 32, parallel)
+Bulk-import unified GeoNode tree (ECI PC / AC, Census village directory, MoPR Panchayati Raj, urban / cantonment lists).
+Opportunity Index v1: historical results + sentiment + coverage gap inputs.
+Multi-level heatmap with drill-down.
+AreaWatch and AreaPlan for Profile Builder users.
+Daily Area Brief email + Resource Allocation Recommender v1.
+Phase 4 - Advanced Features (Weeks 29 to 36)
+Social listening and sentiment analysis.
+Robocall / IVR campaigns (Exotel).
+AI image generation for posters.
+Multi-languag e UI in 5 languages.
+iOS App Store release.
+Competitor monitoring.
+White-label for Plan 4.
+Phase 5 - Scale and Polish (Weeks 37 to 48)
+Performance optimization for 10,000+ concurrent users.
+Predictive election insights model.
+Party HQ multi-candidate manag ement.
+Razorpay subscription auto-billing.
+Reseller / partner program rollout.
+Security audit and penetration test.
+19. Risk Register
+#
+Risk
+Probability
+Impact
+Mitigation
+R1
+Meta / WhatsApp API policy changes block social publishing.
+High
+High
+Vendor abstraction layer; multi-BSP from day one; manual copy-paste fallback.
+R2
+WhatsApp Business API rejection for political content.
+Medium
+High
+Use 360dialog approved political templates; Telegram backup.
+R3
+Solo developer burnout during election season.
+High
+Critical
+Strict scope, automated tests, clear runbooks, freelancer onboarding plan.
+R4
+Voter data breach or misuse allegation.
+Low
+Critical
+Tenant isolation via RLS, encryption, strong TOS, no data sale, MFA on internal roles.
+R5
+ECI / Government restriction on political tech platforms.
+Low
+High
+Auto-injected disclaimers, MCC silent-period blocker, legal counsel pre-launch.
+R6
+Competition from established players (I-PAC and others).
+Medium
+Medium
+Target small / local candidates ignored by big firms; price competitively; institutional plans.
+R7
+AI-generated content violates MCC during election period.
+Medium
+High
+Moderation queue, keyword filters, pre-publish checklist, mandatory disclaimer.
+R8
+Razorpay payment disputes from candidates post-election.
+Low
+Medium
+Clear TOS, no refunds after election date, election-linked subscription end.
+R9
+Provider concentration (one SMS / WhatsApp partner).
+Medium
+Medium
+Two providers per channel from day one.
+R10
+Cash-flow shock between elections.
+High
+Medium
+Profile Builder + Dormant plans drive recurring revenue.
+R11
+Misinformation or deepfake misuse.
+Medium
+High
+Hate-speech / deepfake detection layer; suspension flow; opponent face deepfake disallowed.
+R12
+Scope creep from large customers in V1.
+High
+Medium
+Roadmap discipline; everything beyond MVP routes through Plan 4 custom-quote pipeline.
+R13
+Fake / spam candidate registrations flooding the platform.
+High
+High
+Pay-Before-Profile flow; KYC; mobile OTP; velocity &amp; duplicate rules; Cloudflare Turnstile; manual Ops review.
+R14
+Election expenditure cap breach due to platform-driven spend.
+Medium
+High
+Real-time cap meter (FR-EXP-006); auto block of further paid promotions when 100 percent reached.
+R15
+Deepfake / hallucinated content lands the platform in legal trouble.
+Medium
+Critical
+Section 7.28 guardrails: watermarking, fact-grounding, opposing-face hash detection, AI audit log.
+R16
+DPDP cross-border-transfer enforcement against US-hosted AI.
+Medium
+High
+Section 7.27 consent, India-only model option, vendor DPAs, region preference per candidate.
+20. Compliance, Ethics and Legal Considerations
+Honor the Model Code of Conduct: do not allow new political content during the silent period; the platform applies a constituency-specific blackout.
+Disclose paid political promotions per Meta and Google policies and per ECI Section 126 / 126A.
+Maintain re cords of all messages sent on a candidate's behalf for at least one year, accessible to authorized regulators.
+DLT registration for SMS templates; opt-in capture for WhatsApp.
+Provide a public grievance channel as required by IT (Intermediary Guidelines an d Digital Media Ethics Code) Rules, 2021.
+Block hate speech, communal incitement and deepfakes of opponents at the publishing layer.
+Election expenditure cap awareness: every paid promotion logs cost so the candidate can reconcile their Form 26 declaration .
+CERT-In incident reporting commitment within six hours of detection.
+Data residency: Mumbai or Hyderabad regions only.
+21. Acceptance Criteria for V1
+A field-staff agent can register a candidate, charge a plan and have the candidate live on the platform inside 10 minutes.
+A candidate can generate a Hindi motivational speech with their name and constituency placeholders auto-filled in under 30 seconds.
+A candidate can schedule one piece of content to publish to Facebook, Instagram, WhatsApp and SMS from one screen.
+A polling agent receives polling-day tasks on their phone and can submit a turnout report with one tap.
+Super Admin can see, for any state, th e list of upcoming elections, probable candidates, active subscriptions and revenue trend.
+All admin actions are reflected in an immutable audit log within 2 seconds.
+Account suspension or right-to-erasure request is processed within the SLA stipulated by the DPDP Act.
+Election Day Mode auto-activates on polling day for any active campaign.
+The platform refuses to publish new political content during the constituency's silent period.
+Voter database queries cannot return rows belonging to a different candida te even if the application code is bypassed.
+No Candidate Profile is created until a successful Razorpay payment is captured and KYC is at least pending.
+Lighthouse Performance score &gt;= 90 on the landing page and every service-detail page on a 4G mobile pr ofile.
+Every service tile on the landing page links to a corresponding service-detail page that loads in under 2 seconds.
+Election Expenditure Tracker accumulates costs from every category into the daily register PDF in ECI format.
+Geo-fencing blocks any o utbound message to a recipient outside the campaign constituency.
+DPDP Consent Manager produces a complete consent + processing trail for any individual within 60 seconds.
+A Profile Builder aspirant can create an AreaWatch, run an AreaPlan, and carry forwa rd all area data into the active campaign.
+Opportunity Heatmap renders at Country level in under 1.5 seconds with drill transitions under 500 ms.
+Resource Allocation Recommender produces at least three explainable suggestions per high-opportunity node.
+22. Appendix A - Suggested Tech Libraries
+Category
+Library / Tool
+Backend Framework
+Express.js + TypeScript
+ORM
+Drizzle ORM (lightweight, type-safe)
+API Validation
+Zod
+Job Queues
+BullMQ
+Frontend State
+Zustand + TanStack Query
+UI Components
+shadcn/ui + TailwindCSS + Radix primitives
+Mobile
+Expo (React Native) + NativeWind
+Charts
+Recharts (web) + Victory Native (mobile)
+Maps
+Leaflet.js (web) + React Native Maps (mobile)
+Rich Text Editor
+Tiptap
+PDF Generation
+Puppeteer or @react-pdf/renderer
+AI SDK
+Vercel AI SDK (unified Groq / OpenAI / Claude)
+Image Processing
+Sharp.js
+CSV / Excel
+Papa Parse (frontend), ExcelJS (backend)
+Testing
+Vitest + Testing Library
+E2E Testing
+Playwright (web), Detox (mobile)
+Feature Flags
+Self-hosted GrowthBook
+Internationalization
+i18next (web), expo-localization (mobile)
+23. Appendix B - Indian Regulatory References
+Election Commission of India: Guidelines on Social Media and Digital Advertisement (2019 onwards).
+Model Code of Conduct: applicable once the election schedule is announced.
+IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
+Digital Pe rsonal Data Protection Act, 2023.
+WhatsApp / Meta Political Ads Policy (India region).
+Representation of the People Act, 1951 - Sections 77, 126, 126A on election expenditure and silent period.
+TRAI DLT regulations for SMS templates and sender IDs.
+CERT-In Cyber Security Directions, 2022.
+24. Appendix C - Template Variable Reference
+Variable
+Source
+Example Output
+{{candidate_name}}
+Candidate Profile
+Ramesh Kumar Singh
+{{candidate_first_name}}
+Candidate Profile
+Ramesh
+{{candidate_photo_url}}
+Candidate Profile
+(image URL)
+{{party_name}}
+Candidate Profile
+Bharatiya Janata Party
+{{party_short}}
+Candidate Profile
+BJP
+{{party_logo_url}}
+Candidate Profile
+(image URL)
+{{candidate_logo_url}}
+Candidate Profile
+(image URL)
+{{election_type}}
+Campaign Settings
+Gram Panchayat Election
+{{constituency_name}}
+Campaign Settings
+Ward No. 14, Patna
+{{state_name}}
+Campaign Settings
+Bihar
+{{district_name}}
+Campaign Settings
+Patna
+{{election_date}}
+Campaign Settings
+12 May 2026
+{{candidate_slogan}}
+Candidate Profile
+Vikas Ka Naya Adhyay
+{{campaign_phone}}
+Campaign Settings
++91-9876543210
+{{today_date}}
+System
+29 April 2026
+{{year}}
+System
+2026
+{{voter_name}}
+Voter Record
+Sunita Devi (personalized)
+{{area_name}}
+Area Assignment
+Shastri Nagar
+{{booth_number}}
+Booth Record
+Booth 42
+{{booth_address}}
+Booth Record
+Govt. Primary School, Main Road
+{{agent_name}}
+Agent Profile
+Mukesh Yadav
+{{rally_date}}
+Event Record
+3 May 2026
+{{rally_venue}}
+Event Record
+Ramleela Maidan
+{{rally_time}}
+Event Record
+5:00 PM
+{{party_color_primary}}
+Candidate Profile
+#FF6600
+{{party_color_secondary}}
+Candidate Profile
+#FFFFFF
+{{custom_field_ 1.. 5}}
+Campaign Custom Fields
+Any free text
+25. Appendix D - Admin Portal Navigation Map
+Dashboard - KPIs, revenue, health, Opportunity Heatmap.
+Candidates: All Candidates, Detail View (Profile, Subscription, Activity, Usage, Tickets, Audit Log), Bulk Actions.
+Subscriptions and Billing: All Subscriptions, Payments and Invoices, Refunds, Promo Codes, Revenue Reports.
+Field Staff: All Staff, Performa nce, Commissions, Training Materials.
+Content and Templates: Template Library, Slogan Library, Moderation Queue, Platform Announcements.
+Operations / Support: Support Tickets, Social Account Health, API Quota Monitor, System Alerts.
+Geo &amp; Opportunity: GeoN ode catalogue, demographics import, opportunity weights, At-Risk Areas feed, Probable Candidates pipeline.
+Platform Settings: Plan Definitions, Channel Configurations, Notification Templates, Data Retention Policies, Legal / Compliance Settings, Feature Fl ags.
+Analytics: Platform Growth, Feature Usage, Channel Performance, Field Staff ROI.
+26. Appendix E - Glossary
+Term
+Definition
+MLA
+Member of Legislative Assembly (state level).
+MLC
+Member of Legislative Council (upper house, certain states).
+MP
+Member of Parliament (Lok Sabha or Rajya Sabha).
+Mukhiya / Sarpanch / Pradhan
+Heads of village / panchayat-level governance bodies.
+Zila Parishad
+District-level rural local self-government body.
+DLT
+Distributed Ledger Technology - TRAI-mandated registry for SMS senders / templates.
+DPDP Act
+Digital Personal Data Protection Act, 2023 (India).
+BSP
+Business Solution Provider for WhatsApp Business API.
+MCC
+Model Code of Conduct.
+MCMC
+Media Certification and Monitoring Committee under ECI.
+RLS
+Postgres Row-Level Security.
+RPO / RTO
+Recovery Point Objective / Recovery Time Objective.
+FSE / RSM
+Field Sales Executive / Regional Sales Manager.
+TTS / STT
+Text-to-Speech / Speech-to-Text.
+CS / LS / SW / LO / OP
+Voter intent labels: Confirmed Supporter, Likely Supporter, Swing, Likely Opposition, Opposition.
+CERT-In
+Indian Computer Emergency Response Team.
+GeoNode
+Unified geographic / organizational hierarchy node (Section 7.41).
+AreaWatch / AreaPlan
+Long-term targeting list and multi-year plan against GeoNodes (Section 7.43).
+Opportunity Index
+0 to 100 score per (GeoNode, actor) capturing winnability (Section 7.42).
+Effort Applied
+0 to 100 score capturing how much campaign work has been spent on a node.
+27. Appendix F - Open Questions for the Founder
+Confirm primary launch geography (single state vs. multiple) - drives DLT / language priority list.
+Decide whether Party-Enterprise white-labelling ships in V1 (Plan 4) or after V1.
+Confirm whether short-term candidate data should be deletable by default after 30 days, or retained pending explicit candidate request.
+Choose the AI provider order of priority given pricing terms and data residency constraints.
+Decide commission model for field staff: flat per sig nup vs. percentage of revenue.
+Identify a legal advisor on Election Commission and DPDP matters before V1 GA.
+Decide whether to launch the institutional plan (schools / RWAs) at V1 or defer.
+Confirm whether predictive analytics and voter sentiment models w ill be built in-house or outsourced.
+Decide the exact Minimum-Paid Trial entry price per state and election type.
+Confirm refund-window length: 48 hours from payment proposed; extend to 7 days for institutional plans?
+Decide which AI guardrail outputs are mandatory in V1 vs deferred to V2.
+Choose the live-streaming RTMP fan-out approach: managed Cloudflare Stream vs self-hosted Owncast.
+Confirm which GeoNode data sources are licensed for commercial use vs only public reference.
+Decide initial Opportunity In dex weighting; default in Section 7.42 vs custom per-state.
+Decide AreaWatch node-count caps per plan tier.

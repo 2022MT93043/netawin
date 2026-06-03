@@ -1,0 +1,60 @@
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Build artifacts
+dist
+build
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation
+README.md
+CHANGELOG.md
+docs/
+
+# Testing
+coverage
+.nyc_output
+jest.config.js
+vitest.config.js
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# Database
+*.db
+*.sqlite
+postgres_data/
+
+# Temporary files
+.tmp
+tmp/
+temp/
+
+# Logs
+logs/
+*.log
+
+# Optional npm files
+.npmrc
+package-lock.json (unless required)

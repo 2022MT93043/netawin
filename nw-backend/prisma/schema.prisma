@@ -1,0 +1,1550 @@
+// NetaWin — Prisma Schema (Production-Ready)
+// Database: PostgreSQL (Supabase) with Row-Level Security (RLS)
+// Multi-tenancy: Two-tier — Party > Candidate (RLS enforced per candidate_id)
+// All sensitive tables carry candidate_id for RLS enforcement
+// Encrypt accessToken / refreshToken fields at application layer (AES-256-GCM)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ── Enums ─────────────────────────────────────────────────────────────────────
+
+enum UserRole {
+  SUPER_ADMIN
+  PARTY_ADMIN
+  CANDIDATE
+  CAMPAIGN_MANAGER
+  FIELD_AGENT
+  VIEWER
+}
+
+enum TenantType {
+  PARTY
+  CANDIDATE
+  INSTITUTION
+}
+
+enum ElectionType {
+  GRAM_PANCHAYAT
+  BLOCK_PANCHAYAT
+  ZILA_PARISHAD
+  MUNICIPAL
+  VIDHAN_SABHA
+  LOK_SABHA
+  INSTITUTIONAL
+}
+
+enum PlanTier {
+  PLAN_1
+  PLAN_2
+  PLAN_3
+  PLAN_4
+  PLAN_5
+  PROFILE_BUILDER
+  DORMANT
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  SUSPENDED
+  CANCELLED
+}
+
+enum PublishChannel {
+  FACEBOOK
+  INSTAGRAM
+  YOUTUBE
+  WHATSAPP
+  TELEGRAM
+  TWITTER
+  KOO
+  SHARECHAT
+  LINKEDIN
+  SMS
+  ROBOCALL
+  EMAIL
+  GOOGLE_BUSINESS
+  FIREBASE_PUSH
+  QR_CAMPAIGN
+}
+
+enum PublishStatus {
+  DRAFT
+  APPROVED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+  CANCELLED
+}
+
+enum ContentType {
+  TEXT
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+  CAROUSEL
+  POLL
+}
+
+enum ContentStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  ARCHIVED
+}
+
+enum CampaignStatus {
+  PLANNING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum CalendarEventType {
+  MILESTONE
+  RALLY
+  DOOR_TO_DOOR
+  TASK
+  SILENT_PERIOD
+  POLLING_DAY
+}
+
+enum AgentLevel {
+  DISTRICT_INCHARGE
+  AREA_COORDINATOR
+  BOOTH_AGENT
+  VOLUNTEER
+}
+
+enum VoterSupport {
+  CONFIRMED_SUPPORTER
+  LIKELY_SUPPORTER
+  SWING
+  LIKELY_OPPOSITION
+  OPPOSITION
+  UNKNOWN
+}
+
+enum ConsentType {
+  DATA_PROCESSING
+  WHATSAPP
+  SMS
+  SURVEY
+  ALL
+}
+
+enum ConsentMethod {
+  VERBAL
+  WRITTEN
+  DIGITAL_CHECKBOX
+  OTP_VERIFIED
+}
+
+enum GeoLevel {
+  COUNTRY
+  STATE
+  DISTRICT
+  CONSTITUENCY
+  SECTOR
+  BOOTH
+  MICRO_ZONE
+}
+
+enum OppTier {
+  HOT
+  WARM
+  COLD
+  NEUTRAL
+}
+
+enum NotifType {
+  PUBLISH_SUCCESS
+  PUBLISH_FAILED
+  AI_CREDIT_LOW
+  SUBSCRIPTION_EXPIRING
+  AGENT_TASK_OVERDUE
+  BOOTH_TURNOUT_ALERT
+  IMPORT_COMPLETE
+  IMPORT_FAILED
+  KYC_VERIFIED
+  KYC_REJECTED
+  SYSTEM
+}
+
+enum TaskType {
+  DOOR_TO_DOOR
+  VOTER_CONTACT
+  BOOTH_DUTY
+  MATERIAL_DISTRIBUTION
+  SURVEY
+  OTHER
+}
+
+enum Sentiment {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  OVERDUE
+}
+
+enum WatchPriority {
+  PRIMARY
+  SECONDARY
+  EXPLORE
+}
+
+enum EciCategory {
+  PUBLICITY
+  TRAVEL
+  PUBLIC_MEETINGS
+  AGENTS
+  OFFICE
+  MISCELLANEOUS
+}
+
+enum DocumentType {
+  AFFIDAVIT
+  NOMINATION
+  ASSET_DECLARATION
+  MANIFESTO
+  KYC_PROOF
+  OTHER
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  PAID
+  VOID
+  OVERDUE
+}
+
+enum AddonType {
+  AI_TEXT_PACK
+  AI_IMAGE_PACK
+  SMS_PACK
+  ROBOCALL_PACK
+  SOCIAL_ACCOUNT
+}
+
+enum AiModel {
+  GROQ_LLAMA
+  GPT4O_MINI
+  GEMINI_1_5_FLASH
+  GEMINI_1_5_PRO
+  CLAUDE_HAIKU
+  CLAUDE_SONNET
+  STABILITY_AI
+}
+
+enum AiGenerationType {
+  TEXT
+  SPEECH
+  IMAGE
+  TRANSLATION
+}
+
+enum KycStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum ElectionDayStatus {
+  NOT_YET
+  ARRIVED
+  VOTED
+}
+
+// ── Party (top-level optional tenant) ────────────────────────────────────────
+
+model Party {
+  id             String   @id @default(uuid())
+  name           String   @unique
+  slug           String   @unique
+  logoUrl        String?
+  symbol         String?
+  primaryColor   String?
+  secondaryColor String?
+  websiteUrl     String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  candidates        Candidate[]
+  users             User[]
+  contentTemplates  ContentTemplate[]
+
+  @@index([isActive])
+  @@map("parties")
+}
+
+// ── Candidate (primary RLS boundary) ─────────────────────────────────────────
+
+model Candidate {
+  id             String       @id @default(uuid())
+  partyId        String?
+  name           String
+  slug           String       @unique
+  electionType   ElectionType
+  constituency   String
+  state          String
+  district       String?
+  photoUrl       String?
+  bio            String?
+  manifesto      String?
+  primaryColor   String?
+  secondaryColor String?
+  websiteUrl     String?
+  isLongTerm     Boolean      @default(false)
+  electionDate   DateTime?
+  isActive       Boolean      @default(true)
+  kycVerified    Boolean      @default(false)
+  knowledgeBase  Json?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+
+  party              Party?            @relation(fields: [partyId], references: [id])
+  users              User[]
+  campaigns          Campaign[]
+  calendarEvents     CalendarEvent[]
+  contentTemplates   ContentTemplate[]
+  contents           Content[]
+  contentApprovals   ContentApproval[]
+  publishJobs        PublishJob[]
+  channelConfigs     ChannelConfig[]
+  broadcastLists     BroadcastList[]
+  agents             Agent[]
+  agentTasks         AgentTask[]
+  campaignTasks      CampaignTask[] @relation("CandidateTasks")
+  voters             Voter[]
+  voterSurveyResponses VoterSurveyResponse[]
+  consentRecords     ConsentRecord[]
+  geoNodes           GeoNode[]
+  microZones         MicroZone[]
+  opportunityIndexes OpportunityIndex[]
+  subscription       Subscription?
+  invoices           Invoice[]
+  addOns             AddOn[]
+  aiCreditLogs       AiCreditLog[]
+  aiGuardrailLogs    AiGuardrailLog[]
+  notifications      Notification[]
+  documents          CandidateDocument[]
+  auditLogs          AuditLog[]
+  pressReleases      PressRelease[]
+  pressClippings     PressClipping[]
+  expenseLedgerEntries ExpenseLedger[]
+  agentCheckins      AgentCheckin[]
+  boothTurnoutReports BoothTurnoutReport[]
+  areaWatches        AreaWatch[]
+  areaPlans          AreaPlan[]
+  recommendationFeedbacks RecommendationFeedback[]
+  whatsAppMessages     WhatsAppMessage[]
+  analyticsSnapshots   AnalyticsSnapshot[]
+  webhookSubscriptions WebhookSubscription[]
+
+  @@index([partyId])
+  @@index([electionType])
+  @@index([state])
+  @@index([isActive])
+  @@map("candidates")
+}
+
+// ── User ──────────────────────────────────────────────────────────────────────
+
+model User {
+  id                String    @id @default(uuid())
+  candidateId       String?
+  partyId           String?
+  supabaseUid       String?   @unique
+  email             String    @unique
+  phone             String?
+  fullName          String
+  passwordHash      String?
+  role              UserRole  @default(FIELD_AGENT)
+  avatarUrl         String?
+  designation       String?
+  areaAssignment    String?
+  twoFactorEnabled  Boolean   @default(false)
+  twoFactorSecret   String?
+  isActive          Boolean   @default(true)
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  candidate              Candidate?             @relation(fields: [candidateId], references: [id])
+  party                  Party?                 @relation(fields: [partyId], references: [id])
+  refreshTokens          RefreshToken[]
+  sessions               UserSession[]
+  contentCreated         Content[]
+  contentApprovals       ContentApproval[]
+  taskAssignments        AgentTask[]            @relation("AssignedByUser")
+  aiCreditLogs           AiCreditLog[]
+  aiGuardrailLogs        AiGuardrailLog[]
+  notifications          Notification[]
+  notificationPreference NotificationPreference?
+  fcmTokens              FcmToken[]
+  auditLogs              AuditLog[]
+  expenseLedgerEntries   ExpenseLedger[]         @relation("ExpenseCreatedBy")
+  kycStatus              KycStatus?              @default(PENDING)
+  kycSessionId           String?
+  kycRejectionReason     String?
+
+  @@index([candidateId])
+  @@index([candidateId, role])
+  @@map("users")
+}
+
+// ── RefreshToken ──────────────────────────────────────────────────────────────
+
+model RefreshToken {
+  id         String   @id @default(uuid())
+  userId     String
+  tokenHash  String   @unique
+  family     String
+  isUsed     Boolean  @default(false)
+  isRevoked  Boolean  @default(false)
+  ipAddress  String?
+  userAgent  String?
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([family])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// ── OtpRecord ─────────────────────────────────────────────────────────────────
+
+model OtpRecord {
+  id        String   @id @default(uuid())
+  phone     String
+  otpHash   String
+  purpose   String
+  attempts  Int      @default(0)
+  isUsed    Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([phone, purpose, isUsed])
+  @@index([expiresAt])
+  @@map("otp_records")
+}
+
+// ── UserSession ───────────────────────────────────────────────────────────────
+
+model UserSession {
+  id           String   @id @default(uuid())
+  userId       String
+  ipAddress    String
+  userAgent    String
+  deviceName   String?
+  lastActiveAt DateTime @default(now())
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+// ── CandidateDocument ─────────────────────────────────────────────────────────
+
+model CandidateDocument {
+  id          String       @id @default(uuid())
+  candidateId String
+  name        String
+  type        DocumentType
+  url         String
+  sizeBytes   Int
+  mimeType    String
+  isPublic    Boolean      @default(false)
+  uploadedAt  DateTime     @default(now())
+  deletedAt   DateTime?
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@index([candidateId, type])
+  @@map("candidate_documents")
+}
+
+// ── Campaign ──────────────────────────────────────────────────────────────────
+
+model Campaign {
+  id           String         @id @default(uuid())
+  candidateId  String
+  title        String
+  description  String?
+  status       CampaignStatus @default(PLANNING)
+  startDate    DateTime?
+  endDate      DateTime?
+  electionDate DateTime?
+  budget       Decimal?       @db.Decimal(12, 2)
+  spent        Decimal?       @db.Decimal(12, 2)
+  tags         String[]       @default([])
+  metadata     Json?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  deletedAt    DateTime?
+
+  candidate      Candidate       @relation(fields: [candidateId], references: [id])
+  calendarEvents CalendarEvent[]
+  tasks          CampaignTask[]
+  contents       Content[]
+
+  @@index([candidateId])
+  @@index([candidateId, status])
+  @@index([startDate, endDate])
+  @@map("campaigns")
+}
+
+// ── CampaignTask ──────────────────────────────────────────────────────────────
+
+model CampaignTask {
+  id               String       @id @default(uuid())
+  candidateId      String
+  campaignId       String
+  type             TaskType     @default(OTHER)
+  title            String
+  description      String?
+  boothNumber      String?
+  status           TaskStatus   @default(PENDING)
+  dueDate          DateTime?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  candidate Candidate @relation("CandidateTasks", fields: [candidateId], references: [id])
+  campaign  Campaign  @relation(fields: [campaignId], references: [id])
+
+  @@index([campaignId])
+  @@index([candidateId])
+  @@index([campaignId, status])
+  @@index([candidateId, status])
+  @@map("campaign_tasks")
+}
+
+// ── CalendarEvent ─────────────────────────────────────────────────────────────
+
+model CalendarEvent {
+  id               String            @id @default(uuid())
+  candidateId      String
+  campaignId       String?
+  type             CalendarEventType
+  title            String
+  description      String?
+  date             DateTime
+  endDate          DateTime?
+  venue            String?
+  geoLat           Decimal?          @db.Decimal(10, 7)
+  geoLng           Decimal?          @db.Decimal(10, 7)
+  crowdEstimate    Int?
+  status           String            @default("PENDING")
+  assignedUserIds  String[]          @default([])
+  reminderSentAt   DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  candidate Candidate  @relation(fields: [candidateId], references: [id])
+  campaign  Campaign?  @relation(fields: [campaignId], references: [id])
+
+  @@index([candidateId])
+  @@index([campaignId])
+  @@index([candidateId, date])
+  @@index([candidateId, type])
+  @@map("calendar_events")
+}
+
+// ── ContentTemplate ───────────────────────────────────────────────────────────
+
+model ContentTemplate {
+  id           String         @id @default(uuid())
+  candidateId  String?
+  partyId      String?
+  name         String
+  type         ContentType
+  channel      PublishChannel?
+  body         String?
+  thumbnailUrl String?
+  variables    Json           @default("{}")
+  language     String         @default("hi")
+  isPlatform   Boolean        @default(false)
+  usageCount   Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  candidate Candidate? @relation(fields: [candidateId], references: [id])
+  party     Party?     @relation(fields: [partyId], references: [id])
+  contents  Content[]
+
+  @@index([candidateId])
+  @@index([partyId])
+  @@index([type, channel])
+  @@index([isPlatform])
+  @@map("content_templates")
+}
+
+// ── Content ───────────────────────────────────────────────────────────────────
+
+model Content {
+  id               String        @id @default(uuid())
+  candidateId      String
+  campaignId       String?
+  templateId       String?
+  createdByUserId  String
+  type             ContentType
+  status           ContentStatus @default(DRAFT)
+  title            String?
+  body             String?
+  mediaUrls        String[]      @default([])
+  thumbnailUrl     String?
+  language         String        @default("hi")
+  tags             String[]      @default([])
+  aiGenerated      Boolean       @default(false)
+  aiModel          AiModel?
+  aiPrompt         String?
+  flaggedReason    String?
+  isWatermarked    Boolean       @default(false)
+  approvalRequired Boolean       @default(false)
+  metadata         Json?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  deletedAt        DateTime?
+
+  candidate   Candidate        @relation(fields: [candidateId], references: [id])
+  campaign    Campaign?        @relation(fields: [campaignId], references: [id])
+  template    ContentTemplate? @relation(fields: [templateId], references: [id])
+  createdBy   User             @relation(fields: [createdByUserId], references: [id])
+  approvals   ContentApproval[]
+  publishJobs PublishJob[]
+  aiCreditLog AiCreditLog[]
+
+  @@index([candidateId])
+  @@index([campaignId])
+  @@index([candidateId, type])
+  @@index([candidateId, status])
+  @@index([candidateId, language])
+  @@index([candidateId, createdAt(sort: Desc)])
+  @@index([candidateId, aiGenerated])
+  @@map("contents")
+}
+
+// ── ContentApproval ───────────────────────────────────────────────────────────
+
+model ContentApproval {
+  id          String   @id @default(uuid())
+  candidateId String
+  contentId   String
+  reviewerId  String
+  action      String
+  comment     String?
+  reviewedAt  DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  content   Content   @relation(fields: [contentId], references: [id])
+  reviewer  User      @relation(fields: [reviewerId], references: [id])
+
+  @@index([contentId])
+  @@index([candidateId])
+  @@index([reviewerId])
+  @@map("content_approvals")
+}
+
+// ── PublishJob ────────────────────────────────────────────────────────────────
+
+model PublishJob {
+  id                  String         @id @default(uuid())
+  candidateId         String
+  contentId           String
+  channel             PublishChannel
+  status              PublishStatus  @default(DRAFT)
+  scheduledAt         DateTime?
+  publishedAt         DateTime?
+  externalId          String?
+  externalUrl         String?
+  channelOptions      Json?
+  errorMessage        String?
+  retryCount          Int            @default(0)
+  nextRetryAt         DateTime?
+  reach               Int?
+  impressions         Int?
+  engagement          Int?
+  analyticsUpdatedAt  DateTime?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  content   Content   @relation(fields: [contentId], references: [id])
+
+  @@index([candidateId])
+  @@index([contentId])
+  @@index([candidateId, status])
+  @@index([candidateId, channel])
+  @@index([scheduledAt])
+  @@index([nextRetryAt])
+  @@map("publish_jobs")
+}
+
+// ── ChannelConfig ─────────────────────────────────────────────────────────────
+
+model ChannelConfig {
+  id           String         @id @default(uuid())
+  candidateId  String
+  channel      PublishChannel
+  accessToken  String?
+  refreshToken String?
+  expiresAt    DateTime?
+  accountId    String?
+  accountName  String?
+  accountUrl   String?
+  metadata     Json?
+  isActive     Boolean        @default(true)
+  connectedAt  DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@unique([candidateId, channel])
+  @@index([candidateId, isActive])
+  @@index([expiresAt])
+  @@map("channel_configs")
+}
+
+// ── BroadcastList ─────────────────────────────────────────────────────────────
+
+model BroadcastList {
+  id          String   @id @default(uuid())
+  candidateId String
+  name        String
+  description String?
+  filters     Json     @default("{}")
+  memberCount Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@map("broadcast_lists")
+}
+
+// ── Agent ─────────────────────────────────────────────────────────────────────
+
+model Agent {
+  id           String     @id @default(uuid())
+  candidateId  String
+  supervisorId String?
+  userId       String?
+  name         String
+  phone        String
+  email        String?
+  level        AgentLevel @default(BOOTH_AGENT)
+  zone         String?
+  boothNumbers String[]   @default([])
+  isActive     Boolean    @default(true)
+  lastActiveAt DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  deletedAt    DateTime?
+
+  candidate    Candidate     @relation(fields: [candidateId], references: [id])
+  supervisor   Agent?        @relation("AgentHierarchy", fields: [supervisorId], references: [id])
+  subordinates Agent[]       @relation("AgentHierarchy")
+  voters       Voter[]
+  tasks        AgentTask[]
+  surveys      VoterSurveyResponse[]
+  consents     ConsentRecord[]
+  checkins     AgentCheckin[]
+
+  @@index([candidateId])
+  @@index([supervisorId])
+  @@index([candidateId, zone])
+  @@index([candidateId, level])
+  @@index([candidateId, isActive])
+  @@map("agents")
+}
+
+// ── AgentTask ─────────────────────────────────────────────────────────────────
+
+model AgentTask {
+  id               String     @id @default(uuid())
+  candidateId      String
+  agentId          String
+  assignedByUserId String
+  type             TaskType
+  title            String
+  description      String?
+  boothNumber      String?
+  status           TaskStatus @default(PENDING)
+  dueDate          DateTime?
+  completedAt      DateTime?
+  completionNote   String?
+  geoLocation      Json?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  candidate    Candidate @relation(fields: [candidateId], references: [id])
+  agent        Agent     @relation(fields: [agentId], references: [id])
+  assignedBy   User      @relation("AssignedByUser", fields: [assignedByUserId], references: [id])
+
+  @@index([agentId])
+  @@index([candidateId])
+  @@index([candidateId, status])
+  @@index([candidateId, dueDate])
+  @@map("agent_tasks")
+}
+
+// ── Voter ─────────────────────────────────────────────────────────────────────
+
+model Voter {
+  id              String   @id @default(uuid())
+  candidateId     String
+  agentId         String?
+  name            String
+  phone           String?
+  alternatePhone  String?
+  epicId          String?
+  boothNumber     String?
+  address         String?
+  age             Int?
+  gender          String?
+  supportStatus   VoterSupport @default(UNKNOWN)
+  isSupporter     Boolean?
+  consentGiven    Boolean      @default(false)
+  tags            String[]     @default([])
+  surveyResponse    Json?
+  lastContactAt     DateTime?
+  lastContactType   String?
+  notes             String?
+  electionDayStatus ElectionDayStatus?
+  dndBlocked        Boolean      @default(false)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  deletedAt         DateTime?
+
+  candidate       Candidate             @relation(fields: [candidateId], references: [id])
+  agent           Agent?                @relation(fields: [agentId], references: [id])
+  surveyResponses VoterSurveyResponse[]
+  consentRecords  ConsentRecord[]
+
+  @@index([candidateId])
+  @@index([agentId])
+  @@index([candidateId, boothNumber])
+  @@index([candidateId, supportStatus])
+  @@index([candidateId, epicId])
+  @@index([candidateId, phone])
+  @@index([candidateId, consentGiven])
+  @@map("voters")
+}
+
+// ── VoterSurveyResponse ───────────────────────────────────────────────────────
+
+model VoterSurveyResponse {
+  id          String   @id @default(uuid())
+  candidateId String
+  voterId     String?
+  agentId     String?
+  answers     Json
+  geoLat      Decimal? @db.Decimal(10, 7)
+  geoLng      Decimal? @db.Decimal(10, 7)
+  notes       String?
+  recordedAt  DateTime @default(now())
+  deletedAt   DateTime?
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  voter     Voter?    @relation(fields: [voterId], references: [id], onDelete: SetNull)
+  agent     Agent?    @relation(fields: [agentId], references: [id])
+
+  @@index([candidateId])
+  @@index([voterId])
+  @@index([agentId])
+  @@index([candidateId, recordedAt(sort: Desc)])
+  @@map("voter_survey_responses")
+}
+
+// ── ConsentRecord ─────────────────────────────────────────────────────────────
+
+model ConsentRecord {
+  id               String        @id @default(uuid())
+  candidateId      String
+  voterId          String
+  agentId          String?
+  consentType      ConsentType
+  method           ConsentMethod
+  language         String
+  status           String        @default("ACTIVE")
+  geoLat           Decimal?      @db.Decimal(10, 7)
+  geoLng           Decimal?      @db.Decimal(10, 7)
+  recordedAt       DateTime      @default(now())
+  expiresAt        DateTime
+  withdrawnAt      DateTime?
+  withdrawalReason String?
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  voter     Voter     @relation(fields: [voterId], references: [id])
+  agent     Agent?    @relation(fields: [agentId], references: [id])
+
+  @@index([candidateId])
+  @@index([voterId])
+  @@index([voterId, consentType, status])
+  @@index([expiresAt])
+  @@map("consent_records")
+}
+
+// ── GeoNode ───────────────────────────────────────────────────────────────────
+
+model GeoNode {
+  id               String   @id @default(uuid())
+  candidateId      String?
+  parentId         String?
+  level            GeoLevel
+  name             String
+  code             String?
+  boothNumber      String?
+  address          String?
+  estimatedVoters  Int?
+  geoPolygon       Json?
+  centroidLat      Decimal? @db.Decimal(10, 7)
+  centroidLng      Decimal? @db.Decimal(10, 7)
+  createdAt        DateTime @default(now())
+
+  candidate         Candidate?          @relation(fields: [candidateId], references: [id])
+  parent            GeoNode?            @relation("GeoHierarchy", fields: [parentId], references: [id])
+  children          GeoNode[]           @relation("GeoHierarchy")
+  microZones        MicroZone[]
+  historicalResults BoothHistoricalResult[]
+  opportunityIndexes OpportunityIndex[]
+
+  @@index([parentId])
+  @@index([candidateId])
+  @@index([level])
+  @@index([candidateId, boothNumber])
+  @@map("geo_nodes")
+}
+
+// ── MicroZone ─────────────────────────────────────────────────────────────────
+
+model MicroZone {
+  id                   String   @id @default(uuid())
+  candidateId          String
+  parentSectorId       String
+  name                 String
+  description          String?
+  estimatedHouseholds  Int?
+  estimatedVoters      Int?
+  geoPolygon           Json?
+  createdAt            DateTime @default(now())
+
+  candidate    Candidate @relation(fields: [candidateId], references: [id])
+  parentSector GeoNode   @relation(fields: [parentSectorId], references: [id])
+
+  @@index([candidateId])
+  @@index([parentSectorId])
+  @@map("micro_zones")
+}
+
+// ── BoothHistoricalResult ─────────────────────────────────────────────────────
+
+model BoothHistoricalResult {
+  id           String       @id @default(uuid())
+  geoNodeId    String
+  electionYear Int
+  electionType ElectionType
+  totalVoters  Int?
+  turnout      Decimal?     @db.Decimal(5, 2)
+  results      Json
+  winner       String?
+  winnerParty  String?
+  margin       Int?
+  createdAt    DateTime     @default(now())
+
+  geoNode GeoNode @relation(fields: [geoNodeId], references: [id])
+
+  @@unique([geoNodeId, electionYear, electionType])
+  @@index([geoNodeId])
+  @@map("booth_historical_results")
+}
+
+// ── OpportunityIndex ──────────────────────────────────────────────────────────
+
+model OpportunityIndex {
+  id                     String   @id @default(uuid())
+  candidateId            String
+  geoNodeId              String
+  tier                   OppTier
+  overallScore           Decimal  @db.Decimal(5, 2)
+  voterDensityScore      Decimal? @db.Decimal(5, 2)
+  historicalMarginScore  Decimal? @db.Decimal(5, 2)
+  competitorStrengthScore Decimal? @db.Decimal(5, 2)
+  agentCoverageScore     Decimal? @db.Decimal(5, 2)
+  supporterRateScore     Decimal? @db.Decimal(5, 2)
+  recommendation         String?
+  computedAt             DateTime
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  geoNode   GeoNode   @relation(fields: [geoNodeId], references: [id])
+
+  @@index([candidateId])
+  @@index([candidateId, geoNodeId])
+  @@index([candidateId, tier])
+  @@index([candidateId, overallScore(sort: Desc)])
+  @@map("opportunity_indexes")
+}
+
+// ── Subscription ──────────────────────────────────────────────────────────────
+
+model Subscription {
+  id                  String             @id @default(uuid())
+  candidateId         String             @unique
+  planTier            PlanTier
+  status              SubscriptionStatus @default(TRIALING)
+  priceMonthly        Int
+  currency            String             @default("INR")
+  trialEndsAt         DateTime?
+  currentPeriodStart  DateTime
+  currentPeriodEnd    DateTime
+  cancelAtPeriodEnd   Boolean            @default(false)
+  cancelledAt         DateTime?
+  razorpaySubId       String?            @unique
+  razorpayCustomerId  String?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  invoices  Invoice[]
+  addOns    AddOn[]
+
+  @@index([status])
+  @@index([currentPeriodEnd])
+  @@map("subscriptions")
+}
+
+// ── Plan Comparison Features ──────────────────────────────────────────────────
+
+model PlanFeature {
+  id        String             @id @default(uuid())
+  category  String?            // Optional grouping (e.g., "Field Operations")
+  description String?          // Tooltip content for users
+  label     String
+  sortOrder Int                @default(0)
+  values    PlanFeatureValue[]
+
+  @@map("plan_features")
+}
+
+model PlanFeatureValue {
+  id        String      @id @default(uuid())
+  featureId String
+  planTier  PlanTier
+  value     String      // Stores "Unlimited", "1,000", "true", "false", etc.
+
+  feature   PlanFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@unique([featureId, planTier])
+  @@map("plan_feature_values")
+}
+
+// ── AI Guardrails ─────────────────────────────────────────────────────────────
+
+enum AiGuardrailDecision {
+  SAFE
+  FLAGGED
+  BLOCKED
+}
+
+model AiGuardrailLog {
+  id            String             @id @default(uuid())
+  candidateId   String
+  userId        String
+  model         AiModel
+  generationType AiGenerationType
+  promptHash    String             // SHA-256 hash of the input prompt
+  outputHash    String?            // SHA-256 hash of the generated output (if not blocked)
+  decision      AiGuardrailDecision
+  reason        String?
+  metadata      Json?              // Additional context like flagged items, scores, etc.
+  createdAt     DateTime           @default(now())
+
+  candidate     Candidate          @relation(fields: [candidateId], references: [id])
+  user          User               @relation(fields: [userId], references: [id])
+
+  @@index([candidateId, createdAt])
+  @@map("ai_guardrail_logs")
+}
+
+// ── Invoice ───────────────────────────────────────────────────────────────────
+
+model Invoice {
+  id                  String        @id @default(uuid())
+  candidateId         String
+  subscriptionId      String?
+  razorpayInvoiceId   String?
+  razorpayPaymentId   String?
+  number              String        @unique
+  status              InvoiceStatus
+  description         String
+  amountDue           Int
+  amountPaid          Int           @default(0)
+  currency            String        @default("INR")
+  tax                 Int?
+  lineItems           Json
+  pdfUrl              String?
+  dueDate             DateTime?
+  paidAt              DateTime?
+  createdAt           DateTime      @default(now())
+
+  candidate    Candidate     @relation(fields: [candidateId], references: [id])
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id])
+  addOns       AddOn[]
+
+  @@index([candidateId])
+  @@index([candidateId, status])
+  @@index([createdAt(sort: Desc)])
+  @@map("invoices")
+}
+
+// ── AddOn ─────────────────────────────────────────────────────────────────────
+
+model AddOn {
+  id           String    @id @default(uuid())
+  candidateId  String
+  subscriptionId String?
+  invoiceId    String?
+  type         AddonType
+  quantity     Int
+  remaining    Int
+  priceTotal   Int
+  expiresAt    DateTime
+  purchasedAt  DateTime  @default(now())
+
+  candidate    Candidate     @relation(fields: [candidateId], references: [id])
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id])
+  invoice      Invoice?      @relation(fields: [invoiceId], references: [id])
+
+  @@index([candidateId])
+  @@index([candidateId, type, remaining])
+  @@index([expiresAt])
+  @@map("add_ons")
+}
+
+// ── AiCreditLog ───────────────────────────────────────────────────────────────
+
+model AiCreditLog {
+  id             String           @id @default(uuid())
+  candidateId    String
+  userId         String
+  contentId      String?
+  model          AiModel
+  generationType AiGenerationType
+  prompt         String?
+  language       String?
+  creditsUsed    Int
+  latencyMs      Int?
+  success        Boolean
+  errorCode      String?
+  createdAt      DateTime         @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  user      User      @relation(fields: [userId], references: [id])
+  content   Content?  @relation(fields: [contentId], references: [id])
+
+  @@index([candidateId])
+  @@index([candidateId, createdAt(sort: Desc)])
+  @@index([model, createdAt(sort: Desc)])
+  @@map("ai_credit_logs")
+}
+
+// ── Notification ──────────────────────────────────────────────────────────────
+
+model Notification {
+  id          String    @id @default(uuid())
+  candidateId String
+  userId      String
+  type        NotifType
+  title       String
+  body        String
+  metadata    Json?
+  isRead      Boolean   @default(false)
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@index([candidateId])
+  @@index([candidateId, type])
+  @@map("notifications")
+}
+
+// ── NotificationPreference ────────────────────────────────────────────────────
+
+model NotificationPreference {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  emailEnabled    Boolean  @default(true)
+  emailTypes      String[] @default([])
+  pushEnabled     Boolean  @default(true)
+  pushTypes       String[] @default(["ALL"])
+  whatsappEnabled Boolean  @default(false)
+  whatsappTypes   String[] @default([])
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}
+
+// ── FcmToken ──────────────────────────────────────────────────────────────────
+
+model FcmToken {
+  id         String   @id @default(uuid())
+  userId     String
+  token      String   @unique
+  platform   String
+  deviceName String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isActive])
+  @@map("fcm_tokens")
+}
+
+// ── AuditLog (append-only, 2-year retention) ──────────────────────────────────
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String
+  candidateId String
+  action      String
+  resource    String
+  resourceId  String?
+  ipAddress   String?
+  userAgent   String?
+  statusCode  Int?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  user      User      @relation(fields: [userId], references: [id])
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@index([resource, resourceId])
+  @@map("audit_logs")
+}
+
+// Public submissions from candidate mini-sites (grievances, volunteer signups)
+model PublicSubmission {
+  id             String   @id @default(uuid())
+  candidateId    String
+  type           String
+  payload        Json
+  submitterName  String?
+  submitterEmail String?
+  submitterPhone String?
+  ip             String?
+  createdAt      DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@map("public_submissions")
+}
+
+// ── DPDP Erasure Requests ─────────────────────────────────────────────────────
+
+model ErasureRequest {
+  id          String   @id @default(uuid())
+  phone       String
+  candidateId String
+  reason      String?
+  status      String   @default("PENDING") // PENDING, PROCESSING, COMPLETED
+  createdAt   DateTime @default(now())
+
+  @@map("erasure_requests")
+}
+
+// ── Election-Day Models ───────────────────────────────────────────────────────
+
+model AgentCheckin {
+  id                String   @id @default(uuid())
+  candidateId       String
+  agentId           String
+  geoNodeId         String
+  lat               Decimal  @db.Decimal(10, 7)
+  lng               Decimal  @db.Decimal(10, 7)
+  distanceFromBooth Decimal? @db.Decimal(8, 2)
+  checkedInAt       DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  agent     Agent     @relation(fields: [agentId], references: [id])
+
+  @@index([candidateId])
+  @@index([agentId])
+  @@index([geoNodeId])
+  @@index([checkedInAt])
+  @@map("agent_checkins")
+}
+
+model BoothTurnoutReport {
+  id                  String   @id @default(uuid())
+  candidateId         String
+  geoNodeId           String
+  hour                Int
+  estimatedTurnout    Decimal  @db.Decimal(5, 2)
+  reportedByAgentId   String
+  reportedAt          DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@index([geoNodeId, reportedAt(sort: Desc)])
+  @@map("booth_turnout_reports")
+}
+
+// ── AreaWatch & AreaPlan (long-term aspirant geo monitoring) ─────────────────
+
+model AreaWatch {
+  id          String        @id @default(uuid())
+  candidateId String
+  geoNodeIds  String[]
+  priority    WatchPriority @default(PRIMARY)
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  candidate Candidate  @relation(fields: [candidateId], references: [id])
+  plans     AreaPlan[]
+
+  @@index([candidateId, isActive])
+  @@map("area_watches")
+}
+
+model AreaPlan {
+  id             String    @id @default(uuid())
+  areaWatchId    String
+  candidateId    String
+  targetDate     DateTime
+  status         String    @default("ACTIVE")
+  milestones     Json
+  kpis           Json
+  budgetEstimate Int?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  areaWatch AreaWatch @relation(fields: [areaWatchId], references: [id], onDelete: Cascade)
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([areaWatchId])
+  @@index([candidateId])
+  @@map("area_plans")
+}
+
+model RecommendationFeedback {
+  id          String   @id @default(uuid())
+  candidateId String
+  geoNodeId   String
+  status      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@unique([candidateId, geoNodeId])
+  @@index([candidateId])
+  @@map("recommendation_feedbacks")
+}
+
+// ── FeatureFlag (platform-wide or per-tenant overrides, managed by SUPER_ADMIN) ─
+
+model FeatureFlag {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  enabled   Boolean  @default(false)
+  value     Json?
+  tenantId  String?
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@map("feature_flags")
+}
+
+// ── Press & Media ─────────────────────────────────────────────────────────────
+
+model PressRelease {
+  id          String    @id @default(uuid())
+  candidateId String
+  title       String
+  body        String
+  mediaUrls   String[]  @default([])
+  publishedAt DateTime?
+  isPublic    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  candidate   Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@index([isPublic])
+  @@map("press_releases")
+}
+
+model PressClipping {
+  id              String    @id @default(uuid())
+  candidateId     String
+  url             String
+  headline        String
+  source          String
+  publicationDate DateTime
+  sentiment       Sentiment @default(NEUTRAL)
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  candidate       Candidate @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@index([publicationDate])
+  @@map("press_clippings")
+}
+
+// ── ExpenseLedger (ECI expenditure tracking) ──────────────────────────────────
+
+model ExpenseLedger {
+  id              String      @id @default(uuid())
+  candidateId     String
+  createdByUserId String?
+  date            DateTime
+  category        EciCategory
+  vendor          String
+  amount          Int
+  description     String?
+  eventId         String?
+  invoiceUrl      String?
+  locked          Boolean     @default(false)
+  autoGenerated   Boolean     @default(false)
+  createdAt       DateTime    @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+  createdBy User?     @relation("ExpenseCreatedBy", fields: [createdByUserId], references: [id])
+
+  @@index([candidateId])
+  @@index([candidateId, category])
+  @@index([date])
+  @@map("expense_ledger")
+}
+
+// ── WhatsAppMessage (inbound voter replies via 360dialog) ─────────────────────
+
+model WhatsAppMessage {
+  id          String   @id @default(uuid())
+  candidateId String?
+  messageId   String   @unique
+  phone       String
+  direction   String
+  body        String?
+  status      String
+  rawPayload  Json?
+  receivedAt  DateTime @default(now())
+
+  candidate Candidate? @relation(fields: [candidateId], references: [id])
+
+  @@index([candidateId])
+  @@index([phone])
+  @@index([receivedAt])
+  @@map("whatsapp_messages")
+}
+
+// ── AnalyticsSnapshot (daily social aggregates) ───────────────────────────────
+
+model AnalyticsSnapshot {
+  id          String   @id @default(uuid())
+  candidateId String
+  date        DateTime
+  reach       Int      @default(0)
+  impressions Int      @default(0)
+  engagement  Int      @default(0)
+  posts       Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  candidate Candidate @relation(fields: [candidateId], references: [id])
+
+  @@unique([candidateId, date])
+  @@index([candidateId])
+  @@index([date])
+  @@map("analytics_snapshots")
+}
+
+// ── WebhookSubscription (outbound partner webhooks) ───────────────────────────
+
+model WebhookSubscription {
+  id            String   @id @default(uuid())
+  candidateId   String
+  targetUrl     String
+  events        String[]
+  signingSecret String
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  candidate Candidate          @relation(fields: [candidateId], references: [id])
+  logs      WebhookDeliveryLog[]
+
+  @@index([candidateId, isActive])
+  @@map("webhook_subscriptions")
+}
+
+// ── WebhookDeliveryLog ────────────────────────────────────────────────────────
+
+model WebhookDeliveryLog {
+  id                    String   @id @default(uuid())
+  webhookSubscriptionId String
+  event                 String
+  payload               Json
+  statusCode            Int
+  isSuccess             Boolean
+  error                 String?
+  attemptCount          Int      @default(1)
+  createdAt             DateTime @default(now())
+
+  subscription WebhookSubscription @relation(fields: [webhookSubscriptionId], references: [id], onDelete: Cascade)
+
+  @@index([webhookSubscriptionId])
+  @@index([createdAt])
+  @@map("webhook_delivery_logs")
+}

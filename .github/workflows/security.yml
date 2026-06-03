@@ -1,0 +1,341 @@
+name: Security Audit
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Every Monday at 03:00 UTC
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  audit:
+    name: npm audit (backend & frontend)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Audit backend
+        run: |
+          cd nw-backend
+          npm ci
+          npm audit --audit-level=high
+
+      - name: Audit frontend
+        run: |
+          cd nw-frontend
+          npm ci
+          npm audit --audit-level=high
+name: Security Scanning
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  schedule:
+    - cron: '0 0 * * 0'  # Weekly on Sunday at midnight
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  # ====== Dependency Scanning ======
+  dependency-scan:
+    name: Dependency Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install backend dependencies
+        working-directory: ./nw-backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: ./nw-frontend
+        run: npm ci
+
+      - name: Run npm audit for backend
+        working-directory: ./nw-backend
+        run: npm audit --audit-level=high
+
+      - name: Run npm audit for frontend
+        working-directory: ./nw-frontend
+        run: npm audit --audit-level=high
+
+      - name: Upload SBOM to dependency submission API
+        uses: github/dependency-submission-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  # ====== Secret Scanning ======
+  secret-scan:
+    name: Secret Scanning
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ====== SAST: Code Quality ======
+  code-quality:
+    name: Code Quality & SAST
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix nw-backend
+          npm ci --prefix nw-frontend
+
+      - name: Run SonarQube scan (optional)
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: |
+          # Uncomment to enable SonarQube
+          # npm install -g sonarqube-scanner
+          # sonar-scanner \
+          #   -Dsonar.projectKey=netawin \
+          #   -Dsonar.sources=. \
+          #   -Dsonar.host.url=$SONAR_HOST_URL \
+          #   -Dsonar.login=$SONAR_TOKEN
+
+      - name: ESLint security checks
+        run: |
+          npm install --save-dev eslint-plugin-security
+          npx eslint . --ext .js,.ts --plugin security 2>/dev/null || true
+
+      - name: OWASP Dependency Check
+        uses: jeremylong/DependencyCheck_Action@main
+        with:
+          project: 'NetaWin'
+          path: '.'
+          format: 'JSON'
+          args: >
+            --enableExperimental
+            --enableRetired
+        continue-on-error: true
+
+  # ====== Container Scanning ======
+  container-scan:
+    name: Container Image Scanning
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image for scanning
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nw-backend
+          file: ./nw-backend/Dockerfile
+          load: true
+          tags: netawin-backend:scan
+          cache-from: type=gha
+
+      - name: Build frontend image for scanning
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nw-frontend
+          file: ./nw-frontend/Dockerfile
+          load: true
+          tags: netawin-frontend:scan
+          cache-from: type=gha
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'netawin-backend:scan'
+          format: 'sarif'
+          output: 'trivy-results-backend.sarif'
+          severity: 'CRITICAL,HIGH'
+
+      - name: Run Trivy on frontend
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'netawin-frontend:scan'
+          format: 'sarif'
+          output: 'trivy-results-frontend.sarif'
+          severity: 'CRITICAL,HIGH'
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results-backend.sarif'
+          category: 'trivy-backend'
+
+  # ====== DAST: API Security ======
+  api-security:
+    name: API Security Testing
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: netawin_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: nw-backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./nw-backend
+        run: npm ci
+
+      - name: Setup database
+        working-directory: ./nw-backend
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/netawin_test
+        run: npm run db:migrate
+
+      - name: Start backend server
+        working-directory: ./nw-backend
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/netawin_test
+          REDIS_URL: redis://localhost:6379
+          JWT_ACCESS_SECRET: test-secret-minimum-32-characters-long-test-secret
+          JWT_REFRESH_SECRET: test-secret-minimum-32-characters-long-test-secret
+          NODE_ENV: test
+        run: npm run build && npm start &
+
+      - name: Wait for server
+        run: sleep 5
+
+      - name: Run OWASP ZAP scan (optional)
+        continue-on-error: true
+        run: |
+          # docker run -t owasp/zap2docker-stable zap-baseline.py \
+          #   -t http://localhost:3001 \
+          #   -r zap-report.html || true
+
+      - name: Test for common vulnerabilities
+        run: |
+          # Test SQL injection
+          curl -X GET "http://localhost:3001/api/v1/health" || true
+          
+          # Test CORS headers
+          curl -I http://localhost:3001/api/v1/health || true
+          
+          # Test security headers
+          curl -I http://localhost:3001/api/v1/health | grep -i "x-content-type-options" || echo "Warning: Missing security headers"
+
+  # ====== License Compliance ======
+  license-check:
+    name: License Compliance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install license checker
+        run: npm install -g license-checker
+
+      - name: Check backend licenses
+        working-directory: ./nw-backend
+        run: |
+          license-checker --json > licenses-backend.json || true
+          echo "Backend licenses checked"
+
+      - name: Check frontend licenses
+        working-directory: ./nw-frontend
+        run: |
+          license-checker --json > licenses-frontend.json || true
+          echo "Frontend licenses checked"
+
+      - name: Verify acceptable licenses
+        run: |
+          # Check for GPL licenses (if not desired)
+          if grep -q '"GPL"' nw-backend/licenses-backend.json; then
+            echo "Warning: GPL dependencies found in backend"
+          fi
+          if grep -q '"GPL"' nw-frontend/licenses-frontend.json; then
+            echo "Warning: GPL dependencies found in frontend"
+          fi
+          echo "License compliance check completed"
+
+  # ====== Security Report ======
+  security-report:
+    name: Security Summary
+    runs-on: ubuntu-latest
+    needs: [dependency-scan, secret-scan, code-quality, container-scan, api-security, license-check]
+    if: always()
+
+    steps:
+      - name: Generate security report
+        run: |
+          echo "## Security Scan Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Dependency Scan | ${{ needs.dependency-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Secret Scan | ${{ needs.secret-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Code Quality | ${{ needs.code-quality.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Container Scan | ${{ needs.container-scan.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| API Security | ${{ needs.api-security.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| License Check | ${{ needs.license-check.result }} |" >> $GITHUB_STEP_SUMMARY

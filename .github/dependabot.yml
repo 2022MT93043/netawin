@@ -1,0 +1,67 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/nw-backend"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/nw-frontend"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+version: 2
+
+updates:
+  # Backend npm dependencies
+  - package-ecosystem: npm
+    directory: /nw-backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - backend
+    groups:
+      dev-dependencies:
+        dependency-type: development
+      prisma:
+        patterns:
+          - prisma
+          - '@prisma/*'
+
+  # Frontend npm dependencies
+  - package-ecosystem: npm
+    directory: /nw-frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+      - frontend
+    groups:
+      dev-dependencies:
+        dependency-type: development
+      react-ecosystem:
+        patterns:
+          - react
+          - react-dom
+          - '@types/react*'
+          - react-router*
+
+  # GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Asia/Kolkata
+    labels:
+      - dependencies
+      - github-actions

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 720" width="860" height="720">
+  <title>Neta Nomination (Indian campaign stage illustration)</title>
+  <g fill="none" stroke="#222" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <!-- Top campaign banner strokes -->
+    <path d="M80 68c44-26 106-36 170-34s114 16 170 38c54 20 118 32 176 22 44-8 86-28 122-46" opacity="0.18" />
+    <path d="M120 112c40-20 88-28 134-22 52 8 98 30 146 46 46 14 96 18 142 8" opacity="0.16" />
+
+    <!-- Candidate figure in Neta dress -->
+    <path d="M410 200c28-4 62 0 82 10" opacity="0.45" />
+    <circle cx="430" cy="236" r="42" />
+    <path d="M388 284c-24 0-42 18-52 40v44h208v-44c-10-22-28-40-52-40h-104z" />
+    <path d="M340 294c6-28 28-50 58-54" opacity="0.4" />
+    <path d="M520 294c-6-28-28-50-58-54" opacity="0.4" />
+
+    <!-- Kurta and coat details -->
+    <path d="M388 310c10 18 28 28 42 28s32-10 42-28" />
+    <path d="M386 330c16 32 38 38 68 38s52-6 68-38" opacity="0.35" />
+    <path d="M392 162c28-16 52-16 80 0" opacity="0.45" />
+    <path d="M402 170c12-8 26-8 38 0" opacity="0.55" />
+
+    <!-- Turban and sash -->
+    <path d="M390 198c16-28 50-34 76-18" />
+    <path d="M390 210c10-20 40-30 68-22" opacity="0.55" />
+    <path d="M360 310c18 26 46 42 82 46" opacity="0.45" />
+    <path d="M536 310c-18 26-46 42-82 46" opacity="0.45" />
+
+    <!-- Nomination gesture -->
+    <path d="M436 260c28-14 56-38 92-46" />
+    <path d="M534 228c18-8 36-14 54-12 8 1 16 6 20 14l-34 20c-6-4-14-6-22-5" opacity="0.85" />
+    <path d="M538 202c4-8 12-14 22-14 14 0 26 12 26 26" opacity="0.6" />
+
+    <!-- Stage and officers behind -->
+    <rect x="298" y="388" width="264" height="82" rx="18" />
+    <path d="M298 388c50-40 156-40 264 0" opacity="0.6" />
+    <path d="M330 468c40-26 120-26 180 0" opacity="0.25" />
+    <path d="M330 390c12-8 28-14 46-14" opacity="0.35" />
+
+    <!-- Officers / team silhouettes -->
+    <circle cx="260" cy="246" r="16" opacity="0.9" />
+    <path d="M250 264c20 0 30 12 30 32v16h-60v-16c0-20 10-32 30-32z" opacity="0.65" />
+    <circle cx="600" cy="262" r="16" opacity="0.9" />
+    <path d="M590 280c20 0 30 12 30 32v16h-60v-16c0-20 10-32 30-32z" opacity="0.65" />
+
+    <!-- Crowd and mass support -->
+    <path d="M72 610c32-28 70-28 110 0" opacity="0.45" />
+    <path d="M178 642c26-22 58-22 90 0" opacity="0.45" />
+    <path d="M700 610c-32-28-70-28-110 0" opacity="0.45" />
+    <path d="M602 642c-26-22-58-22-90 0" opacity="0.45" />
+    <circle cx="180" cy="560" r="10" opacity="0.85" />
+    <circle cx="250" cy="590" r="12" opacity="0.85" />
+    <circle cx="620" cy="550" r="12" opacity="0.85" />
+    <circle cx="520" cy="590" r="10" opacity="0.85" />
+
+    <!-- Accent strokes for motion -->
+    <path d="M210 160c-16 24-36 50-56 70" opacity="0.22" />
+    <path d="M640 146c18 18 44 32 70 36" opacity="0.22" />
+  </g>
+</svg>

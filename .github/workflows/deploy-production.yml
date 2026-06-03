@@ -1,0 +1,422 @@
+name: Deploy to Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy (e.g., v1.2.3)'
+        required: true
+      skip_tests:
+        description: 'Skip tests (use with caution)'
+        required: false
+        type: boolean
+        default: false
+
+env:
+  NODE_VERSION: '20'
+  REGISTRY: ghcr.io
+
+jobs:
+  # ====== Pre-deployment Checks ======
+  pre-deployment-checks:
+    name: Pre-Deployment Checks
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.check.outputs.should_deploy }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: 'main'
+
+      - name: Verify version tag
+        id: check
+        run: |
+          VERSION=${{ github.event.inputs.version }}
+          
+          # Verify version format
+          if ! [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version format. Use v1.2.3"
+            exit 1
+          fi
+          
+          # Check if tag exists
+          if ! git rev-parse "$VERSION" >/dev/null 2>&1; then
+            echo "Version tag $VERSION does not exist"
+            exit 1
+          fi
+          
+          echo "Version $VERSION verified ✓"
+          echo "should_deploy=true" >> $GITHUB_OUTPUT
+
+      - name: Get changelog
+        run: |
+          VERSION=${{ github.event.inputs.version }}
+          echo "## Deployment Details" >> $GITHUB_STEP_SUMMARY
+          echo "- **Version**: $VERSION" >> $GITHUB_STEP_SUMMARY
+          echo "- **Deployer**: ${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Time**: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> $GITHUB_STEP_SUMMARY
+
+  # ====== Run Tests ======
+  tests:
+    name: Final Tests Before Production
+    runs-on: ubuntu-latest
+    needs: pre-deployment-checks
+    if: needs.pre-deployment-checks.outputs.should_deploy == 'true' && !github.event.inputs.skip_tests
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: netawin_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.version }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install backend dependencies
+        working-directory: ./nw-backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: ./nw-frontend
+        run: npm ci
+
+      - name: Setup test database
+        working-directory: ./nw-backend
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/netawin_test
+        run: npm run db:migrate
+
+      - name: Run backend tests
+        working-directory: ./nw-backend
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/netawin_test
+          REDIS_URL: redis://localhost:6379
+          JWT_ACCESS_SECRET: test-secret-minimum-32-characters-long-test-secret
+          JWT_REFRESH_SECRET: test-secret-minimum-32-characters-long-test-secret
+        run: npm run test:coverage
+
+      - name: Run frontend tests
+        working-directory: ./nw-frontend
+        env:
+          VITE_API_BASE_URL: https://api.netawin.com/api/v1
+        run: npm run test:coverage
+
+  # ====== Backup Database ======
+  backup-database:
+    name: Backup Production Database
+    runs-on: ubuntu-latest
+    needs: pre-deployment-checks
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create database backup
+        env:
+          DB_HOST: ${{ secrets.PROD_DB_HOST }}
+          DB_PORT: ${{ secrets.PROD_DB_PORT }}
+          DB_NAME: ${{ secrets.PROD_DB_NAME }}
+          DB_USER: ${{ secrets.PROD_DB_USER }}
+          DB_PASSWORD: ${{ secrets.PROD_DB_PASSWORD }}
+        run: |
+          bash ./scripts/backup-database.sh production
+
+      - name: Upload backup to S3
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          S3_BACKUP_BUCKET: ${{ secrets.S3_BACKUP_BUCKET }}
+        run: |
+          bash ./scripts/upload-backup.sh
+
+      - name: Verify backup
+        run: |
+          if [ ! -f "backup-latest.sql.gz" ]; then
+            echo "Backup file not found"
+            exit 1
+          fi
+          echo "Backup created and verified ✓"
+
+  # ====== Deploy to Production ======
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: [pre-deployment-checks, tests, backup-database]
+    if: needs.pre-deployment-checks.outputs.should_deploy == 'true'
+    environment:
+      name: production
+      url: https://netawin.com
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.version }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nw-backend
+          file: ./nw-backend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ github.repository }}/backend:${{ github.event.inputs.version }}
+            ${{ env.REGISTRY }}/${{ github.repository }}/backend:latest-production
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nw-frontend
+          file: ./nw-frontend/Dockerfile
+          build-args: |
+            VITE_API_BASE_URL=${{ secrets.PROD_API_BASE_URL }}
+            VITE_APP_ENV=production
+            VITE_SENTRY_DSN=${{ secrets.PROD_SENTRY_DSN }}
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ github.repository }}/frontend:${{ github.event.inputs.version }}
+            ${{ env.REGISTRY }}/${{ github.repository }}/frontend:latest-production
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy backend to production
+        env:
+          DEPLOY_KEY: ${{ secrets.PROD_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.PROD_BACKEND_HOST }}
+          DEPLOY_USER: ${{ secrets.PROD_DEPLOY_USER }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          bash ./scripts/deploy.sh production backend $VERSION
+
+      - name: Deploy frontend to production
+        env:
+          DEPLOY_KEY: ${{ secrets.PROD_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.PROD_FRONTEND_HOST }}
+          DEPLOY_USER: ${{ secrets.PROD_DEPLOY_USER }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          bash ./scripts/deploy.sh production frontend $VERSION
+
+  # ====== Health Checks ======
+  health-checks:
+    name: Production Health Checks
+    runs-on: ubuntu-latest
+    needs: deploy-production
+
+    steps:
+      - name: Wait for services to start
+        run: sleep 30
+
+      - name: Check backend health
+        run: |
+          for i in {1..10}; do
+            response=$(curl -s -o /dev/null -w "%{http_code}" \
+              https://api.netawin.com/health)
+            
+            if [ "$response" = "200" ]; then
+              echo "Backend health check passed ✓"
+              exit 0
+            fi
+            
+            echo "Attempt $i: Received status $response, retrying..."
+            sleep 5
+          done
+          
+          echo "Backend health check failed after 10 attempts"
+          exit 1
+
+      - name: Check frontend health
+        run: |
+          for i in {1..10}; do
+            response=$(curl -s -o /dev/null -w "%{http_code}" \
+              https://netawin.com/health)
+            
+            if [ "$response" = "200" ]; then
+              echo "Frontend health check passed ✓"
+              exit 0
+            fi
+            
+            echo "Attempt $i: Received status $response, retrying..."
+            sleep 5
+          done
+          
+          echo "Frontend health check failed after 10 attempts"
+          exit 1
+
+      - name: Run smoke tests
+        run: |
+          # Test API connectivity
+          curl -f https://api.netawin.com/health || exit 1
+          
+          # Test frontend loads
+          curl -f https://netawin.com/ || exit 1
+          
+          echo "All health checks passed ✓"
+
+  # ====== Rollback Plan ======
+  on-failure:
+    name: Rollback on Deployment Failure
+    runs-on: ubuntu-latest
+    needs: [deploy-production, health-checks]
+    if: failure()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Notify team
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[URGENT] Production Deployment Failed - ${{ github.event.inputs.version }}`,
+              body: `
+            ## Production Deployment Failure
+            
+            **Version**: ${{ github.event.inputs.version }}
+            **Triggered by**: ${{ github.actor }}
+            **Time**: $(date -u)
+            
+            ### Actions Needed:
+            1. Check deployment logs
+            2. Review database backup (already created)
+            3. Execute rollback if necessary
+            4. Run health checks after rollback
+            
+            **Rollback Command**:
+            \`\`\bash
+            bash ./scripts/rollback.sh production
+            \`\`\`
+            
+            @devops-team Please investigate immediately.
+              `,
+              labels: ['production', 'urgent', 'deployment']
+            });
+
+      - name: Trigger rollback
+        env:
+          ROLLBACK_KEY: ${{ secrets.PROD_ROLLBACK_KEY }}
+          ROLLBACK_HOST: ${{ secrets.PROD_DEPLOY_HOST }}
+        run: |
+          echo "Executing rollback..."
+          bash ./scripts/rollback.sh production
+          echo "Rollback completed"
+
+  # ====== Post-deployment ======
+  post-deployment:
+    name: Post-Deployment Tasks
+    runs-on: ubuntu-latest
+    needs: [deploy-production, health-checks]
+    if: success()
+
+    steps:
+      - name: Create release notes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const version = '${{ github.event.inputs.version }}';
+            github.rest.repos.createRelease({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag_name: version,
+              name: `Production Release ${version}`,
+              body: `
+            ## Production Deployment Successful
+            
+            ### Version: ${version}
+            - **Deployed by**: ${{ github.actor }}
+            - **Deployed at**: $(date -u +'%Y-%m-%dT%H:%M:%SZ')
+            - **Status**: ✅ Deployed
+            
+            ### Health Checks: All Passed ✓
+            - Backend: Healthy
+            - Frontend: Healthy
+            - API: Operational
+            - Database: Connected
+            
+            ### Rollback Information:
+            If rollback is needed, use:
+            \`\`\bash
+            bash ./scripts/rollback.sh production
+            \`\`\`
+            
+            Database backup is available for restoration if needed.
+              `,
+              draft: false,
+              prerelease: false
+            });
+
+      - name: Notify success
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 1,
+              body: `✅ Production deployment of ${{ github.event.inputs.version }} completed successfully`
+            });
+
+      - name: Send deployment notification
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -X POST "$SLACK_WEBHOOK_URL" \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "text": "🚀 Production Deployment Successful",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*🚀 Production Deployment Successful*\n*Version*: ${{ github.event.inputs.version }}\n*Deployed by*: ${{ github.actor }}\n*Status*: ✅ All systems operational"
+                  }
+                }
+              ]
+            }'

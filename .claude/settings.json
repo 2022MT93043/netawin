@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pandoc --version)",
+      "Bash(python3 -c \"import docx; print\\('python-docx available'\\)\")",
+      "Bash(python -c \"import docx; print\\('python-docx available'\\)\")",
+      "PowerShell(Add-Type -AssemblyName WindowsBase; $zip = [System.IO.Compression.ZipFile]::OpenRead\\(\"c:\\\\Users\\\\kanch\\\\vscode-workspace\\\\netawin\\\\NetaWin_HLD_v2.docx\"\\); $entry = $zip.Entries | Where-Object { $_.FullName -eq \"word/document.xml\" }; $stream = $entry.Open\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $content = $reader.ReadToEnd\\(\\); $reader.Close\\(\\); $zip.Dispose\\(\\); $content -replace '<[^>]+>','' -replace '&amp;','&' -replace '&lt;','<' -replace '&gt;','>' | Select-String -Pattern '\\\\S' | Select-Object -First 200 | ForEach-Object { $_.Line.Trim\\(\\) } | Where-Object { $_.Length -gt 2 })",
+      "PowerShell(Add-Type -AssemblyName System.IO.Compression.FileSystem; $zip = [System.IO.Compression.ZipFile]::OpenRead\\(\"c:\\\\Users\\\\kanch\\\\vscode-workspace\\\\netawin\\\\NetaWin_HLD_v2.docx\"\\); $entry = $zip.Entries | Where-Object { $_.FullName -eq \"word/document.xml\" }; $stream = $entry.Open\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $content = $reader.ReadToEnd\\(\\); $reader.Close\\(\\); $zip.Dispose\\(\\); $content -replace '<[^>]+>','' -replace '  +',' ' | Select-String -Pattern '\\\\w{3,}' | Select-Object -First 300 | ForEach-Object { $_.Line.Trim\\(\\) } | Where-Object { $_.Length -gt 3 })",
+      "PowerShell(Get-Content \"C:\\\\Users\\\\kanch\\\\.claude\\\\projects\\\\c--Users-kanch-vscode-workspace-netawin\\\\68d849c0-da09-4db0-ac81-286a5b35240b\\\\tool-results\\\\bdbte8oey.txt\" | Select-Object -First 1 | ForEach-Object { $_ -split '\\(?<=\\\\. \\)' | Select-Object -First 50 })",
+      "PowerShell($content = Get-Content \"C:\\\\Users\\\\kanch\\\\.claude\\\\projects\\\\c--Users-kanch-vscode-workspace-netawin\\\\68d849c0-da09-4db0-ac81-286a5b35240b\\\\tool-results\\\\bdbte8oey.txt\" -Raw; $idx = $content.IndexOf\\(\"PostgreSQL\"\\); if \\($idx -ge 0\\) { $content.Substring\\([Math]::Max\\(0,$idx-200\\), [Math]::Min\\(2000, $content.Length-$idx\\)\\) } else { \"PostgreSQL not found\" })",
+      "PowerShell($content = Get-Content \"C:\\\\Users\\\\kanch\\\\.claude\\\\projects\\\\c--Users-kanch-vscode-workspace-netawin\\\\68d849c0-da09-4db0-ac81-286a5b35240b\\\\tool-results\\\\bdbte8oey.txt\" -Raw; $idx = $content.IndexOf\\(\"Prisma\"\\); if \\($idx -ge 0\\) { $content.Substring\\([Math]::Max\\(0,$idx-200\\), [Math]::Min\\(2000, $content.Length-$idx\\)\\) } else { \"Prisma not found - searching for ORM...\"; $idx2 = $content.IndexOf\\(\"ORM\"\\); if \\($idx2 -ge 0\\) { $content.Substring\\([Math]::Max\\(0,$idx2-200\\), [Math]::Min\\(2000, $content.Length-$idx2\\)\\) } })",
+      "PowerShell($content = Get-Content \"C:\\\\Users\\\\kanch\\\\.claude\\\\projects\\\\c--Users-kanch-vscode-workspace-netawin\\\\68d849c0-da09-4db0-ac81-286a5b35240b\\\\tool-results\\\\bdbte8oey.txt\" -Raw; $idx = $content.IndexOf\\(\"Next.js\"\\); if \\($idx -ge 0\\) { $content.Substring\\([Math]::Max\\(0,$idx-100\\), [Math]::Min\\(2000, $content.Length-$idx\\)\\) })",
+      "Bash(npx prisma *)",
+      "Bash(npx prisma@5 validate)",
+      "Bash(DATABASE_URL=\"postgresql://test:test@localhost:5432/test\" DIRECT_URL=\"postgresql://test:test@localhost:5432/test\" npx prisma@5 validate)",
+      "Bash(Test-Path \"c:\\\\Users\\\\kanch\\\\vscode-workspace\\\\netawin\\\\nw-backend\\\\src\\\\utils\\\\pagination.ts\")",
+      "Bash(npx tsc *)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "Bash(.\\\\node_modules\\\\.bin\\\\tsc --noEmit)",
+      "Bash(node_modules\\\\.bin\\\\tsc --noEmit)",
+      "Bash(./node_modules/.bin/tsc --noEmit)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\kanch\\\\vscode-workspace\\\\netawin\" -Directory)",
+      "Bash(Select-Object Name)"
+    ]
+  }
+}

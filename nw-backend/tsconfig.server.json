@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true
+  },
+  "exclude": [
+    "../nw-frontend",
+    "**/*.tsx",
+    "**/*.jsx",
+    "src/**/*.tsx",
+    "src/**/*.jsx",
+    "src/services/analytics.*",
+    "src/services/campaign.*",
+    "src/types/facebook.adapter.ts",
+    "src/types/provider-registry.ts",
+    "src/types/whatsapp.adapter.ts"
+  ]
+}

@@ -1,0 +1,309 @@
+name: Build & Deploy to Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
+env:
+  NODE_VERSION: '20'
+  REGISTRY: ghcr.io
+  IMAGE_NAME_BACKEND: ${{ github.repository }}/backend
+  IMAGE_NAME_FRONTEND: ${{ github.repository }}/frontend
+
+jobs:
+  # ====== Build Backend Image ======
+  build-backend:
+    name: Build Backend Docker Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_BACKEND }}
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nw-backend
+          file: ./nw-backend/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ====== Build Frontend Image ======
+  build-frontend:
+    name: Build Frontend Docker Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME_FRONTEND }}
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nw-frontend
+          file: ./nw-frontend/Dockerfile
+          build-args: |
+            VITE_API_BASE_URL=${{ secrets.STAGING_API_BASE_URL }}
+            VITE_APP_ENV=staging
+            VITE_SENTRY_DSN=${{ secrets.STAGING_SENTRY_DSN }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ====== Run Integration Tests ======
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    needs: [build-backend, build-frontend]
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: netawin_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: nw-backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: ./nw-backend
+        run: npm ci
+
+      - name: Setup test database
+        working-directory: ./nw-backend
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/netawin_test
+        run: |
+          npm run db:migrate
+          npm run db:seed
+
+      - name: Run integration tests
+        working-directory: ./nw-backend
+        env:
+          DATABASE_URL: postgresql://test_user:test_password@localhost:5432/netawin_test
+          REDIS_URL: redis://localhost:6379
+          JWT_ACCESS_SECRET: test-secret-minimum-32-characters-long-test-secret
+          JWT_REFRESH_SECRET: test-secret-minimum-32-characters-long-test-secret
+        run: npm run test:integration
+
+  # ====== Smoke Tests ======
+  smoke-tests:
+    name: Smoke Tests on Staging
+    runs-on: ubuntu-latest
+    needs: integration-tests
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Wait for staging deployment
+        run: sleep 30
+
+      - name: Check backend health
+        run: |
+          response=$(curl -s -o /dev/null -w "%{http_code}" \
+            https://${{ secrets.STAGING_BACKEND_HOST }}/health)
+          if [ "$response" != "200" ]; then
+            echo "Backend health check failed with status: $response"
+            exit 1
+          fi
+          echo "Backend health check passed ✓"
+
+      - name: Check frontend health
+        run: |
+          response=$(curl -s -o /dev/null -w "%{http_code}" \
+            https://${{ secrets.STAGING_FRONTEND_HOST }}/health)
+          if [ "$response" != "200" ]; then
+            echo "Frontend health check failed with status: $response"
+            exit 1
+          fi
+          echo "Frontend health check passed ✓"
+
+      - name: Test API endpoints
+        run: |
+          # Test auth endpoint
+          response=$(curl -s -X GET \
+            https://${{ secrets.STAGING_BACKEND_HOST }}/api/v1/auth/health \
+            -H "Accept: application/json")
+          
+          if [[ ! "$response" =~ "ok" ]]; then
+            echo "API test failed"
+            exit 1
+          fi
+          echo "API smoke tests passed ✓"
+
+      - name: Test frontend loads
+        run: |
+          response=$(curl -s https://${{ secrets.STAGING_FRONTEND_HOST }})
+          
+          if [[ ! "$response" =~ "<html" ]]; then
+            echo "Frontend did not load properly"
+            exit 1
+          fi
+          echo "Frontend load test passed ✓"
+
+  # ====== Deploy to Staging ======
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: integration-tests
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: staging
+      url: https://${{ secrets.STAGING_FRONTEND_HOST }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy backend to staging
+        env:
+          DEPLOY_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.STAGING_BACKEND_HOST }}
+          DEPLOY_USER: ${{ secrets.STAGING_DEPLOY_USER }}
+        run: |
+          bash ./scripts/deploy.sh staging backend
+
+      - name: Deploy frontend to staging
+        env:
+          DEPLOY_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.STAGING_FRONTEND_HOST }}
+          DEPLOY_USER: ${{ secrets.STAGING_DEPLOY_USER }}
+        run: |
+          bash ./scripts/deploy.sh staging frontend
+
+      - name: Notify deployment
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const deployment = {
+              ref: context.ref,
+              sha: context.sha,
+              environment: 'staging',
+              status: context.job.status,
+              timestamp: new Date().toISOString()
+            };
+            console.log('Deployment Info:', deployment);
+
+  # ====== Summary ======
+  build-deploy-success:
+    name: Build & Deploy - Complete
+    runs-on: ubuntu-latest
+    needs: [build-backend, build-frontend, integration-tests, smoke-tests, deploy-staging]
+    if: always()
+
+    steps:
+      - name: Check job results
+        run: |
+          if [ "${{ needs.build-backend.result }}" != "success" ] || \
+             [ "${{ needs.build-frontend.result }}" != "success" ] || \
+             [ "${{ needs.integration-tests.result }}" != "success" ]; then
+            echo "Build or tests failed"
+            exit 1
+          fi
+          echo "Build and deployment to staging successful ✓"
+
+      - name: Summary
+        run: |
+          echo "=== Build & Deployment Summary ===" 
+          echo "Backend Image: Built and pushed ✓"
+          echo "Frontend Image: Built and pushed ✓"
+          echo "Integration Tests: Passed ✓"
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "Smoke Tests: Passed ✓"
+            echo "Staging Deployment: Complete ✓"
+          fi

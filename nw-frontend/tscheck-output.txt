@@ -1,0 +1,373 @@
+src/App.tsx(20,6): error TS2322: Type '{ children: Element; router: Router; }' is not assignable to type 'IntrinsicAttributes & RouterProviderProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & RouterProviderProps'.
+src/components/common/notification.controller.ts(1,49): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/components/common/notification.controller.ts(3,44): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/components/common/notification.routes.ts(1,24): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/components/common/notification.routes.ts(3,30): error TS2307: Cannot find module '../../middleware/auth' or its corresponding type declarations.
+src/components/common/notification.service.ts(1,24): error TS2307: Cannot find module '../../config/database' or its corresponding type declarations.
+src/components/common/notification.service.ts(2,37): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/components/common/notification.service.ts(3,37): error TS2307: Cannot find module '../../utils/pagination' or its corresponding type declarations.
+src/components/common/notification.service.ts(4,31): error TS2307: Cannot find module '../../services/socket.service' or its corresponding type declarations.
+src/components/common/notification.service.ts(5,34): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/components/common/NotificationsPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/components/common/NotificationsPage.tsx(9,16): error TS6133: 'CardBody' is declared but its value is never read.
+src/components/common/NotificationsPage.tsx(42,36): error TS2339: Property 'read' does not exist on type 'ServerNotification'.
+src/components/common/NotificationsPage.tsx(101,36): error TS2339: Property 'read' does not exist on type 'ServerNotification'.
+src/components/common/NotificationsPage.tsx(119,39): error TS2339: Property 'body' does not exist on type 'ServerNotification'.
+src/components/common/NotificationsPage.tsx(123,40): error TS2339: Property 'read' does not exist on type 'ServerNotification'.
+src/components/layout/DashboardLayout.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/components/layout/DashboardLayout.tsx(8,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/layout/DashboardLayout.tsx(18,9): error TS6133: 'navigate' is declared but its value is never read.
+src/components/layout/Header.tsx(7,1): error TS6133: 'Button' is declared but its value is never read.
+src/components/layout/Header.tsx(20,19): error TS6133: 'isLoggingOut' is declared but its value is never read.
+src/components/layout/SettingsLayout.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/settings/InviteMemberModal.tsx(42,34): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/components/ui/Button.stories.tsx(32,5): error TS2561: Object literal may only specify known properties, but 'isLoading' does not exist in type 'Partial<ArgTypes<ButtonProps & RefAttributes<HTMLButtonElement>>>'. Did you mean to write 'loading'?
+src/components/ui/Button.stories.tsx(144,5): error TS2561: Object literal may only specify known properties, but 'isLoading' does not exist in type 'Partial<{ variant?: Variant | undefined; size?: Size | undefined; loading?: boolean | undefined; disabled?: boolean | undefined; form?: string | undefined; formAction?: string | undefined; ... 272 more ...; key?: Key | ... 1 more ... | undefined; }> & { ...; }'. Did you mean to write 'loading'?
+src/components/ui/Button.stories.tsx(155,5): error TS2353: Object literal may only specify known properties, and 'fullWidth' does not exist in type 'Partial<{ variant?: Variant | undefined; size?: Size | undefined; loading?: boolean | undefined; disabled?: boolean | undefined; form?: string | undefined; formAction?: string | undefined; ... 272 more ...; key?: Key | ... 1 more ... | undefined; }> & { ...; }'.
+src/components/ui/Button.stories.tsx(207,5): error TS2561: Object literal may only specify known properties, but 'isLoading' does not exist in type 'Partial<{ variant?: Variant | undefined; size?: Size | undefined; loading?: boolean | undefined; disabled?: boolean | undefined; form?: string | undefined; formAction?: string | undefined; ... 272 more ...; key?: Key | ... 1 more ... | undefined; }> & { ...; }'. Did you mean to write 'loading'?
+src/components/ui/Button.test.tsx(63,22): error TS2322: Type '{ children: string; isLoading: true; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.
+  Property 'isLoading' does not exist on type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'. Did you mean 'loading'?
+src/components/ui/Button.test.tsx(71,22): error TS2322: Type '{ children: string; fullWidth: true; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.
+  Property 'fullWidth' does not exist on type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.
+src/components/ui/Button.test.tsx(110,39): error TS2322: Type '{ children: string; onClick: Mock<Procedure>; isLoading: true; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.
+  Property 'isLoading' does not exist on type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'. Did you mean 'loading'?
+src/components/ui/Button.test.tsx(144,22): error TS2322: Type '{ children: string; isLoading: true; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.
+  Property 'isLoading' does not exist on type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'. Did you mean 'loading'?
+src/hooks/AiGenerateModal.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/hooks/AiGenerateModal.tsx(3,25): error TS6133: 'Input' is declared but its value is never read.
+src/hooks/AiGenerateModal.tsx(4,43): error TS6133: 'useDebounce' is declared but its value is never read.
+src/hooks/AiGenerateModal.tsx(7,38): error TS2307: Cannot find module '../billing/PurchaseSuccessModal' or its corresponding type declarations.
+src/hooks/AiGenerateModal.tsx(98,16): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(99,19): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(100,21): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(103,21): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(114,21): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(115,25): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(118,67): error TS18046: 'order' is of type 'unknown'.
+src/hooks/AiGenerateModal.tsx(134,50): error TS2339: Property 'totalCapacity' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(135,16): error TS2339: Property 'totalAvailable' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(135,41): error TS2339: Property 'totalCapacity' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(138,42): error TS2339: Property 'totalAvailable' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(139,47): error TS2339: Property 'totalAvailable' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(145,7): error TS2322: Type 'Element' is not assignable to type 'string'.
+src/hooks/AiGenerateModal.tsx(185,11): error TS2322: Type 'unknown' is not assignable to type 'string | number | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | null | undefined'.
+src/hooks/AiGenerateModal.tsx(204,30): error TS2339: Property 'totalAvailable' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(217,24): error TS2339: Property 'addonRemaining' does not exist on type '{}'.
+src/hooks/AiGenerateModal.tsx(219,37): error TS2339: Property 'addonRemaining' does not exist on type '{}'.
+src/hooks/ElectionDayPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/hooks/ElectionDayPage.tsx(3,1): error TS6133: 'PageHeader' is declared but its value is never read.
+src/hooks/ElectionDayPage.tsx(205,13): error TS2322: Type '{ label: string; type: "number"; min: string; max: string; placeholder: string; value: string; onChange: (e: ChangeEvent<HTMLInputElement>) => void; suffix: string; }' is not assignable to type 'IntrinsicAttributes & InputProps & RefAttributes<HTMLInputElement>'.
+  Property 'suffix' does not exist on type 'IntrinsicAttributes & InputProps & RefAttributes<HTMLInputElement>'.
+src/hooks/FieldCheckinMap.tsx(96,19): error TS2339: Property 'length' does not exist on type 'LatLngBoundsExpression'.
+  Property 'length' does not exist on type 'LatLngBounds'.
+src/hooks/InviteMemberModal.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/hooks/InviteMemberModal.tsx(23,22): error TS2693: 'UserRole' only refers to a type, but is being used as a value here.
+src/hooks/InviteMemberModal.tsx(23,56): error TS2693: 'UserRole' only refers to a type, but is being used as a value here.
+src/hooks/InviteMemberModal.tsx(23,89): error TS2693: 'UserRole' only refers to a type, but is being used as a value here.
+src/hooks/InviteMemberModal.tsx(45,12): error TS2345: Argument of type '{ [x: string]: any; fullName?: unknown; email?: unknown; role?: unknown; }' is not assignable to parameter of type 'InviteMemberDto'.
+  Types of property 'fullName' are incompatible.
+    Type 'unknown' is not assignable to type 'string'.
+src/hooks/ManagePlanFeaturesPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/hooks/ManagePlanFeaturesPage.tsx(2,10): error TS6133: 'Settings' is declared but its value is never read.
+src/hooks/ManagePlanFeaturesPage.tsx(2,47): error TS6133: 'GripVertical' is declared but its value is never read.
+src/hooks/TopPerformersWidget.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/hooks/TopPerformersWidget.tsx(4,1): error TS6133: 'cn' is declared but its value is never read.
+src/hooks/useAdminKyc.ts(5,11): error TS6196: 'KycRequest' is declared but never used.
+src/hooks/useAdminKyc.ts(34,24): error TS6133: 'data' is declared but its value is never read.
+src/hooks/useAdminKyc.ts(54,24): error TS6133: 'data' is declared but its value is never read.
+src/hooks/useAgentVoter.ts(2,35): error TS2307: Cannot find module '@/services/agent-voter.service' or its corresponding type declarations.
+src/hooks/useBilling.ts(3,42): error TS6133: 'Invoice' is declared but its value is never read.
+src/hooks/useCampaigns.ts(4,44): error TS6196: 'CalendarEvent' is declared but never used.
+src/hooks/useCampaigns.ts(4,59): error TS6196: 'AgentTask' is declared but never used.
+src/hooks/useElectionDay.ts(16,39): error TS2339: Property 'listCheckins' does not exist on type '{ listBooths(): Promise<BoothLiveStatus[]>; reportTurnout(boothId: string, data: { hour: number; estimatedTurnout: number; reportedByAgentId: string; }): Promise<...>; generateVoterSlips(boothId: string): Promise<...>; }'.
+src/hooks/useSettings.ts(72,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'UserRole'.
+src/main.tsx(15,31): error TS2339: Property 'BrowserTracing' does not exist on type 'typeof import("c:/Users/kanch/vscode-workspace/netawin/nw-frontend/node_modules/@sentry/react/build/types/index")'.
+src/pages/admin/AdminDashboardPage.tsx(1,54): error TS6133: 'Loader' is declared but its value is never read.
+src/pages/admin/CandidateListPage.tsx(1,17): error TS6133: 'MoreVertical' is declared but its value is never read.
+src/pages/admin/CandidateListPage.tsx(1,41): error TS6133: 'Copy' is declared but its value is never read.
+src/pages/admin/CandidateListPage.tsx(13,48): error TS6133: 'isSuspending' is declared but its value is never read.
+src/pages/admin/CandidateListPage.tsx(82,13): error TS2367: This comparison appears to be unintentional because the types 'CampaignStatus' and '"active"' have no overlap.
+src/pages/admin/CandidateListPage.tsx(84,17): error TS2367: This comparison appears to be unintentional because the types 'CampaignStatus' and '"suspended"' have no overlap.
+src/pages/admin/CandidateListPage.tsx(141,23): error TS2367: This comparison appears to be unintentional because the types 'CampaignStatus' and '"suspended"' have no overlap.
+src/pages/admin/CandidateListPage.tsx(192,57): error TS2322: Type 'ChangeEvent<HTMLSelectElement>' is not assignable to type 'string'.
+src/pages/admin/CandidateListPage.tsx(203,57): error TS2322: Type 'ChangeEvent<HTMLSelectElement>' is not assignable to type 'string'.
+src/pages/admin/CandidateListPage.tsx(214,57): error TS2322: Type 'ChangeEvent<HTMLSelectElement>' is not assignable to type 'string'.
+src/pages/admin/CandidateListPage.tsx(260,65): error TS2322: Type '"ai_credits" | "sms"' is not assignable to type '"ai_credits"'.
+  Type '"sms"' is not assignable to type '"ai_credits"'.
+src/pages/admin/CandidateListPage.tsx(260,71): error TS2352: Conversion of type 'ChangeEvent<HTMLSelectElement>' to type '"ai_credits" | "sms"' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+src/pages/admin/FeatureFlagsPage.tsx(11,42): error TS6133: 'isUpdating' is declared but its value is never read.
+src/pages/admin/ManagePlanFeaturesPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/admin/ManagePlanFeaturesPage.tsx(2,10): error TS6133: 'Settings' is declared but its value is never read.
+src/pages/admin/ManagePlanFeaturesPage.tsx(2,47): error TS6133: 'GripVertical' is declared but its value is never read.
+src/pages/admin/ModerationQueuePage.tsx(15,10): error TS6133: 'filters' is declared but its value is never read.
+src/pages/admin/ModerationQueuePage.tsx(15,19): error TS6133: 'setFilters' is declared but its value is never read.
+src/pages/admin/ModerationQueuePage.tsx(167,72): error TS2322: Type '"error"' is not assignable to type 'Variant | undefined'.
+src/pages/agents/AgentsPage.tsx(17,56): error TS6133: 'useDeactivateAgent' is declared but its value is never read.
+src/pages/analytics/AnalyticsPage.tsx(318,9): error TS6133: 'ageData' is declared but its value is never read.
+src/pages/analytics/BoothIntelligencePage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/analytics/BoothIntelligencePage.tsx(3,10): error TS6133: 'Target' is declared but its value is never read.
+src/pages/analytics/BoothIntelligencePage.tsx(3,23): error TS6133: 'Users' is declared but its value is never read.
+src/pages/analytics/BoothIntelligencePage.tsx(3,30): error TS6133: 'TrendingUp' is declared but its value is never read.
+src/pages/analytics/team.controller.ts(1,49): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/pages/analytics/team.controller.ts(3,57): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/pages/analytics/team.controller.ts(5,26): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/pages/analytics/team.controller.ts(39,86): error TS2345: Argument of type '{ [x: string]: any; fullName?: unknown; email?: unknown; role?: unknown; }' is not assignable to parameter of type '{ fullName: string; email: string; role: UserRole; }'.
+  Types of property 'fullName' are incompatible.
+    Type 'unknown' is not assignable to type 'string'.
+src/pages/analytics/team.routes.ts(1,24): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/pages/analytics/team.routes.ts(3,30): error TS2307: Cannot find module '../../middleware/auth' or its corresponding type declarations.
+src/pages/analytics/team.routes.ts(4,32): error TS2307: Cannot find module '../../middleware/tenancy' or its corresponding type declarations.
+src/pages/analytics/team.routes.ts(5,32): error TS2307: Cannot find module '../../middleware/rbac' or its corresponding type declarations.
+src/pages/analytics/team.routes.ts(6,26): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(1,24): error TS2307: Cannot find module '../../config/database' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(2,26): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(3,65): error TS2307: Cannot find module '../../utils/errors' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(4,37): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(5,37): error TS2307: Cannot find module '../../utils/pagination' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(6,24): error TS2307: Cannot find module '../../utils/logger' or its corresponding type declarations.
+src/pages/analytics/team.service.ts(7,20): error TS2307: Cannot find module 'bcryptjs' or its corresponding type declarations.
+src/pages/auth/admin-kyc.controller.ts(1,49): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/pages/auth/admin-kyc.controller.ts(2,10): error TS2724: '"./admin-kyc.service"' has no exported member named 'AdminKycService'. Did you mean 'adminKycService'?
+src/pages/auth/admin-kyc.controller.ts(3,29): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/pages/auth/admin-kyc.controller.ts(5,27): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/pages/auth/admin-kyc.routes.ts(1,24): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/pages/auth/admin-kyc.routes.ts(3,30): error TS2307: Cannot find module '../../middleware/auth' or its corresponding type declarations.
+src/pages/auth/admin-kyc.routes.ts(4,32): error TS2307: Cannot find module '../../middleware/rbac' or its corresponding type declarations.
+src/pages/auth/admin-kyc.service.ts(1,40): error TS2307: Cannot find module './api' or its corresponding type declarations.
+src/pages/auth/KycManagementPage.tsx(2,23): error TS6133: 'CheckCircle' is declared but its value is never read.
+src/pages/auth/KycManagementPage.tsx(2,36): error TS6133: 'XCircle' is declared but its value is never read.
+src/pages/auth/KycManagementPage.tsx(2,53): error TS6133: 'Filter' is declared but its value is never read.
+src/pages/auth/KycManagementPage.tsx(13,24): error TS6133: 'setPage' is declared but its value is never read.
+src/pages/auth/KycManagementPage.tsx(80,9): error TS2353: Object literal may only specify known properties, and 'userId' does not exist in type 'FormData'.
+src/pages/auth/KycManagementPage.tsx(131,21): error TS2339: Property 'exportCsv' does not exist on type '{ getKycRequests(params: { page: number; limit: number; search?: string | undefined; status?: string | undefined; }): Promise<unknown>; updateKycStatus(userId: string, status: string, reason?: string | undefined): Promise<...>; getKycDocuments(userId: string): Promise<...>; uploadKycDocument(userId: string, formData...'.
+src/pages/auth/KycManagementPage.tsx(163,20): error TS2322: Type '({ key: string; header: string; cell: (row: any) => any; align?: undefined; } | { key: string; header: string; align: string; cell: (row: any) => Element; })[]' is not assignable to type 'Column<any>[]'.
+  Type '{ key: string; header: string; cell: (row: any) => any; align?: undefined; } | { key: string; header: string; align: string; cell: (row: any) => Element; }' is not assignable to type 'Column<any>'.
+    Type '{ key: string; header: string; align: string; cell: (row: any) => JSX.Element; }' is not assignable to type 'Column<any>'.
+      Types of property 'align' are incompatible.
+        Type 'string' is not assignable to type '"center" | "left" | "right" | undefined'.
+src/pages/auth/KycManagementPage.tsx(163,50): error TS2339: Property 'items' does not exist on type 'NoInfer<{ data: never[]; total: number; page: number; limit: number; }>'.
+src/pages/auth/LoginPage.test.tsx(1,32): error TS6133: 'vi' is declared but its value is never read.
+src/pages/auth/useAdminKyc.ts(8,36): error TS2339: Property 'listRequests' does not exist on type '{ getKycRequests(params: { page: number; limit: number; search?: string | undefined; status?: string | undefined; }): Promise<unknown>; updateKycStatus(userId: string, status: string, reason?: string | undefined): Promise<...>; getKycDocuments(userId: string): Promise<...>; uploadKycDocument(userId: string, formData...'.
+src/pages/auth/useAdminKyc.ts(15,36): error TS2551: Property 'getDocuments' does not exist on type '{ getKycRequests(params: { page: number; limit: number; search?: string | undefined; status?: string | undefined; }): Promise<unknown>; updateKycStatus(userId: string, status: string, reason?: string | undefined): Promise<...>; getKycDocuments(userId: string): Promise<...>; uploadKycDocument(userId: string, formData...'. Did you mean 'getKycDocuments'?
+src/pages/auth/useAdminKyc.ts(23,86): error TS2551: Property 'uploadDocument' does not exist on type '{ getKycRequests(params: { page: number; limit: number; search?: string | undefined; status?: string | undefined; }): Promise<unknown>; updateKycStatus(userId: string, status: string, reason?: string | undefined): Promise<...>; getKycDocuments(userId: string): Promise<...>; uploadKycDocument(userId: string, formData...'. Did you mean 'uploadKycDocument'?
+src/pages/auth/useAdminKyc.ts(36,23): error TS2551: Property 'updateStatus' does not exist on type '{ getKycRequests(params: { page: number; limit: number; search?: string | undefined; status?: string | undefined; }): Promise<unknown>; updateKycStatus(userId: string, status: string, reason?: string | undefined): Promise<...>; getKycDocuments(userId: string): Promise<...>; uploadKycDocument(userId: string, formData...'. Did you mean 'updateKycStatus'?
+src/pages/billing/AddOnsSection.tsx(3,26): error TS6133: 'CardHeader' is declared but its value is never read.
+src/pages/billing/BillingHistoryPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/billing/BillingHistoryPage.tsx(5,16): error TS6133: 'CardBody' is declared but its value is never read.
+src/pages/billing/BillingHistoryPage.tsx(306,58): error TS2339: Property 'items' does not exist on type '{}'.
+src/pages/billing/BillingPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/billing/BillingPage.tsx(124,10): error TS6133: 'AddOnCard' is declared but its value is never read.
+src/pages/billing/BillingPage.tsx(149,10): error TS6133: 'PlanCard' is declared but its value is never read.
+src/pages/billing/BillingPage.tsx(193,9): error TS6133: 'navigate' is declared but its value is never read.
+src/pages/billing/BillingPage.tsx(221,16): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/BillingPage.tsx(222,19): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/BillingPage.tsx(223,21): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/BillingPage.tsx(226,21): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/BillingPage.tsx(233,21): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/BillingPage.tsx(234,25): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/BillingPage.tsx(270,68): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'Record<PlanTier, string>'.
+src/pages/billing/BillingPage.tsx(272,31): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type '{ readonly ACTIVE: "success"; readonly TRIALING: "info"; readonly PAST_DUE: "error"; readonly CANCELLED: "default"; }'.
+src/pages/billing/BillingPage.tsx(285,26): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'Record<PlanTier, number>'.
+src/pages/billing/BillingPage.tsx(291,26): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'Record<PlanTier, number>'.
+src/pages/billing/PlanSelectionPage.tsx(4,1): error TS6133: 'PageHeader' is declared but its value is never read.
+src/pages/billing/PlanSelectionPage.tsx(10,25): error TS2305: Module '"@/types"' has no exported member 'Plan'.
+src/pages/billing/PlanSelectionPage.tsx(10,25): error TS6196: 'Plan' is declared but never used.
+src/pages/billing/PlanSelectionPage.tsx(46,21): error TS2339: Property 'forEach' does not exist on type '{}'.
+src/pages/billing/PlanSelectionPage.tsx(75,16): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/PlanSelectionPage.tsx(76,19): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/PlanSelectionPage.tsx(77,21): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/PlanSelectionPage.tsx(80,21): error TS18046: 'order' is of type 'unknown'.
+src/pages/billing/PlanSelectionPage.tsx(144,38): error TS2339: Property 'planTier' does not exist on type '{}'.
+src/pages/campaigns/CampaignAnalytics.tsx(38,61): error TS2322: Type '{ children: (string | number)[]; variant: "error" | "success"; size: string; }' is not assignable to type 'IntrinsicAttributes & BadgeProps'.
+  Property 'size' does not exist on type 'IntrinsicAttributes & BadgeProps'.
+src/pages/campaigns/CampaignAnalytics.tsx(123,55): error TS2339: Property 'spent' does not exist on type 'Campaign'.
+src/pages/campaigns/CampaignAnalytics.tsx(123,84): error TS2339: Property 'spent' does not exist on type 'Campaign'.
+src/pages/campaigns/CampaignAnalytics.tsx(237,48): error TS2339: Property 'spent' does not exist on type 'Campaign'.
+src/pages/campaigns/CampaignAnalytics.tsx(239,34): error TS2339: Property 'spent' does not exist on type 'Campaign'.
+src/pages/campaigns/CampaignCalendar.tsx(2,37): error TS6133: 'Plus' is declared but its value is never read.
+src/pages/campaigns/CampaignCalendar.tsx(5,1): error TS6133: 'Badge' is declared but its value is never read.
+src/pages/campaigns/CampaignCalendar.tsx(8,1): error TS6133: 'TextArea' is declared but its value is never read.
+src/pages/campaigns/CampaignCalendar.tsx(16,1): error TS6133: 'formatDate' is declared but its value is never read.
+src/pages/campaigns/CampaignCalendar.tsx(201,16): error TS2552: Cannot find name 'Textarea'. Did you mean 'TextArea'?
+src/pages/campaigns/CampaignCalendar.tsx(203,28): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/pages/campaigns/CampaignDetailPage.tsx(10,1): error TS6133: 'TextArea' is declared but its value is never read.
+src/pages/campaigns/CampaignDetailPage.tsx(90,14): error TS2552: Cannot find name 'Textarea'. Did you mean 'TextArea'?
+src/pages/campaigns/CampaignDetailPage.tsx(92,26): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/pages/campaigns/CampaignDetailPage.tsx(325,56): error TS2739: Type 'Campaign' is missing the following properties from type 'Campaign': candidateId, tags
+src/pages/campaigns/CampaignsPage.tsx(181,40): error TS2739: Type 'Campaign' is missing the following properties from type 'Campaign': candidateId, tags
+src/pages/campaigns/CampaignTaskBoard.tsx(19,1): error TS6133: 'TextArea' is declared but its value is never read.
+src/pages/campaigns/CampaignTaskBoard.tsx(26,38): error TS6196: 'TaskType' is declared but never used.
+src/pages/campaigns/CampaignTaskBoard.tsx(95,14): error TS2322: Type '"outline"' is not assignable to type 'BadgeVariant | undefined'.
+src/pages/campaigns/CampaignTaskBoard.tsx(267,16): error TS2552: Cannot find name 'Textarea'. Did you mean 'TextArea'?
+src/pages/campaigns/CampaignTaskBoard.tsx(269,28): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/pages/campaigns/CampaignTaskBoard.tsx(304,7): error TS2353: Object literal may only specify known properties, and 'distance' does not exist in type 'AbstractPointerSensorOptions'.
+src/pages/content/ContentApprovalPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/content/press.controller.ts(1,49): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/pages/content/press.controller.ts(3,57): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/pages/content/press.controller.ts(5,27): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/pages/content/press.controller.ts(84,73): error TS2345: Argument of type '{ sentiment: Sentiment; url?: unknown; headline?: unknown; source?: unknown; publicationDate?: unknown; notes?: unknown; }' is not assignable to parameter of type '{ url: string; headline: string; source: string; publicationDate: Date; sentiment: Sentiment; notes?: string | undefined; }'.
+  Types of property 'url' are incompatible.
+    Type 'unknown' is not assignable to type 'string'.
+src/pages/content/press.routes.ts(1,24): error TS2307: Cannot find module 'express' or its corresponding type declarations.
+src/pages/content/press.routes.ts(3,30): error TS2307: Cannot find module '../../middleware/auth' or its corresponding type declarations.
+src/pages/content/press.routes.ts(4,32): error TS2307: Cannot find module '../../middleware/tenancy' or its corresponding type declarations.
+src/pages/content/press.routes.ts(5,32): error TS2307: Cannot find module '../../middleware/rbac' or its corresponding type declarations.
+src/pages/content/press.service.ts(1,24): error TS2307: Cannot find module '../../config/database' or its corresponding type declarations.
+src/pages/content/press.service.ts(2,31): error TS2307: Cannot find module '../../utils/errors' or its corresponding type declarations.
+src/pages/content/press.service.ts(3,37): error TS2307: Cannot find module '../../utils/response' or its corresponding type declarations.
+src/pages/content/press.service.ts(4,37): error TS2307: Cannot find module '../../utils/pagination' or its corresponding type declarations.
+src/pages/content/press.service.ts(5,27): error TS2307: Cannot find module '@prisma/client' or its corresponding type declarations.
+src/pages/dashboard/DashboardPage.tsx(88,39): error TS2339: Property 'totalVoters' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/dashboard/DashboardPage.tsx(95,39): error TS2339: Property 'totalAgents' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/dashboard/DashboardPage.tsx(102,26): error TS2339: Property 'activeCampaigns' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/dashboard/DashboardPage.tsx(109,39): error TS2339: Property 'contentPublished' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/dashboard/DashboardPage.tsx(170,43): error TS2339: Property 'reachTotal' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/dashboard/DashboardPage.tsx(181,32): error TS2339: Property 'engagementRate' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/DashboardPage.tsx(27,49): error TS2339: Property 'totalVoters' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/DashboardPage.tsx(35,49): error TS2339: Property 'totalAgents' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/DashboardPage.tsx(41,49): error TS2339: Property 'activeCampaigns' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/DashboardPage.tsx(47,53): error TS2339: Property 'engagementRate' does not exist on type 'NoInfer<AnalyticsOverview>'.
+src/pages/geo/ElectionDayPage.tsx(14,10): error TS6133: 'formatNumber' is declared but its value is never read.
+src/pages/geo/ElectionDayPage.tsx(122,20): error TS2322: Type '"destructive"' is not assignable to type 'BadgeVariant | undefined'.
+src/pages/geo/ElectionDayPage.tsx(163,13): error TS2322: Type '"default"' is not assignable to type 'Variant | undefined'.
+src/pages/geo/ElectionDayPage.tsx(253,15): error TS2322: Type '"default"' is not assignable to type 'Variant | undefined'.
+src/pages/geo/ElectionDayPage.tsx(329,11): error TS2322: Type '"default"' is not assignable to type 'Variant | undefined'.
+src/pages/geo/ElectionDayPage.tsx(411,72): error TS2345: Argument of type '{ month: number; year: number; }' is not assignable to parameter of type 'number'.
+src/pages/geo/ElectionDayPage.tsx(443,45): error TS2339: Property 'map' does not exist on type '{}'.
+src/pages/geo/ElectionDayPage.tsx(443,50): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/pages/geo/GeoHeatmapPage.tsx(318,16): error TS2345: Argument of type 'Map | null' is not assignable to parameter of type 'Map | LayerGroup<any>'.
+  Type 'null' is not assignable to type 'Map | LayerGroup<any>'.
+src/pages/voters/OTPScreen.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/voters/OTPScreen.tsx(12,8): error TS2307: Cannot find module 'react-native' or its corresponding type declarations.
+src/pages/voters/OTPScreen.tsx(13,47): error TS2307: Cannot find module 'lucide-react-native' or its corresponding type declarations.
+src/pages/voters/OTPScreen.tsx(14,8): error TS1192: Module '"c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/services/api"' has no default export.
+src/router/api.ts(2,23): error TS2307: Cannot find module 'expo-constants' or its corresponding type declarations.
+src/router/api.ts(10,41): error TS2339: Property 'token' does not exist on type 'AuthState'.
+src/router/AppNavigator.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/router/AppNavigator.tsx(2,42): error TS2307: Cannot find module '@react-navigation/bottom-tabs' or its corresponding type declarations.
+src/router/AppNavigator.tsx(3,44): error TS2307: Cannot find module 'lucide-react-native' or its corresponding type declarations.
+src/router/AppNavigator.tsx(16,80): error TS7031: Binding element 'color' implicitly has an 'any' type.
+src/router/AppNavigator.tsx(17,86): error TS7031: Binding element 'color' implicitly has an 'any' type.
+src/router/AppNavigator.tsx(18,84): error TS7031: Binding element 'color' implicitly has an 'any' type.
+src/router/AppNavigator.tsx(19,91): error TS7031: Binding element 'color' implicitly has an 'any' type.
+src/router/auth.store.ts(2,30): error TS2307: Cannot find module 'expo-secure-store' or its corresponding type declarations.
+src/router/LoginScreen.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/router/LoginScreen.tsx(2,57): error TS2307: Cannot find module 'react-native' or its corresponding type declarations.
+src/router/LoginScreen.tsx(3,17): error TS2307: Cannot find module '../../services/api' or its corresponding type declarations.
+src/router/LoginScreen.tsx(4,30): error TS2307: Cannot find module '../../store/auth.store' or its corresponding type declarations.
+src/router/LoginScreen.tsx(6,37): error TS6133: 'navigation' is declared but its value is never read.
+src/services/admin-kyc.service.ts(3,11): error TS6196: 'KycRequest' is declared but never used.
+src/services/admin-kyc.service.ts(10,11): error TS6196: 'KycDocuments' is declared but never used.
+src/services/admin.service.ts(2,31): error TS6196: 'UserRole' is declared but never used.
+src/services/admin.service.ts(2,57): error TS2305: Module '"@/types"' has no exported member 'KycStatus'.
+src/services/AdminDashboardPage.tsx(4,22): error TS1149: File name 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/components/ui/card.tsx' differs from already included file name 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/components/ui/Card.tsx' only in casing.
+  The file is in the program because:
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/components/common/NotificationCenter.tsx'
+    Imported via './Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/components/ui/index.ts'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/DashboardPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/campaigns/CampaignsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/campaigns/CreateCampaignPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/campaigns/CampaignDetailPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/campaigns/CampaignCalendar.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/campaigns/CampaignTaskBoard.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/campaigns/CampaignAnalytics.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/content/ContentListPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/publishing/PublishingPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/agents/AgentsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/voters/VotersPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/geo/GeoHeatmapPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/geo/ElectionDayPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/geo/ExpensePage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/geo/PressPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/billing/BillingPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/billing/AddOnsSection.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/billing/BillingHistoryPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/settings/SettingsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/notifications/NotificationsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/admin/AdminDashboardPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/admin/CandidateListPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/admin/ModerationQueuePage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/admin/FeatureFlagsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/components/common/NotificationsPage.tsx'
+    Matched by include pattern 'src' in 'tsconfig.json'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/content/ContentPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/dashboard/DashboardPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/geo/ManagePlanFeaturesPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/settings/NotificationsSettingsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/settings/SecuritySettingsPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/settings/SettingsOverviewPage.tsx'
+    Imported via '@/components/ui/Card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/pages/settings/SocialConnectionsPage.tsx'
+    Imported via '@/components/ui/card' from file 'c:/Users/kanch/vscode-workspace/netawin/nw-frontend/src/services/AdminDashboardPage.tsx'
+src/services/AdminDashboardPage.tsx(49,9): error TS2322: Type '{ title: string; subtitle: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'icon' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/services/api.ts(69,73): error TS2339: Property 'refreshToken' does not exist on type '{ accessToken: string; }'.
+src/services/CandidateListPage.tsx(4,62): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenu'.
+src/services/CandidateListPage.tsx(4,76): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenuTrigger'.
+src/services/CandidateListPage.tsx(4,97): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenuContent'.
+src/services/CandidateListPage.tsx(4,118): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenuItem'.
+src/services/CandidateListPage.tsx(4,151): error TS2305: Module '"@/components/ui"' has no exported member 'SelectTrigger'.
+src/services/CandidateListPage.tsx(4,166): error TS2305: Module '"@/components/ui"' has no exported member 'SelectValue'.
+src/services/CandidateListPage.tsx(4,179): error TS2305: Module '"@/components/ui"' has no exported member 'SelectContent'.
+src/services/CandidateListPage.tsx(4,194): error TS2305: Module '"@/components/ui"' has no exported member 'SelectItem'.
+src/services/CandidateListPage.tsx(4,206): error TS2305: Module '"@/components/ui"' has no exported member 'Form'.
+src/services/CandidateListPage.tsx(4,212): error TS2305: Module '"@/components/ui"' has no exported member 'FormField'.
+src/services/CandidateListPage.tsx(4,223): error TS2305: Module '"@/components/ui"' has no exported member 'FormItem'.
+src/services/CandidateListPage.tsx(4,233): error TS2305: Module '"@/components/ui"' has no exported member 'FormLabel'.
+src/services/CandidateListPage.tsx(4,244): error TS2305: Module '"@/components/ui"' has no exported member 'FormControl'.
+src/services/CandidateListPage.tsx(4,257): error TS2305: Module '"@/components/ui"' has no exported member 'FormMessage'.
+src/services/CandidateListPage.tsx(28,37): error TS2339: Property 'list' does not exist on type '() => { all: readonly ["admin", "candidates"]; list: (params: any) => readonly ["admin", "candidates", "list", any]; }'.
+src/services/CandidateListPage.tsx(38,71): error TS2339: Property 'all' does not exist on type '() => { all: readonly ["admin", "candidates"]; list: (params: any) => readonly ["admin", "candidates", "list", any]; }'.
+src/services/CandidateListPage.tsx(64,71): error TS2339: Property 'all' does not exist on type '() => { all: readonly ["admin", "candidates"]; list: (params: any) => readonly ["admin", "candidates", "list", any]; }'.
+src/services/CandidateListPage.tsx(104,29): error TS2322: Type '"outline"' is not assignable to type 'BadgeVariant | undefined'.
+src/services/CandidateListPage.tsx(115,16): error TS2322: Type '"success" | "destructive"' is not assignable to type 'BadgeVariant | undefined'.
+  Type '"destructive"' is not assignable to type 'BadgeVariant | undefined'.
+src/services/CandidateListPage.tsx(124,16): error TS2322: Type '"success" | "warning" | "destructive"' is not assignable to type 'BadgeVariant | undefined'.
+  Type '"destructive"' is not assignable to type 'BadgeVariant | undefined'.
+src/services/CandidateListPage.tsx(170,9): error TS2322: Type '{ title: string; subtitle: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'icon' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/services/CandidateListPage.tsx(181,19): error TS2322: Type '{ children: Element[]; onValueChange: Dispatch<SetStateAction<string | undefined>>; value: string | undefined; }' is not assignable to type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLSelectElement>'.
+  Property 'onValueChange' does not exist on type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLSelectElement>'. Did you mean 'onVolumeChange'?
+src/services/CandidateListPage.tsx(192,19): error TS2322: Type '{ children: Element[]; onValueChange: Dispatch<SetStateAction<string | undefined>>; value: string | undefined; }' is not assignable to type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLSelectElement>'.
+  Property 'onValueChange' does not exist on type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLSelectElement>'. Did you mean 'onVolumeChange'?
+src/services/CandidateListPage.tsx(212,11): error TS2322: Type '{ columns: Column<Candidate>[]; data: Candidate[]; isLoading: boolean; keyFn: (r: Candidate) => string; pagination: { page: number; limit: number; total: number; onPageChange: Dispatch<...>; onLimitChange: Dispatch<...>; }; }' is not assignable to type 'IntrinsicAttributes & DataTableProps<Candidate>'.
+  Property 'pagination' does not exist on type 'IntrinsicAttributes & DataTableProps<Candidate>'.
+src/services/CandidateListPage.tsx(240,26): error TS7031: Binding element 'field' implicitly has an 'any' type.
+src/services/CandidateListPage.tsx(243,27): error TS2322: Type '{ children: Element[]; onValueChange: any; defaultValue: any; }' is not assignable to type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLSelectElement>'.
+  Property 'onValueChange' does not exist on type 'IntrinsicAttributes & SelectProps & RefAttributes<HTMLSelectElement>'. Did you mean 'onVolumeChange'?
+src/services/CandidateListPage.tsx(261,26): error TS7031: Binding element 'field' implicitly has an 'any' type.
+src/services/CandidateListPage.tsx(274,26): error TS7031: Binding element 'field' implicitly has an 'any' type.
+src/services/FeatureFlagsPage.tsx(1,1): error TS6133: 'useState' is declared but its value is never read.
+src/services/FeatureFlagsPage.tsx(2,23): error TS6133: 'ToggleLeft' is declared but its value is never read.
+src/services/FeatureFlagsPage.tsx(2,35): error TS6133: 'ToggleRight' is declared but its value is never read.
+src/services/FeatureFlagsPage.tsx(30,22): error TS6133: 'newFlag' is declared but its value is never read.
+src/services/FeatureFlagsPage.tsx(59,11): error TS2322: Type '{ checked: boolean; onCheckedChange: (checked: any) => void; disabled: boolean; }' is not assignable to type 'IntrinsicAttributes & SwitchProps'.
+  Property 'onCheckedChange' does not exist on type 'IntrinsicAttributes & SwitchProps'.
+src/services/FeatureFlagsPage.tsx(59,29): error TS7006: Parameter 'checked' implicitly has an 'any' type.
+src/services/FeatureFlagsPage.tsx(76,9): error TS2322: Type '{ title: string; subtitle: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'icon' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/services/ManagePlanFeaturesPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/services/ManagePlanFeaturesPage.tsx(2,10): error TS6133: 'Settings' is declared but its value is never read.
+src/services/ManagePlanFeaturesPage.tsx(2,47): error TS6133: 'GripVertical' is declared but its value is never read.
+src/services/ModerationQueuePage.tsx(2,26): error TS6133: 'Eye' is declared but its value is never read.
+src/services/ModerationQueuePage.tsx(4,55): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenu'.
+src/services/ModerationQueuePage.tsx(4,55): error TS6133: 'DropdownMenu' is declared but its value is never read.
+src/services/ModerationQueuePage.tsx(4,69): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenuTrigger'.
+src/services/ModerationQueuePage.tsx(4,69): error TS6133: 'DropdownMenuTrigger' is declared but its value is never read.
+src/services/ModerationQueuePage.tsx(4,90): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenuContent'.
+src/services/ModerationQueuePage.tsx(4,90): error TS6133: 'DropdownMenuContent' is declared but its value is never read.
+src/services/ModerationQueuePage.tsx(4,111): error TS2305: Module '"@/components/ui"' has no exported member 'DropdownMenuItem'.
+src/services/ModerationQueuePage.tsx(4,111): error TS6133: 'DropdownMenuItem' is declared but its value is never read.
+src/services/ModerationQueuePage.tsx(18,37): error TS2339: Property 'list' does not exist on type '() => { all: readonly ["admin", "moderation"]; list: (params: any) => readonly ["admin", "moderation", "list", any]; }'.
+src/services/ModerationQueuePage.tsx(29,71): error TS2339: Property 'all' does not exist on type '() => { all: readonly ["admin", "moderation"]; list: (params: any) => readonly ["admin", "moderation", "list", any]; }'.
+src/services/ModerationQueuePage.tsx(61,29): error TS2322: Type '"outline"' is not assignable to type 'BadgeVariant | undefined'.
+src/services/ModerationQueuePage.tsx(66,29): error TS2322: Type '"destructive"' is not assignable to type 'BadgeVariant | undefined'.
+src/services/ModerationQueuePage.tsx(88,19): error TS2322: Type '"success"' is not assignable to type 'Variant | undefined'.
+src/services/ModerationQueuePage.tsx(91,19): error TS2322: Type '"destructive"' is not assignable to type 'Variant | undefined'.
+src/services/ModerationQueuePage.tsx(104,9): error TS2322: Type '{ title: string; subtitle: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'icon' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/services/ModerationQueuePage.tsx(113,11): error TS2322: Type '{ columns: Column<ModerationItem>[]; data: ModerationItem[]; isLoading: boolean; keyFn: (r: ModerationItem) => string; pagination: { ...; }; }' is not assignable to type 'IntrinsicAttributes & DataTableProps<ModerationItem>'.
+  Property 'pagination' does not exist on type 'IntrinsicAttributes & DataTableProps<ModerationItem>'.
+src/services/ModerationQueuePage.tsx(132,21): error TS2322: Type '"destructive"' is not assignable to type 'Variant | undefined'.
+src/services/socket.ts(8,43): error TS2339: Property 'token' does not exist on type 'AuthState'.

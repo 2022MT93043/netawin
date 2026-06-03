@@ -1,0 +1,4 @@
+dist/
+node_modules/
+# Pre-existing syntax errors — fix the TypeScript first
+src/modules/agent-voter/agent-voter.controller.ts

@@ -1,0 +1,49 @@
+{
+  "app": { "name": "NetaWin", "tagline": "Win Every Election" },
+  "nav": {
+    "dashboard": "Dashboard",
+    "campaigns": "Campaigns",
+    "content": "Content",
+    "publishing": "Publishing",
+    "agents": "Agents",
+    "voters": "Voters",
+    "analytics": "Analytics",
+    "geo": "Geo Intelligence",
+    "election_day": "Election Day",
+    "billing": "Billing",
+    "settings": "Settings"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "view": "View",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "search": "Search",
+    "filter": "Filter",
+    "export": "Export",
+    "import": "Import"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "published": "Published",
+    "draft": "Draft",
+    "failed": "Failed",
+    "scheduled": "Scheduled"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Network error. Check your connection.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "notFound": "The requested resource was not found."
+  },
+  "loading": "Loading...",
+  "noData": "No data available"
+}
